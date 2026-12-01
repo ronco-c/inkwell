@@ -1,0 +1,904 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>נרות יוקרה בעבודת יד | RONEE</title>
+<meta name="description" content="RONEE – סטודיו לנרות יוקרה בעבודת יד. שעוות סויה טבעית, ניחוחות עמוקים ועיצוב על-זמני.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Heebo:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff;
+  --text:#000000;
+  --muted:#6b6461;
+  --accent:#654541;
+  --gold:#b9874c;
+  --border:#e9e9e9;
+  --card-bg:#f4f0ea;
+  --footer-bg:#382e2c;
+  --footer-border:#4d4240;
+  --footer-text:#f2efe7;
+  --announce-bg:#382e2c;
+  --announce-text:#f2efe7;
+  --font:"Jost","Heebo",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{background:var(--bg);color:var(--text);font-family:var(--font);font-weight:400;font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img,svg{display:block}
+.caps{text-transform:uppercase;letter-spacing:2px}
+.container{max-width:1440px;margin:0 auto;padding:0 40px}
+
+/* Announcement */
+.announce{background:var(--announce-bg);color:var(--announce-text);text-align:center;font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:10px 16px;overflow:hidden;height:40px;position:relative}
+.announce span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(100%);transition:.6s ease}
+.announce span.on{opacity:1;transform:none}
+.announce a{border-bottom:1px solid currentColor;margin-inline-start:8px}
+
+/* Header */
+header{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--border);transition:box-shadow .3s}
+header.scrolled{box-shadow:0 2px 18px rgba(0,0,0,.05)}
+.head-top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:86px}
+.head-start{display:flex;align-items:center;gap:22px;font-size:12px}
+.head-end{display:flex;justify-content:flex-end;align-items:center;gap:22px}
+.logo{font-family:"Jost",sans-serif;font-weight:300;font-size:34px;letter-spacing:12px;padding-inline-start:12px;line-height:1}
+.logo small{display:block;text-align:center;font-size:9px;letter-spacing:5px;margin-top:6px;color:var(--muted);font-weight:400}
+.icon-btn{position:relative;width:22px;height:22px;display:grid;place-items:center}
+.icon-btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.3}
+.icon-btn:hover{color:var(--accent)}
+.cart-count{position:absolute;top:-7px;inset-inline-end:-9px;background:var(--accent);color:#fff;font-size:10px;min-width:17px;height:17px;border-radius:50%;display:grid;place-items:center;letter-spacing:0;transform:scale(0);transition:transform .25s}
+.cart-count.show{transform:scale(1)}
+.appt{font-size:12px;letter-spacing:1px;border-bottom:1px solid transparent}
+.appt:hover{border-color:currentColor}
+.burger{display:none}
+
+nav.main{display:flex;justify-content:center;gap:34px;height:48px;align-items:stretch}
+nav.main>div{position:static;display:flex;align-items:center}
+nav.main>div>a{font-size:12.5px;letter-spacing:2px;text-transform:uppercase;position:relative;padding:4px 0}
+nav.main>div>a::after{content:"";position:absolute;bottom:0;inset-inline:0;height:1px;background:var(--accent);transform:scaleX(0);transition:transform .3s}
+nav.main>div:hover>a{color:var(--accent)}
+nav.main>div:hover>a::after,nav.main a.active::after{transform:scaleX(1)}
+nav.main .sale{color:#dd431c}
+.mega{position:absolute;inset-inline:0;top:100%;background:#fff;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:40px 0 46px;opacity:0;visibility:hidden;transform:translateY(-6px);transition:.25s ease}
+nav.main>div:hover .mega{opacity:1;visibility:visible;transform:none}
+.mega-inner{display:grid;grid-template-columns:repeat(3,1fr) 1.4fr;gap:40px}
+.mega h4{font-size:11.5px;letter-spacing:2px;text-transform:uppercase;font-weight:500;margin-bottom:16px}
+.mega li{list-style:none;margin:9px 0;font-size:13px;letter-spacing:1px;color:var(--muted)}
+.mega li a:hover{color:var(--accent)}
+.mega li .tag{font-size:9px;letter-spacing:1.5px;color:var(--gold);margin-inline-start:6px;text-transform:uppercase}
+.mega-promo{background:var(--card-bg);display:flex;align-items:flex-end;justify-content:space-between;padding:24px;min-height:220px;position:relative;overflow:hidden}
+.mega-promo svg{position:absolute;inset-inline-end:10px;bottom:0;height:92%}
+.mega-promo p{position:relative;font-size:12px;letter-spacing:2px;text-transform:uppercase;max-width:160px}
+.mega-promo p b{display:block;font-weight:400;font-size:20px;letter-spacing:3px;margin-bottom:8px}
+
+/* Breadcrumbs + collection intro */
+.crumbs{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);padding:26px 0 0;text-align:center}
+.crumbs a:hover{color:var(--accent)}
+.intro{text-align:center;max-width:820px;margin:0 auto;padding:30px 20px 46px}
+.intro .label{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--muted)}
+.intro h1{font-weight:300;font-size:40px;letter-spacing:4px;text-transform:uppercase;margin:6px 0 22px;line-height:1.2}
+.intro p{color:#333;font-weight:300;font-size:15px;line-height:1.9;margin-bottom:12px}
+
+/* Toolbar */
+.toolbar{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:14px 0;margin-bottom:34px;gap:16px;flex-wrap:wrap}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-size:11.5px;letter-spacing:2px;text-transform:uppercase;padding:7px 15px;border:1px solid var(--border);transition:.2s}
+.chip:hover{border-color:#000}
+.chip.on{background:#000;color:#fff;border-color:#000}
+.tool-end{display:flex;align-items:center;gap:20px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+.tool-end select{font:inherit;letter-spacing:1.5px;text-transform:uppercase;border:0;background:transparent;color:#000;cursor:pointer;padding:4px 2px}
+.tool-end select:focus{outline:1px solid var(--border)}
+
+/* Grid */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:46px 22px}
+.card{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.card.in{opacity:1;transform:none}
+.card-media{position:relative;aspect-ratio:1/1;background:var(--card-bg);overflow:hidden;cursor:pointer}
+.card-media svg.candle{position:absolute;inset:0;width:100%;height:100%;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.card:hover .card-media svg.candle{transform:scale(1.05)}
+.card-media .glow{position:absolute;inset:0;background:radial-gradient(circle at 50% 32%,rgba(255,196,120,.38),rgba(255,196,120,0) 55%);opacity:0;transition:opacity .8s}
+.card-media .dim{position:absolute;inset:0;background:#2a211f;opacity:0;transition:opacity .8s}
+.card:hover .glow{opacity:1}
+.card:hover .dim{opacity:.1}
+.flame{opacity:0;transition:opacity .6s .1s;transform-box:fill-box;transform-origin:50% 100%}
+.card:hover .flame,.always-lit .flame{opacity:1;animation:flicker 1.6s infinite ease-in-out}
+@keyframes flicker{0%,100%{transform:scale(1,1) rotate(0)}25%{transform:scale(.95,1.06) rotate(-2deg)}50%{transform:scale(1.03,.96) rotate(1.5deg)}75%{transform:scale(.97,1.04) rotate(-1deg)}}
+.badge{position:absolute;top:14px;inset-inline-start:14px;background:#fff;font-size:10px;letter-spacing:2px;text-transform:uppercase;padding:4px 10px;z-index:2}
+.badge.sale{background:#e9e9e9;color:#dd431c}
+.badge.sold{background:#ccc}
+.quick{position:absolute;bottom:14px;inset-inline:14px;background:#fff;font-size:11px;letter-spacing:2px;text-transform:uppercase;padding:12px;text-align:center;opacity:0;transform:translateY(10px);transition:.35s;z-index:2}
+.quick:hover{background:#000;color:#fff}
+.card:hover .quick{opacity:1;transform:none}
+.quick[disabled]{cursor:not-allowed;color:#999;background:#fff}
+.card-info{text-align:center;padding-top:16px}
+.card-info .vendor{font-size:10px;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
+.card-info h3{font-weight:400;font-size:12.5px;letter-spacing:2px;text-transform:uppercase;margin:4px 0 2px}
+.card-info .notes{font-size:12.5px;color:var(--muted);font-weight:300}
+.price,.lp,.total span:last-child,.ship-note b{unicode-bidi:isolate}
+.card-info .price{font-size:13px;letter-spacing:1.5px;margin-top:6px}
+.card-info .price s{color:#999;margin-inline-start:8px}
+.card-info .price .now{color:#dd431c}
+.swatches{display:flex;justify-content:center;gap:6px;margin-top:9px}
+.swatches i{width:12px;height:12px;border-radius:50%;border:1px solid rgba(0,0,0,.15);display:block}
+.loadmore{display:flex;flex-direction:column;align-items:center;gap:14px;margin:60px 0 80px}
+.loadmore small{font-size:11px;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
+.bar{width:200px;height:2px;background:var(--border);position:relative}
+.bar i{position:absolute;inset-block:0;inset-inline-start:0;background:#000;transition:width .4s}
+.btn{display:inline-block;border:1px solid #000;padding:15px 46px;font-size:12px;letter-spacing:2px;text-transform:uppercase;transition:.25s}
+.btn:hover{background:#000;color:#fff}
+.btn.dark{background:#000;color:#fff}
+.btn.dark:hover{background:var(--accent);border-color:var(--accent)}
+.empty{grid-column:1/-1;text-align:center;padding:60px 0;color:var(--muted);letter-spacing:1px}
+
+/* Story banner */
+.story{display:grid;grid-template-columns:1fr 1fr;background:var(--card-bg);margin-bottom:0}
+.story-art{min-height:460px;position:relative;background:#2c2321;overflow:hidden}
+.story-art svg{position:absolute;inset:0;width:100%;height:100%}
+.story-text{padding:70px 8%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:18px}
+.story-text .label{font-size:11px;letter-spacing:3px;color:var(--muted);text-transform:uppercase}
+.story-text h2{font-weight:300;font-size:32px;letter-spacing:3px;text-transform:uppercase;line-height:1.25}
+.story-text p{font-weight:300;font-size:15px;line-height:1.9;color:#333;max-width:460px}
+
+/* Trust strip */
+.trust{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.trust div{text-align:center;padding:38px 18px;border-inline-start:1px solid var(--border)}
+.trust div:first-child{border-inline-start:0}
+.trust svg{width:28px;height:28px;margin:0 auto 12px;stroke:var(--accent);fill:none;stroke-width:1.2}
+.trust h5{font-weight:400;font-size:13px;letter-spacing:1px;margin-bottom:4px}
+.trust p{font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+
+/* Footer */
+footer{background:var(--footer-bg);color:var(--footer-text);padding:70px 0 0}
+.foot-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr 1.6fr;gap:40px;padding-bottom:56px}
+footer h6{font-weight:400;font-size:12px;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:22px}
+footer li{list-style:none;margin:10px 0;font-size:13px;letter-spacing:.5px;opacity:.85}
+footer li a:hover{color:var(--gold);opacity:1}
+.foot-logo{font-weight:300;font-size:28px;letter-spacing:10px;margin-bottom:16px}
+.foot-about{font-size:13px;font-weight:300;line-height:1.9;opacity:.8;max-width:280px}
+.news p{font-size:14px;font-weight:300;opacity:.85;margin-bottom:18px}
+.news form{display:flex;border-bottom:1px solid var(--footer-text)}
+.news input{flex:1;background:transparent;border:0;color:var(--footer-text);font:inherit;padding:12px 0;font-size:13px;letter-spacing:1px;outline:none;min-width:0}
+.news input::placeholder{color:var(--footer-text);opacity:.6}
+.news button{font-size:11px;letter-spacing:2px;text-transform:uppercase;padding:0 4px}
+.news button:hover{color:var(--gold)}
+.news .ok{font-size:12px;letter-spacing:1px;color:var(--gold);margin-top:12px;min-height:18px}
+.social{display:flex;gap:16px;margin-top:26px}
+.social a{width:34px;height:34px;border:1px solid var(--footer-border);border-radius:50%;display:grid;place-items:center;transition:.2s}
+.social a:hover{border-color:var(--gold);color:var(--gold)}
+.social svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.4}
+.foot-bottom{border-top:1px solid var(--footer-border);padding:22px 0;display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:1.5px;opacity:.75;gap:16px;flex-wrap:wrap}
+.pay{display:flex;gap:8px}
+.pay span{border:1px solid var(--footer-border);padding:3px 8px;font-size:9.5px;letter-spacing:1px}
+
+/* Drawers */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);opacity:0;visibility:hidden;transition:.3s;z-index:60}
+.overlay.on{opacity:1;visibility:visible}
+.drawer{position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(420px,100%);background:#fff;z-index:70;transform:translateX(-100%);transition:transform .4s cubic-bezier(.3,.7,.2,1);display:flex;flex-direction:column;visibility:hidden}
+.drawer.on{transform:none;visibility:visible}
+.drawer.from-start{inset-inline-end:auto;inset-inline-start:0;transform:translateX(100%)}
+.drawer.from-start.on{transform:none;visibility:visible}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;padding:22px 26px;border-bottom:1px solid var(--border)}
+.drawer-head h3{font-weight:400;font-size:14px;letter-spacing:2.5px;text-transform:uppercase}
+.drawer-body{flex:1;overflow:auto;padding:10px 26px}
+.drawer-foot{padding:22px 26px;border-top:1px solid var(--border)}
+.ship-note{font-size:12px;letter-spacing:.5px;color:var(--muted);margin:8px 0 2px}
+.ship-bar{height:3px;background:var(--border);margin-bottom:6px;position:relative}
+.ship-bar i{position:absolute;inset-block:0;inset-inline-start:0;background:var(--gold);transition:width .4s}
+.line{display:grid;grid-template-columns:84px 1fr auto;gap:14px;padding:18px 0;border-bottom:1px solid var(--border);align-items:start}
+.line .thumb{background:var(--card-bg);aspect-ratio:1/1}
+.line .thumb svg{width:100%;height:100%}
+.line h4{font-weight:400;font-size:12px;letter-spacing:2px;text-transform:uppercase}
+.line .meta{font-size:12px;color:var(--muted)}
+.qty{display:inline-flex;border:1px solid var(--border);margin-top:10px;align-items:center}
+.qty button{width:28px;height:28px}
+.qty span{min-width:24px;text-align:center;font-size:12px}
+.line .rm{font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);border-bottom:1px solid currentColor;margin-top:8px}
+.line .lp{font-size:13px;letter-spacing:1px}
+.total{display:flex;justify-content:space-between;font-size:13px;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px}
+.drawer-foot small{display:block;color:var(--muted);font-size:11.5px;margin-bottom:16px}
+.drawer-foot .btn{width:100%;text-align:center}
+.cart-empty{text-align:center;padding:60px 0;color:var(--muted);letter-spacing:1px}
+.cart-empty .btn{margin-top:20px}
+.mob-nav a{display:block;padding:15px 0;border-bottom:1px solid var(--border);font-size:13px;letter-spacing:2px;text-transform:uppercase}
+.mob-nav .sub{padding-inline-start:16px;color:var(--muted);font-size:12px}
+
+/* Search */
+.search{position:fixed;inset-inline:0;top:0;background:#fff;z-index:70;padding:30px 0 40px;transform:translateY(-100%);transition:transform .4s cubic-bezier(.3,.7,.2,1),visibility .4s;visibility:hidden}
+.search.on{transform:none;visibility:visible}
+.search-row{display:flex;align-items:center;gap:14px;border-bottom:1px solid #000;padding-bottom:10px}
+.search-row input{flex:1;border:0;font:inherit;font-size:22px;font-weight:300;letter-spacing:1px;outline:none;background:transparent}
+.trending{margin-top:20px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.trending button{margin-inline-start:14px;color:#000;letter-spacing:2px;text-transform:uppercase;font-size:11px;border-bottom:1px solid transparent}
+.trending button:hover{border-color:#000}
+
+/* Quick view modal */
+.modal{position:fixed;inset:0;display:grid;place-items:center;z-index:80;opacity:0;visibility:hidden;transition:.3s;padding:16px}
+.modal.on{opacity:1;visibility:visible}
+.modal-box{background:#fff;width:min(940px,100%);max-height:92vh;overflow:auto;display:grid;grid-template-columns:1fr 1fr;position:relative;transform:scale(.97);transition:.3s}
+.modal.on .modal-box{transform:none}
+.modal-art{background:var(--card-bg);aspect-ratio:1/1;position:relative}
+.modal-art svg{width:100%;height:100%}
+.modal-text{padding:44px 40px;display:flex;flex-direction:column;gap:14px}
+.modal-text .vendor{font-size:10.5px;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
+.modal-text h2{font-weight:300;font-size:24px;letter-spacing:3px;text-transform:uppercase}
+.modal-text .price{font-size:16px;letter-spacing:1.5px}
+.modal-text p{font-weight:300;line-height:1.85;color:#333}
+.specs{border-top:1px solid var(--border);padding-top:14px;font-size:12.5px;color:var(--muted);display:grid;gap:6px}
+.specs b{font-weight:400;color:#000;letter-spacing:1px}
+.sizes{display:flex;gap:8px}
+.sizes button{border:1px solid var(--border);padding:8px 14px;font-size:11px;letter-spacing:2px;text-transform:uppercase}
+.sizes button.on{border-color:#000}
+.close{position:absolute;top:14px;inset-inline-end:14px;width:32px;height:32px;display:grid;place-items:center;z-index:3}
+.close svg,.drawer-head svg,.search-row svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.3;fill:none}
+
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,30px);background:#000;color:#fff;font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:13px 24px;opacity:0;transition:.35s;z-index:90;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.to-top{position:fixed;bottom:24px;inset-inline-start:24px;width:42px;height:42px;border:1px solid var(--border);background:#fff;display:grid;place-items:center;opacity:0;visibility:hidden;transition:.3s;z-index:30}
+.to-top.on{opacity:1;visibility:visible}
+.to-top svg{width:16px;height:16px;stroke:#000;fill:none;stroke-width:1.4}
+
+@media (max-width:1100px){
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:860px){
+  .container{padding:0 16px}
+  nav.main,.appt{display:none}
+  .burger{display:grid}
+  .head-top{height:68px}
+  .logo{font-size:26px;letter-spacing:9px;padding-inline-start:9px}
+  .logo small{font-size:8px;letter-spacing:3px}
+  .head-end{gap:16px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:34px 12px}
+  .intro h1{font-size:28px}
+  .intro p{font-size:14px}
+  .toolbar{flex-direction:column;align-items:stretch}
+  .filters{overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}
+  .chip{white-space:nowrap}
+  .tool-end{justify-content:space-between}
+  .quick{opacity:1;transform:none;bottom:8px;inset-inline:8px;padding:9px;font-size:10px}
+  .story{grid-template-columns:1fr}
+  .story-art{min-height:300px}
+  .story-text{padding:44px 20px}
+  .story-text h2{font-size:24px}
+  .trust{grid-template-columns:1fr 1fr}
+  .trust div:nth-child(3){border-inline-start:0}
+  .trust div:nth-child(n+3){border-top:1px solid var(--border)}
+  .foot-grid{grid-template-columns:1fr}
+  .modal-box{grid-template-columns:1fr}
+  .modal-text{padding:28px 22px}
+  .announce{font-size:10.5px;letter-spacing:1.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .card{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="announce" id="announce">
+  <span class="on">משלוח חינם בכל הארץ בהזמנה מעל ₪350</span>
+  <span>עטיפת מתנה מעוצבת בחינם לכל הזמנה</span>
+  <span>Winter Collection — עכשיו באתר <a href="#grid">לצפייה</a></span>
+</div>
+
+<header id="header">
+  <div class="container">
+    <div class="head-top">
+      <div class="head-start">
+        <button class="icon-btn burger" id="burger" aria-label="תפריט">
+          <svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+        </button>
+        <button class="icon-btn" id="openSearch" aria-label="חיפוש">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+        </button>
+        <a class="appt" href="#">קביעת סדנה פרטית בסטודיו</a>
+      </div>
+      <a href="#" class="logo">RONEE<small>CANDLE STUDIO</small></a>
+      <div class="head-end">
+        <a class="icon-btn" href="#" aria-label="חשבון">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.4-4 4.4-6 8-6s6.6 2 8 6"/></svg>
+        </a>
+        <a class="icon-btn" href="#" aria-label="מועדפים">
+          <svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg>
+        </a>
+        <button class="icon-btn" id="openCart" aria-label="סל קניות">
+          <svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </div>
+  <nav class="main" aria-label="ראשי">
+    <div><a href="#">Home</a></div>
+    <div><a href="#" class="active">Candles</a></div>
+    <div><a href="#" class="sale">OUTLET – Winter Sale</a></div>
+    <div>
+      <a href="#">Shop All</a>
+      <div class="mega">
+        <div class="container mega-inner">
+          <div>
+            <h4>Shop by type</h4>
+            <ul>
+              <li><a href="#" data-f="jar">Glass Jar Candles</a></li>
+              <li><a href="#" data-f="pillar">Pillar Candles</a></li>
+              <li><a href="#" data-f="taper">Taper Candles</a></li>
+              <li><a href="#" data-f="sculpt">Sculptural Candles</a></li>
+              <li><a href="#" data-f="travel">Travel Tins</a></li>
+              <li><a href="#">Diffusers</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Shop by collection</h4>
+            <ul>
+              <li><a href="#">Ember – New collection<span class="tag">New</span></a></li>
+              <li><a href="#">Midnight Garden</a></li>
+              <li><a href="#">After Dusk</a></li>
+              <li><a href="#">Salt &amp; Stone</a></li>
+              <li><a href="#">Signature collection</a></li>
+              <li><a href="#">The Classic Edit</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Shop by scent</h4>
+            <ul>
+              <li><a href="#" data-f="floral">Floral</a></li>
+              <li><a href="#" data-f="woody">Woody</a></li>
+              <li><a href="#" data-f="fresh">Fresh</a></li>
+              <li><a href="#" data-f="gourmand">Gourmand</a></li>
+              <li><a href="#">Gift Card</a></li>
+            </ul>
+          </div>
+          <a href="#grid" class="mega-promo">
+            <p><b>EMBER</b>הקולקציה החדשה כבר כאן</p>
+            <svg viewBox="0 0 200 260" aria-hidden="true" class="always-lit" id="megaArt"></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div><a href="#">Custom Made</a></div>
+    <div><a href="#">Workshops</a></div>
+    <div><a href="#">About us</a></div>
+    <div><a href="#">Journal</a></div>
+  </nav>
+</header>
+
+<main>
+  <div class="container">
+    <div class="crumbs"><a href="#">Home</a> / Candles</div>
+    <section class="intro">
+      <div class="label">Collection</div>
+      <h1>Luxury Candles</h1>
+      <p>בקולקציית הנרות שלנו, כל נר מספר סיפור ייחודי. כל ניחוח נולד מתוך מחשבה על הבית שבו ידלוק – על האווירה שלו, על הרגעים השקטים ועל האנשים שמתכנסים סביבו.</p>
+      <p>שעוות סויה טבעית, פתילות כותנה, שמנים ארומטיים משובחים ויציקה ידנית בסטודיו – מתחברים יחד ליצירה אחת מדויקת: על-זמנית, אלגנטית ומלאת אופי. נר שלא רק מאיר חדר, אלא מלווה ערב שלם.</p>
+    </section>
+
+    <div class="toolbar">
+      <div class="filters" id="filters" role="tablist">
+        <button class="chip on" data-f="all">הכל</button>
+        <button class="chip" data-f="jar">Jar</button>
+        <button class="chip" data-f="pillar">Pillar</button>
+        <button class="chip" data-f="taper">Taper</button>
+        <button class="chip" data-f="sculpt">Sculptural</button>
+        <button class="chip" data-f="travel">Travel</button>
+        <button class="chip" data-f="woody">Woody</button>
+        <button class="chip" data-f="floral">Floral</button>
+        <button class="chip" data-f="fresh">Fresh</button>
+        <button class="chip" data-f="gourmand">Gourmand</button>
+      </div>
+      <div class="tool-end">
+        <span id="countLabel"></span>
+        <label>מיון:
+          <select id="sort">
+            <option value="featured">Featured</option>
+            <option value="new">New</option>
+            <option value="low">Price, low to high</option>
+            <option value="high">Price, high to low</option>
+            <option value="az">A–Z</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <div class="loadmore" id="loadmore">
+      <small id="progressText"></small>
+      <div class="bar"><i id="progressBar"></i></div>
+      <button class="btn" id="loadBtn">Load more</button>
+    </div>
+  </div>
+
+  <section class="story">
+    <div class="story-art"><svg viewBox="0 0 600 460" preserveAspectRatio="xMidYMid slice" id="storyArt" class="always-lit" aria-hidden="true"></svg></div>
+    <div class="story-text">
+      <span class="label">Meet the maker</span>
+      <h2>נוצק ביד.<br>נדלק בבית.</h2>
+      <p>כל נר של RONEE נוצק בעבודת יד בסטודיו הקטן שלנו, באצוות קטנות. אנחנו בוחרים כל ניחוח בקפידה, בודקים כל פתילה ומחכים בסבלנות שהשעווה תתייצב – כדי שהנר שיגיע אלייך ידלוק נקי, אחיד ומלא ריח עד הסוף.</p>
+      <a href="#" class="btn">About us</a>
+    </div>
+  </section>
+
+  <section class="trust">
+    <div>
+      <svg viewBox="0 0 32 32"><path d="M6 13h20M6 13l2-6h16l2 6v12H6z"/><path d="M13 18h6"/></svg>
+      <h5>מדיניות החזרות</h5><p>14 Day return policy</p>
+    </div>
+    <div>
+      <svg viewBox="0 0 32 32"><path d="M7 25l1.6-4.6A9.5 9.5 0 1 1 12 24z"/><path d="M12.5 12.5c0 4 3 7 7 7l1.5-2-2.5-1.5-1 1c-1.5-.5-2.5-1.5-3-3l1-1L14 10.5z"/></svg>
+      <h5>שירות לקוחות</h5><p>Whatsapp 050-000-0000</p>
+    </div>
+    <div>
+      <svg viewBox="0 0 32 32"><path d="M3 9h16v13H3zM19 13h6l4 4v5H19"/><circle cx="8" cy="23" r="2.2"/><circle cx="24" cy="23" r="2.2"/></svg>
+      <h5>משלוחים חינם בכל הארץ</h5><p>Express delivery</p>
+    </div>
+    <div>
+      <svg viewBox="0 0 32 32"><rect x="7" y="14" width="18" height="13" rx="1"/><path d="M11 14v-4a5 5 0 0 1 10 0v4"/><circle cx="16" cy="20.5" r="1.5"/></svg>
+      <h5>תשלומים מאובטחים</h5><p>Visa, Mastercard, Apple Pay, Google Pay</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo">RONEE</div>
+        <p class="foot-about">סטודיו לנרות יוקרה בעבודת יד. שעוות סויה טבעית, ניחוחות עמוקים ועיצוב על-זמני – לבית, למתנה ולרגעים הקטנים.</p>
+        <div class="social">
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h2.5V4.5H14A3.5 3.5 0 0 0 10.5 8v2.5H8V14h2.5v6.5H14V14h2.5l.5-3.5h-3V8z"/></svg></a>
+          <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M14 4v10.5a3.5 3.5 0 1 1-3.5-3.5M14 4c.5 2.5 2.3 4 5 4"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h6>Inside Ronee</h6>
+        <ul>
+          <li><a href="#">About us</a></li>
+          <li><a href="#">Workshops</a></li>
+          <li><a href="#">Collabs &amp; Events</a></li>
+          <li><a href="#">Journal</a></li>
+          <li><a href="#">Press</a></li>
+        </ul>
+      </div>
+      <div>
+        <h6>Info &amp; Legal</h6>
+        <ul>
+          <li><a href="#">הוראות בטיחות ושימוש בנר</a></li>
+          <li><a href="#">הצהרת נגישות</a></li>
+          <li><a href="#">תנאי שימוש</a></li>
+          <li><a href="#">משלוחים / החזרה והחלפה</a></li>
+          <li><a href="#">Sitemap</a></li>
+        </ul>
+      </div>
+      <div class="news">
+        <h6>Join the inner circle</h6>
+        <p>הירשמי לניוזלטר שלנו וקבלי 10% הנחה על ההזמנה הראשונה</p>
+        <form id="newsForm" novalidate>
+          <input type="email" id="newsEmail" placeholder="Email" aria-label="Email" required>
+          <button type="submit">Subscribe</button>
+        </form>
+        <div class="ok" id="newsOk" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026, RONEE – רוני</span>
+      <div class="pay"><span>VISA</span><span>MASTERCARD</span><span>APPLE PAY</span><span>GOOGLE PAY</span><span>BIT</span></div>
+    </div>
+  </div>
+</footer>
+
+<!-- Overlay, drawers, search, modal -->
+<div class="overlay" id="overlay"></div>
+
+<aside class="drawer" id="cart" aria-label="סל קניות">
+  <div class="drawer-head">
+    <h3>Your cart</h3>
+    <button data-close aria-label="סגירה"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  </div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot" id="cartFoot"></div>
+</aside>
+
+<aside class="drawer from-start" id="mobNav" aria-label="תפריט">
+  <div class="drawer-head">
+    <h3>Menu</h3>
+    <button data-close aria-label="סגירה"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  </div>
+  <div class="drawer-body mob-nav">
+    <a href="#">Home</a>
+    <a href="#">Candles</a>
+    <a href="#" style="color:#dd431c">OUTLET – Winter Sale</a>
+    <a href="#">Shop All</a>
+    <a href="#" class="sub" data-f="jar">Glass Jar Candles</a>
+    <a href="#" class="sub" data-f="pillar">Pillar Candles</a>
+    <a href="#" class="sub" data-f="taper">Taper Candles</a>
+    <a href="#" class="sub" data-f="sculpt">Sculptural Candles</a>
+    <a href="#" class="sub" data-f="travel">Travel Tins</a>
+    <a href="#">Custom Made</a>
+    <a href="#">Workshops</a>
+    <a href="#">About us</a>
+    <a href="#">Journal</a>
+    <a href="#">Log in</a>
+  </div>
+</aside>
+
+<div class="search" id="search">
+  <div class="container">
+    <div class="search-row">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <input type="search" id="searchInput" placeholder="מה תרצי להדליק היום?" aria-label="חיפוש">
+      <button data-close aria-label="סגירה"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+    </div>
+    <div class="trending">Trending searches
+      <button data-q="Amber">Amber</button>
+      <button data-q="Fig">Fig</button>
+      <button data-q="Taper">Taper</button>
+      <button data-q="Vanilla">Vanilla</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="modal-box" id="modalBox"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+<button class="to-top" id="toTop" aria-label="חזרה למעלה"><svg viewBox="0 0 24 24"><path d="M6 14l6-6 6 6"/></svg></button>
+
+<script>
+/* ---------- Candle illustrations (inline SVG) ---------- */
+let uid = 0;
+function flame(cx, top, s = 1) {
+  const id = 'f' + (++uid);
+  return `<g class="flame">
+    <defs><radialGradient id="${id}" cx="50%" cy="72%" r="60%">
+      <stop offset="0" stop-color="#fffbe8"/><stop offset=".35" stop-color="#ffd57a"/>
+      <stop offset=".8" stop-color="#f29a2e"/><stop offset="1" stop-color="#e0721f" stop-opacity="0"/></radialGradient></defs>
+    <circle cx="${cx}" cy="${top - 8*s}" r="${22*s}" fill="#ffcf80" opacity=".22"/>
+    <path d="M${cx} ${top - 26*s} C ${cx + 8*s} ${top - 13*s}, ${cx + 7*s} ${top - 1*s}, ${cx} ${top} C ${cx - 7*s} ${top - 1*s}, ${cx - 8*s} ${top - 13*s}, ${cx} ${top - 26*s} Z" fill="url(#${id})"/>
+    <ellipse cx="${cx}" cy="${top - 4*s}" rx="${2.2*s}" ry="${4*s}" fill="#7fb3ff" opacity=".5"/>
+  </g>`;
+}
+function wick(cx, y, h = 9) { return `<path d="M${cx} ${y} q1.5 ${-h/2} 0 ${-h}" stroke="#2b2422" stroke-width="1.6" fill="none" stroke-linecap="round"/>`; }
+function shade(c, a) { // lighten (+) / darken (-) a hex color
+  const n = parseInt(c.slice(1), 16); let r = n >> 16, g = n >> 8 & 255, b = n & 255;
+  const f = v => Math.max(0, Math.min(255, Math.round(a < 0 ? v * (1 + a) : v + (255 - v) * a)));
+  return '#' + [f(r), f(g), f(b)].map(v => v.toString(16).padStart(2, '0')).join('');
+}
+
+function candleSVG(p, opts = {}) {
+  const c = p.color, gid = 'g' + (++uid);
+  const grad = `<defs><linearGradient id="${gid}" x1="0" x2="1">
+      <stop offset="0" stop-color="${shade(c,-.12)}"/><stop offset=".45" stop-color="${shade(c,.18)}"/><stop offset="1" stop-color="${shade(c,-.2)}"/></linearGradient></defs>`;
+  const shadow = `<ellipse cx="200" cy="332" rx="${p.type==='taper'?70:110}" ry="12" fill="#000" opacity=".08"/>`;
+  let body = '';
+  switch (p.type) {
+    case 'jar': {
+      const glass = p.glass || '#d9cfc4';
+      body = `
+        <path d="M128 140 h144 v176 a14 14 0 0 1 -14 14 h-116 a14 14 0 0 1 -14 -14z" fill="${glass}" opacity=".55"/>
+        <path d="M134 168 h132 v144 a10 10 0 0 1 -10 10 h-112 a10 10 0 0 1 -10 -10z" fill="url(#${gid})"/>
+        <ellipse cx="200" cy="168" rx="66" ry="9" fill="${shade(c,.28)}"/>
+        <rect x="148" y="220" width="104" height="58" fill="#fbf8f3"/>
+        <text x="200" y="246" text-anchor="middle" font-family="Jost,sans-serif" font-size="13" letter-spacing="5" fill="#2b2422">RONEE</text>
+        <text x="200" y="264" text-anchor="middle" font-family="Jost,sans-serif" font-size="6.5" letter-spacing="2" fill="#6b6461">${p.short.toUpperCase()}</text>
+        <path d="M138 150 v160" stroke="#fff" stroke-width="5" opacity=".35" stroke-linecap="round"/>
+        <rect x="128" y="136" width="144" height="8" rx="3" fill="${shade(glass,-.1)}" opacity=".7"/>
+        ${wick(200,168)}${flame(200,158)}`;
+      break;
+    }
+    case 'pillar': {
+      const h = p.tall ? 220 : 170, top = 330 - h;
+      body = `
+        <path d="M140 ${top+8} q0 -8 8 -8 h104 q8 0 8 8 v${h-8} h-120z" fill="url(#${gid})"/>
+        <ellipse cx="200" cy="${top+4}" rx="56" ry="7" fill="${shade(c,.22)}"/>
+        <ellipse cx="200" cy="${top+4}" rx="14" ry="3" fill="${shade(c,-.15)}" opacity=".5"/>
+        ${p.ribbed ? Array.from({length:7},(_,i)=>`<path d="M${150+i*16.6} ${top+10} v${h-12}" stroke="${shade(c,-.18)}" stroke-width="1" opacity=".35"/>`).join('') : ''}
+        ${wick(200,top+3)}${flame(200,top-7)}`;
+      break;
+    }
+    case 'taper': {
+      const xs = [170, 230];
+      body = xs.map((x,i)=>`
+        <rect x="${x-9}" y="${100+i*14}" width="18" height="${190-i*14}" rx="3" fill="url(#${gid})"/>
+        ${wick(x,100+i*14)}${flame(x,90+i*14,.8)}`).join('') + `
+        <path d="M140 300 h120 l-12 22 h-96z" fill="#b9874c"/>
+        <rect x="128" y="320" width="144" height="8" rx="2" fill="#a8763f"/>
+        <rect x="158" y="286" width="24" height="16" fill="#c9995f"/><rect x="218" y="286" width="24" height="16" fill="#c9995f"/>`;
+      break;
+    }
+    case 'sculpt': {
+      let cubes = '';
+      for (let r = 0; r < 3; r++) for (let k = 0; k < 3; k++) {
+        const x = 152 + k*48, y = 186 + r*48;
+        cubes += `<circle cx="${x}" cy="${y}" r="27" fill="url(#${gid})"/><circle cx="${x-8}" cy="${y-9}" r="7" fill="#fff" opacity=".22"/>`;
+      }
+      body = `<rect x="128" y="162" width="144" height="168" rx="20" fill="${shade(c,-.08)}"/>${cubes}${wick(200,160)}${flame(200,150)}`;
+      break;
+    }
+    case 'travel': {
+      body = `
+        <rect x="112" y="244" width="176" height="78" rx="10" fill="#c9c2bb"/>
+        <rect x="112" y="244" width="176" height="78" rx="10" fill="url(#${gid})" opacity=".0"/>
+        <rect x="112" y="244" width="176" height="14" fill="#b2aaa2"/>
+        <ellipse cx="200" cy="244" rx="88" ry="12" fill="${shade(c,.15)}" stroke="#b2aaa2" stroke-width="5"/>
+        <rect x="150" y="276" width="100" height="30" fill="#fbf8f3"/>
+        <text x="200" y="295" text-anchor="middle" font-family="Jost,sans-serif" font-size="10" letter-spacing="4" fill="#2b2422">RONEE</text>
+        <g transform="rotate(-14 262 214)"><ellipse cx="262" cy="214" rx="74" ry="11" fill="#d6d0ca" stroke="#b2aaa2" stroke-width="2"/></g>
+        ${wick(200,244,8)}${flame(200,234)}`;
+      break;
+    }
+    case 'bowl': {
+      body = `
+        <path d="M100 210 h200 q-6 110 -100 120 q-94 -10 -100 -120z" fill="${p.glass||'#e6ddd2'}"/>
+        <ellipse cx="200" cy="210" rx="100" ry="16" fill="${shade(p.glass||'#e6ddd2',-.12)}"/>
+        <ellipse cx="200" cy="214" rx="88" ry="12" fill="url(#${gid})"/>
+        ${[160,200,240].map((x,i)=>wick(x,214-(i===1?2:0))+flame(x,204-(i===1?2:0),.85)).join('')}`;
+      break;
+    }
+  }
+  return `<svg class="candle" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${grad}${shadow}${body}</svg>`;
+}
+
+/* ---------- Catalogue ---------- */
+const products = [
+  {id:1, name:'Amber Noir', short:'Amber Noir', type:'jar', scent:'woody', color:'#3b2a26', glass:'#5a4a44', price:189, notes:'ענבר, עור, וניל שחור', badge:'New', added:12},
+  {id:2, name:'Fig & Cedar', short:'Fig Cedar', type:'jar', scent:'woody', color:'#e9dfcf', price:169, notes:'תאנה ירוקה, ארז, טחב', added:8},
+  {id:3, name:'Salt Bloom', short:'Salt Bloom', type:'jar', scent:'fresh', color:'#dfe4e1', glass:'#c9d3d0', price:159, notes:'מלח ים, מרווה, אלמוגים', added:5},
+  {id:4, name:'The Ivory Pillar', short:'Ivory', type:'pillar', scent:'fresh', color:'#f1ebe0', price:129, notes:'פשתן נקי, מושק לבן', tall:true, added:3},
+  {id:5, name:'Rose Velours', short:'Rose', type:'jar', scent:'floral', color:'#e7c7bf', glass:'#e9d6d0', price:179, notes:'ורד דמשקאי, אירוס, ענבר רך', added:10},
+  {id:6, name:'Bubble Cube – Sand', short:'Bubble', type:'sculpt', scent:'fresh', color:'#e6d5bd', price:119, notes:'נר פיסולי ללא ניחוח', badge:'Bestseller', added:6},
+  {id:7, name:'Dinner Tapers – Terracotta', short:'Tapers', type:'taper', scent:'woody', color:'#b5654a', price:89, notes:'זוג נרות ארוכים, צבוע ידנית', added:4},
+  {id:8, name:'Ribbed Pillar – Sage', short:'Sage', type:'pillar', scent:'floral', color:'#a9b39a', price:139, notes:'עלי תאנה, יסמין, אדמה', ribbed:true, added:7},
+  {id:9, name:'After Dusk', short:'After Dusk', type:'bowl', scent:'woody', color:'#cdb89c', glass:'#3a302d', price:349, notes:'שלוש פתילות · אוד, פצ׳ולי, טבק', badge:'New', added:11},
+  {id:10, name:'Vanilla Smoke', short:'Vanilla', type:'jar', scent:'gourmand', color:'#efe1c6', glass:'#d8c8b0', price:169, was:199, notes:'וניל בורבון, עשן עדין, קרמל', added:2},
+  {id:11, name:'Travel Tin – Neroli', short:'Neroli', type:'travel', scent:'fresh', color:'#f2e6c9', price:69, notes:'נרולי, ברגמוט, פריחת הדרים', added:9},
+  {id:12, name:'Black Tapers', short:'Tapers', type:'taper', scent:'woody', color:'#2a2523', price:89, notes:'זוג נרות ארוכים, שחור מט', added:1},
+  {id:13, name:'Golden Hour', short:'Golden Hour', type:'bowl', scent:'gourmand', color:'#e8c98f', glass:'#e6ddd2', price:329, notes:'שלוש פתילות · דבש, טונקה, הל', added:13},
+  {id:14, name:'Bubble Cube – Blush', short:'Bubble', type:'sculpt', scent:'floral', color:'#ecc9c0', price:119, notes:'נר פיסולי ללא ניחוח', added:6},
+  {id:15, name:'Travel Tin – Oud', short:'Oud', type:'travel', scent:'woody', color:'#cdb59a', price:69, notes:'אוד, זעפרן, ענבר', added:5},
+  {id:16, name:'Jasmine Night', short:'Jasmine', type:'jar', scent:'floral', color:'#f4efe6', glass:'#2f3a34', price:179, notes:'יסמין לילי, טוברוז, מושק', added:4},
+  {id:17, name:'Stone Pillar – Charcoal', short:'Stone', type:'pillar', scent:'woody', color:'#5b5653', price:149, was:179, notes:'גפרור עשן, ווטיבר, ארז', added:2},
+  {id:18, name:'Pistachio Crème', short:'Pistachio', type:'jar', scent:'gourmand', color:'#d9dcb6', glass:'#e3dccd', price:169, notes:'פיסטוק קלוי, חלב שקדים, שנהב', sold:true, added:3},
+  {id:19, name:'Midnight Garden', short:'Midnight', type:'pillar', scent:'floral', color:'#3c4a45', price:139, notes:'גרדניה, עלים רטובים, עשב', tall:true, added:10},
+  {id:20, name:'Coastal Tapers – Sand', short:'Tapers', type:'taper', scent:'fresh', color:'#e3d4bc', price:89, notes:'זוג נרות ארוכים, גוון חול', added:8},
+];
+const filterGroups = {jar:'type',pillar:'type',taper:'type',sculpt:'type',travel:'type',bowl:'type',woody:'scent',floral:'scent',fresh:'scent',gourmand:'scent'};
+const fmt = n => '<bdi dir="ltr">₪' + n.toLocaleString('en-US', {minimumFractionDigits:2}) + ' NIS</bdi>';
+
+/* ---------- Grid ---------- */
+const PAGE = 12;
+let state = {filter:'all', sort:'featured', shown:PAGE, query:''};
+const $ = s => document.querySelector(s);
+
+function visible() {
+  let list = products.filter(p => {
+    if (state.filter !== 'all') {
+      const g = filterGroups[state.filter];
+      if (g === 'type' && !(p.type === state.filter || (state.filter==='jar' && p.type==='bowl'))) return false;
+      if (g === 'scent' && p.scent !== state.filter) return false;
+    }
+    if (state.query) {
+      const q = state.query.toLowerCase();
+      if (!(p.name + ' ' + p.notes + ' ' + p.type + ' ' + p.scent).toLowerCase().includes(q)) return false;
+    }
+    return true;
+  });
+  const s = state.sort;
+  if (s === 'low') list.sort((a,b)=>a.price-b.price);
+  if (s === 'high') list.sort((a,b)=>b.price-a.price);
+  if (s === 'az') list.sort((a,b)=>a.name.localeCompare(b.name));
+  if (s === 'new') list.sort((a,b)=>b.added-a.added);
+  return list;
+}
+
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin:'0px 0px -40px'});
+
+function cardHTML(p, i) {
+  const badge = p.sold ? '<span class="badge sold">Sold out</span>' : p.was ? '<span class="badge sale">Sale</span>' : p.badge ? `<span class="badge">${p.badge}</span>` : '';
+  const price = p.was ? `<span class="now">${fmt(p.price)}</span><s>${fmt(p.was)}</s>` : fmt(p.price);
+  return `<article class="card" style="transition-delay:${(i%4)*70}ms">
+    <div class="card-media" data-view="${p.id}">
+      ${candleSVG(p)}<div class="dim"></div><div class="glow"></div>${badge}
+      <button class="quick" data-add="${p.id}" ${p.sold?'disabled':''}>${p.sold?'Sold out':'Add to cart'}</button>
+    </div>
+    <div class="card-info">
+      <div class="vendor">Vendor: RONEE</div>
+      <h3><a href="#" data-view="${p.id}">${p.name}</a></h3>
+      <div class="notes">${p.notes}</div>
+      <div class="price">${price}</div>
+    </div>
+  </article>`;
+}
+
+function render() {
+  const list = visible(), grid = $('#grid');
+  const slice = list.slice(0, state.shown);
+  grid.innerHTML = slice.length ? slice.map(cardHTML).join('') : '<div class="empty">לא נמצאו מוצרים. נסי סינון אחר.</div>';
+  grid.querySelectorAll('.card').forEach(c => io.observe(c));
+  $('#countLabel').textContent = list.length + ' products';
+  const lm = $('#loadmore');
+  lm.style.display = list.length ? 'flex' : 'none';
+  $('#progressText').textContent = `You've viewed ${slice.length} of ${list.length} products`;
+  $('#progressBar').style.width = (list.length ? slice.length / list.length * 100 : 0) + '%';
+  $('#loadBtn').style.display = slice.length < list.length ? '' : 'none';
+}
+
+function setFilter(f) {
+  state.filter = f; state.shown = PAGE; state.query = '';
+  document.querySelectorAll('#filters .chip').forEach(c => c.classList.toggle('on', c.dataset.f === f));
+  render();
+}
+
+$('#filters').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) setFilter(b.dataset.f); });
+$('#sort').addEventListener('change', e => { state.sort = e.target.value; render(); });
+$('#loadBtn').addEventListener('click', () => { state.shown += PAGE; render(); });
+document.querySelectorAll('nav [data-f], .mob-nav [data-f]').forEach(a => a.addEventListener('click', e => {
+  e.preventDefault(); closeAll(); setFilter(a.dataset.f); $('#grid').scrollIntoView({behavior:'smooth', block:'start'});
+}));
+
+/* ---------- Cart ---------- */
+let cart = [];
+try { cart = JSON.parse(localStorage.getItem('ronee-cart') || '[]'); } catch (e) { cart = []; }
+const save = () => { try { localStorage.setItem('ronee-cart', JSON.stringify(cart)); } catch (e) {} };
+const FREE = 350;
+
+function addToCart(id, size) {
+  const p = products.find(x => x.id === id); if (!p || p.sold) return;
+  size = size || defaultSize(p);
+  const line = cart.find(l => l.id === id && l.size === size);
+  line ? line.qty++ : cart.push({id, size, qty:1});
+  save(); renderCart(); toast('נוסף לסל · ' + p.name);
+  const cc = $('#cartCount'); cc.animate([{transform:'scale(1.5)'},{transform:'scale(1)'}], {duration:300});
+}
+function defaultSize(p) { return p.type === 'taper' ? 'Pair' : p.type === 'travel' ? '100g' : p.type === 'bowl' ? '900g' : p.type === 'sculpt' ? 'One size' : '220g'; }
+function sizePrice(p, size) { return p.price + (size === '400g' ? 90 : 0); }
+
+function renderCart() {
+  const count = cart.reduce((s,l)=>s+l.qty, 0);
+  const cc = $('#cartCount'); cc.textContent = count; cc.classList.toggle('show', count > 0);
+  const total = cart.reduce((s,l)=>{ const p = products.find(x=>x.id===l.id); return s + sizePrice(p,l.size)*l.qty; }, 0);
+  if (!cart.length) {
+    $('#cartBody').innerHTML = `<div class="cart-empty"><p>Your cart is empty</p><button class="btn" data-close>Continue shopping</button></div>`;
+    $('#cartFoot').style.display = 'none';
+    return;
+  }
+  $('#cartFoot').style.display = '';
+  const left = Math.max(0, FREE - total);
+  $('#cartBody').innerHTML = `
+    <p class="ship-note">${left ? `עוד ${fmt(left)} למשלוח חינם` : 'מגיע לך משלוח חינם ✓'}</p>
+    <div class="ship-bar"><i style="width:${Math.min(100,total/FREE*100)}%"></i></div>` +
+    cart.map((l,i) => { const p = products.find(x=>x.id===l.id); return `
+    <div class="line">
+      <div class="thumb">${candleSVG(p)}</div>
+      <div>
+        <h4>${p.name}</h4>
+        <div class="meta">${l.size}</div>
+        <div class="qty"><button data-dec="${i}" aria-label="הפחתה">−</button><span>${l.qty}</span><button data-inc="${i}" aria-label="הוספה">+</button></div><br>
+        <button class="rm" data-rm="${i}">Remove</button>
+      </div>
+      <div class="lp">${fmt(sizePrice(p,l.size)*l.qty)}</div>
+    </div>`; }).join('');
+  $('#cartFoot').innerHTML = `
+    <div class="total"><span>Estimated total</span><span>${fmt(total)}</span></div>
+    <small>Taxes, discounts and shipping calculated at checkout</small>
+    <button class="btn dark" id="checkout">Check out</button>`;
+}
+$('#cartBody').addEventListener('click', e => {
+  const t = e.target;
+  if (t.dataset.inc) cart[+t.dataset.inc].qty++;
+  else if (t.dataset.dec) { const l = cart[+t.dataset.dec]; l.qty--; if (!l.qty) cart.splice(+t.dataset.dec,1); }
+  else if (t.dataset.rm) cart.splice(+t.dataset.rm,1);
+  else return;
+  save(); renderCart();
+});
+$('#cartFoot').addEventListener('click', e => { if (e.target.id === 'checkout') toast('זהו אתר הדגמה – התשלום אינו פעיל'); });
+
+/* ---------- Quick view ---------- */
+function openProduct(id) {
+  const p = products.find(x => x.id === id);
+  const sizes = ['jar','pillar'].includes(p.type) ? ['220g','400g'] : [defaultSize(p)];
+  let sel = sizes[0];
+  const box = $('#modalBox');
+  const draw = () => {
+    box.innerHTML = `
+      <button class="close" data-close aria-label="סגירה"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+      <div class="modal-art always-lit">${candleSVG(p)}</div>
+      <div class="modal-text">
+        <span class="vendor">Vendor: RONEE</span>
+        <h2>${p.name}</h2>
+        <div class="price">${fmt(sizePrice(p, sel))}${p.was ? ` <s style="color:#999;font-size:13px">${fmt(p.was)}</s>` : ''}</div>
+        <p>${p.notes}. נוצק בעבודת יד בסטודיו RONEE משעוות סויה טבעית ופתילת כותנה, באצוות קטנות. ניחוח עמוק שמתפשט בחדר בעדינות, בעירה נקייה ואחידה.</p>
+        <div class="sizes">${sizes.map(s=>`<button data-size="${s}" class="${s===sel?'on':''}">${s}</button>`).join('')}</div>
+        <button class="btn dark" id="modalAdd" ${p.sold?'disabled':''}>${p.sold?'Sold out':'Add to cart'}</button>
+        <div class="specs">
+          <div><b>Scent family:</b> ${p.scent}</div>
+          <div><b>Burn time:</b> ${p.type==='bowl'?'~90':p.type==='travel'?'~20':p.type==='taper'?'~8':'~50'} שעות</div>
+          <div><b>Wax:</b> 100% soy wax · Cotton wick</div>
+        </div>
+      </div>`;
+  };
+  draw();
+  box.onclick = e => {
+    const s = e.target.closest('[data-size]');
+    if (s) { sel = s.dataset.size; draw(); }
+    if (e.target.id === 'modalAdd') { addToCart(p.id, sel); closeAll(); }
+  };
+  open('#modal');
+}
+
+/* ---------- Panels ---------- */
+function open(sel) { closeAll(true); $(sel).classList.add('on'); $('#overlay').classList.add('on'); document.body.style.overflow = 'hidden'; }
+function closeAll(keep) { ['#cart','#mobNav','#search','#modal'].forEach(s => $(s).classList.remove('on')); if (!keep) { $('#overlay').classList.remove('on'); document.body.style.overflow = ''; } }
+$('#openCart').onclick = () => open('#cart');
+$('#burger').onclick = () => open('#mobNav');
+$('#openSearch').onclick = () => { open('#search'); setTimeout(()=>$('#searchInput').focus(), 300); };
+$('#overlay').onclick = () => closeAll();
+$('#modal').addEventListener('click', e => { if (e.target.id === 'modal') closeAll(); });
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-close]')) { closeAll(); return; }
+  const add = e.target.closest('[data-add]');
+  if (add) { e.stopPropagation(); addToCart(+add.dataset.add); return; }
+  const v = e.target.closest('[data-view]');
+  if (v) { e.preventDefault(); openProduct(+v.dataset.view); }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
+
+function runSearch(q) {
+  state.query = q.trim(); state.filter = 'all'; state.shown = PAGE;
+  document.querySelectorAll('#filters .chip').forEach(c => c.classList.toggle('on', c.dataset.f === 'all'));
+  render(); closeAll(); $('#grid').scrollIntoView({behavior:'smooth'});
+}
+$('#searchInput').addEventListener('keydown', e => { if (e.key === 'Enter') runSearch(e.target.value); });
+document.querySelectorAll('[data-q]').forEach(b => b.onclick = () => runSearch(b.dataset.q));
+
+/* ---------- Misc ---------- */
+let tt;
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(()=>t.classList.remove('on'), 2200); }
+
+$('#newsForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const v = $('#newsEmail').value.trim();
+  $('#newsOk').textContent = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? 'תודה! קוד ההנחה שלך: RONEE10' : 'נא להזין כתובת אימייל תקינה';
+  if (/@/.test(v)) $('#newsEmail').value = '';
+});
+
+const anns = document.querySelectorAll('#announce span'); let ai = 0;
+setInterval(() => { anns[ai].classList.remove('on'); ai = (ai+1) % anns.length; anns[ai].classList.add('on'); }, 4000);
+
+window.addEventListener('scroll', () => {
+  $('#header').classList.toggle('scrolled', scrollY > 10);
+  $('#toTop').classList.toggle('on', scrollY > 800);
+}, {passive:true});
+$('#toTop').onclick = () => scrollTo({top:0, behavior:'smooth'});
+
+/* Decorative art */
+$('#megaArt').innerHTML = candleSVG({type:'pillar', color:'#c98a5a', tall:true}).replace(/^<svg[^>]*>|<\/svg>$/g,'');
+$('#megaArt').setAttribute('viewBox','80 60 240 290');
+(function story() {
+  const s = $('#storyArt');
+  let html = `<defs><radialGradient id="sg" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#7a5236" stop-opacity=".8"/><stop offset="1" stop-color="#2c2321" stop-opacity="0"/></radialGradient></defs>
+    <rect width="600" height="460" fill="#2c2321"/><ellipse cx="300" cy="230" rx="360" ry="260" fill="url(#sg)"/>`;
+  const set = [
+    {x:180, s:.9, p:{type:'pillar', color:'#e9dfcf', tall:true}},
+    {x:300, s:1.1, p:{type:'jar', color:'#3b2a26', glass:'#5a4a44', short:'Amber Noir'}},
+    {x:420, s:.8, p:{type:'pillar', color:'#cdb89c', ribbed:true}},
+  ];
+  set.forEach(o => {
+    const inner = candleSVG(o.p).replace(/^<svg[^>]*>|<\/svg>$/g,'');
+    html += `<g transform="translate(${o.x - 200*o.s} ${420 - 340*o.s}) scale(${o.s})">${inner}</g>`;
+  });
+  s.innerHTML = html;
+})();
+
+render(); renderCart();
+</script>
+</body>
+</html>
