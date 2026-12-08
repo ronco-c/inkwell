@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>נרות יוקרה בעבודת יד | RONNE</title>
-<meta name="description" content="RONNE – סטודיו לנרות יוקרה בעבודת יד. שעוות סויה טבעית, ניחוחות עמוקים ועיצוב על-זמני.">
+<title>נרות יוקרה לבית | RONNE</title>
+<meta name="description" content="RONNE – מותג ישראלי לנרות יוקרה וריחות לבית. כלי אבן בגימור שיש, שעוות סויה ופתילות עץ.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Heebo:wght@300;400;500&display=swap" rel="stylesheet">
@@ -35,46 +35,68 @@ img,svg{display:block}
 .container{max-width:1440px;margin:0 auto;padding:0 40px}
 
 /* Announcement */
-.announce{background:var(--announce-bg);color:var(--announce-text);text-align:center;font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:10px 16px;overflow:hidden;height:40px;position:relative}
+.announce{background:var(--announce-bg);color:var(--announce-text);text-align:center;font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:8px 16px;overflow:hidden;height:34px;position:relative;font-size:11px}
 .announce span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(100%);transition:.6s ease}
 .announce span.on{opacity:1;transform:none}
 .announce a{border-bottom:1px solid currentColor;margin-inline-start:8px}
 
-/* Header */
-header{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--border);transition:box-shadow .3s}
-header.scrolled{box-shadow:0 2px 18px rgba(0,0,0,.05)}
-.head-top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:86px}
-.head-start{display:flex;align-items:center;gap:22px;font-size:12px}
+/* Header — transparent over the hero, solid on scroll or hover */
+header{position:sticky;top:0;z-index:40;background:#fff;color:#000;border-bottom:1px solid var(--border);transition:background .35s,color .35s,border-color .35s,box-shadow .35s}
+header.over{background:transparent;color:#fff;border-color:rgba(255,255,255,.28)}
+header.over:hover,header.over:focus-within{background:#fff;color:#000;border-color:var(--border)}
+header.solid{box-shadow:0 2px 18px rgba(0,0,0,.05)}
+.head-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;height:76px;gap:24px}
+.head-start{display:flex;align-items:center;gap:18px}
 .head-end{display:flex;justify-content:flex-end;align-items:center;gap:22px}
-.logo{font-family:"Jost",sans-serif;font-weight:300;font-size:34px;letter-spacing:12px;padding-inline-start:12px;line-height:1}
-.logo small{display:block;text-align:center;font-size:9px;letter-spacing:5px;margin-top:6px;color:var(--muted);font-weight:400}
+.logo{font-family:"Jost",sans-serif;font-weight:300;font-size:30px;letter-spacing:11px;line-height:1;white-space:nowrap}
+.logo small{display:block;font-size:8.5px;letter-spacing:4.5px;margin-top:6px;opacity:.7;font-weight:400}
 .icon-btn{position:relative;width:22px;height:22px;display:grid;place-items:center}
 .icon-btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.3}
-.icon-btn:hover{color:var(--accent)}
-.cart-count{position:absolute;top:-7px;inset-inline-end:-9px;background:var(--accent);color:#fff;font-size:10px;min-width:17px;height:17px;border-radius:50%;display:grid;place-items:center;letter-spacing:0;transform:scale(0);transition:transform .25s}
+.icon-btn:hover{opacity:.6}
+.cart-count{position:absolute;top:-7px;inset-inline-end:-9px;background:var(--gold);color:#fff;font-size:10px;min-width:17px;height:17px;border-radius:50%;display:grid;place-items:center;letter-spacing:0;transform:scale(0);transition:transform .25s}
 .cart-count.show{transform:scale(1)}
-.appt{font-size:12px;letter-spacing:1px;border-bottom:1px solid transparent}
-.appt:hover{border-color:currentColor}
 .burger{display:none}
-
-nav.main{display:flex;justify-content:center;gap:34px;height:48px;align-items:stretch}
+nav.main{display:flex;justify-content:center;gap:30px;height:76px;align-items:stretch}
 nav.main>div{position:static;display:flex;align-items:center}
-nav.main>div>a{font-size:12.5px;letter-spacing:2px;text-transform:uppercase;position:relative;padding:4px 0}
-nav.main>div>a::after{content:"";position:absolute;bottom:0;inset-inline:0;height:1px;background:var(--accent);transform:scaleX(0);transition:transform .3s}
-nav.main>div:hover>a{color:var(--accent)}
-nav.main>div:hover>a::after,nav.main a.active::after{transform:scaleX(1)}
+nav.main>div>a{font-size:12px;letter-spacing:2px;text-transform:uppercase;position:relative;padding:4px 0;white-space:nowrap}
+nav.main>div>a::after{content:"";position:absolute;bottom:0;inset-inline:0;height:1px;background:currentColor;transform:scaleX(0);transition:transform .3s}
+nav.main>div:hover>a::after{transform:scaleX(1)}
 nav.main .sale{color:#dd431c}
-.mega{position:absolute;inset-inline:0;top:100%;background:#fff;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:40px 0 46px;opacity:0;visibility:hidden;transform:translateY(-6px);transition:.25s ease}
-nav.main>div:hover .mega{opacity:1;visibility:visible;transform:none}
-.mega-inner{display:grid;grid-template-columns:repeat(3,1fr) 1.4fr;gap:40px}
+header.over:not(:hover):not(:focus-within) nav.main .sale{color:#ffd9c9}
+.mega{position:absolute;inset-inline:0;top:100%;background:#fff;color:#000;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:40px 0 46px;opacity:0;visibility:hidden;transform:translateY(-6px);transition:.25s ease}
+nav.main>div:hover .mega,nav.main>div:focus-within .mega{opacity:1;visibility:visible;transform:none}
+.mega-inner{display:grid;grid-template-columns:repeat(3,1fr) 1.5fr;gap:40px}
 .mega h4{font-size:11.5px;letter-spacing:2px;text-transform:uppercase;font-weight:500;margin-bottom:16px}
 .mega li{list-style:none;margin:9px 0;font-size:13px;letter-spacing:1px;color:var(--muted)}
 .mega li a:hover{color:var(--accent)}
-.mega li .tag{font-size:9px;letter-spacing:1.5px;color:var(--gold);margin-inline-start:6px;text-transform:uppercase}
-.mega-promo{background:var(--card-bg);display:flex;align-items:flex-end;justify-content:space-between;padding:24px;min-height:220px;position:relative;overflow:hidden}
-.mega-promo svg{position:absolute;inset-inline-end:10px;bottom:0;height:92%}
-.mega-promo p{position:relative;font-size:12px;letter-spacing:2px;text-transform:uppercase;max-width:160px}
-.mega-promo p b{display:block;font-weight:400;font-size:20px;letter-spacing:3px;margin-bottom:8px}
+.mega li .tag{font-size:9px;letter-spacing:1.5px;color:var(--gold);margin:0 8px;text-transform:uppercase}
+.mega-promo{position:relative;overflow:hidden;min-height:240px;display:flex;align-items:flex-end;padding:22px;color:#fff}
+.mega-promo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 72%;transition:transform 1.2s}
+.mega-promo:hover img{transform:scale(1.05)}
+.mega-promo::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(30,22,18,.6),transparent 60%)}
+.mega-promo p{position:relative;z-index:1;font-size:11px;letter-spacing:2px;text-transform:uppercase}
+.mega-promo p b{display:block;font-weight:400;font-size:19px;letter-spacing:3px;margin-bottom:4px}
+
+/* Hero */
+.hero{position:relative;height:min(92vh,880px);min-height:520px;margin-top:-77px;overflow:hidden;background:#cbbba8;color:#fff}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 74%;animation:heroZoom 7s ease-out both}
+@keyframes heroZoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(30,22,18,.38),rgba(30,22,18,0) 26%),linear-gradient(to top,rgba(30,22,18,.62),rgba(30,22,18,0) 52%)}
+.hero-text{position:absolute;z-index:2;inset-inline-start:max(5vw,16px);inset-inline-end:max(5vw,16px);bottom:clamp(44px,9vh,96px);max-width:560px}
+.hero-text .label{font-size:11px;letter-spacing:3px;text-transform:uppercase;opacity:.9}
+.hero-text h2{font-weight:300;font-size:clamp(34px,5.2vw,64px);letter-spacing:5px;text-transform:uppercase;line-height:1.08;margin:10px 0 14px}
+.hero-text p{font-weight:300;font-size:16px;line-height:1.8;max-width:440px;opacity:.95;margin-bottom:26px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn.white{background:#fff;color:#000;border-color:#fff}
+.btn.white:hover{background:transparent;color:#fff}
+.btn.ghost{border-color:#fff;color:#fff}
+.btn.ghost:hover{background:#fff;color:#000}
+.hero-cue{position:absolute;z-index:2;bottom:28px;inset-inline-end:max(5vw,16px);font-size:10.5px;letter-spacing:3px;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.hero-cue i{display:block;width:1px;height:38px;background:rgba(255,255,255,.7);animation:cue 2s infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.usp{display:flex;justify-content:center;gap:clamp(18px,4vw,56px);flex-wrap:wrap;padding:16px;border-bottom:1px solid var(--border);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.usp span{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.usp svg{width:16px;height:16px;stroke:var(--gold);fill:none;stroke-width:1.4}
 
 /* Breadcrumbs + collection intro */
 .crumbs{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);padding:26px 0 0;text-align:center}
@@ -138,7 +160,7 @@ nav.main>div:hover .mega{opacity:1;visibility:visible;transform:none}
 /* Story banner */
 .story{display:grid;grid-template-columns:1fr 1fr;background:var(--card-bg);margin-bottom:0}
 .story-art{min-height:460px;position:relative;background:#2c2321;overflow:hidden}
-.story-art svg{position:absolute;inset:0;width:100%;height:100%}
+.story-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%}
 .story-text{padding:70px 8%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:18px}
 .story-text .label{font-size:11px;letter-spacing:3px;color:var(--muted);text-transform:uppercase}
 .story-text h2{font-weight:300;font-size:32px;letter-spacing:3px;text-transform:uppercase;line-height:1.25}
@@ -242,17 +264,33 @@ footer li a:hover{color:var(--gold);opacity:1}
 .to-top.on{opacity:1;visibility:visible}
 .to-top svg{width:16px;height:16px;stroke:#000;fill:none;stroke-width:1.4}
 
+@media (max-width:1180px){
+  nav.main{gap:20px}
+  nav.main>div>a{font-size:11px;letter-spacing:1.5px}
+}
 @media (max-width:1100px){
   .grid{grid-template-columns:repeat(3,1fr)}
   .foot-grid{grid-template-columns:1fr 1fr}
 }
 @media (max-width:860px){
   .container{padding:0 16px}
-  nav.main,.appt{display:none}
+  nav.main{display:none}
+  .head-row{grid-template-columns:minmax(0,1fr) auto;height:64px;gap:10px}
+  .head-end{gap:18px}
+  .head-end a.icon-btn{display:none}
+  .hero-text{bottom:auto;top:96px}
+  .hero::after{background:linear-gradient(to bottom,rgba(30,22,18,.6),rgba(30,22,18,.25) 48%,rgba(30,22,18,0) 62%)}
+  .hero-text h2{font-size:34px;letter-spacing:4px}
+  .hero-text p{margin-bottom:18px}
+  .hero-btns .btn{padding:13px 26px}
+  .hero{margin-top:-65px;height:82svh;min-height:500px}
+  .hero img{object-position:54% 72%}
+  .hero-cue{display:none}
+  .hero-text p{font-size:15px}
+  .usp{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}
   .burger{display:grid}
-  .head-top{height:68px}
-  .logo{font-size:26px;letter-spacing:9px;padding-inline-start:9px}
-  .logo small{font-size:8px;letter-spacing:3px}
+  .logo{font-size:24px;letter-spacing:8px}
+  .logo small{font-size:7.5px;letter-spacing:3px}
   .head-end{gap:16px}
   .grid{grid-template-columns:repeat(2,1fr);gap:34px 12px}
   .intro h1{font-size:28px}
@@ -284,90 +322,100 @@ footer li a:hover{color:var(--gold);opacity:1}
 
 <div class="announce" id="announce">
   <span class="on">משלוח חינם בכל הארץ בהזמנה מעל ₪350</span>
-  <span>עטיפת מתנה מעוצבת בחינם לכל הזמנה</span>
-  <span>Winter Collection — עכשיו באתר <a href="#grid">לצפייה</a></span>
+  <span>The Stone Collection — חדש באתר <a href="#grid">לצפייה</a></span>
+  <span>מתנות לעסקים ולאירועים — דברו איתנו</span>
 </div>
 
-<header id="header">
-  <div class="container">
-    <div class="head-top">
-      <div class="head-start">
-        <button class="icon-btn burger" id="burger" aria-label="תפריט">
-          <svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
-        </button>
-        <button class="icon-btn" id="openSearch" aria-label="חיפוש">
-          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
-        </button>
-        <a class="appt" href="#">קביעת סדנה פרטית בסטודיו</a>
-      </div>
-      <a href="#" class="logo">RONNE<small>CANDLE STUDIO</small></a>
-      <div class="head-end">
-        <a class="icon-btn" href="#" aria-label="חשבון">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.4-4 4.4-6 8-6s6.6 2 8 6"/></svg>
-        </a>
-        <a class="icon-btn" href="#" aria-label="מועדפים">
-          <svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg>
-        </a>
-        <button class="icon-btn" id="openCart" aria-label="סל קניות">
-          <svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
-          <span class="cart-count" id="cartCount">0</span>
-        </button>
-      </div>
+<header id="header" class="over">
+  <div class="container head-row">
+    <div class="head-start">
+      <button class="icon-btn burger" id="burger" aria-label="תפריט">
+        <svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+      </button>
+      <a href="#" class="logo">RONNE<small>HOME FRAGRANCE</small></a>
     </div>
-  </div>
-  <nav class="main" aria-label="ראשי">
-    <div><a href="#">Home</a></div>
-    <div><a href="#" class="active">Candles</a></div>
-    <div><a href="#" class="sale">OUTLET – Winter Sale</a></div>
-    <div>
-      <a href="#">Shop All</a>
-      <div class="mega">
-        <div class="container mega-inner">
-          <div>
-            <h4>Shop by type</h4>
-            <ul>
-              <li><a href="#" data-f="jar">Glass Jar Candles</a></li>
-              <li><a href="#" data-f="pillar">Pillar Candles</a></li>
-              <li><a href="#" data-f="taper">Taper Candles</a></li>
-              <li><a href="#" data-f="sculpt">Sculptural Candles</a></li>
-              <li><a href="#" data-f="travel">Travel Tins</a></li>
-              <li><a href="#">Diffusers</a></li>
-            </ul>
+    <nav class="main" aria-label="ראשי">
+      <div>
+        <a href="#grid">Shop</a>
+        <div class="mega">
+          <div class="container mega-inner">
+            <div>
+              <h4>Shop by type</h4>
+              <ul>
+                <li><a href="#" data-f="jar">Stone Vessels</a></li>
+                <li><a href="#" data-f="pillar">Pillar Candles</a></li>
+                <li><a href="#" data-f="taper">Taper Candles</a></li>
+                <li><a href="#" data-f="sculpt">Sculptural Candles</a></li>
+                <li><a href="#" data-f="travel">Travel Tins</a></li>
+              </ul>
+            </div>
+            <div>
+              <h4>Shop by collection</h4>
+              <ul>
+                <li><a href="#">The Stone Collection<span class="tag">New</span></a></li>
+                <li><a href="#">Midnight Garden</a></li>
+                <li><a href="#">After Dusk</a></li>
+                <li><a href="#">Salt &amp; Stone</a></li>
+                <li><a href="#">The Classic Edit</a></li>
+              </ul>
+            </div>
+            <div>
+              <h4>Shop by scent</h4>
+              <ul>
+                <li><a href="#" data-f="floral">Floral</a></li>
+                <li><a href="#" data-f="woody">Woody</a></li>
+                <li><a href="#" data-f="fresh">Fresh</a></li>
+                <li><a href="#" data-f="gourmand">Gourmand</a></li>
+              </ul>
+            </div>
+            <a href="#grid" class="mega-promo">
+              <img src="images/lifestyle-table.jpg" alt="" loading="lazy">
+              <p><b>The Stone Collection</b>כלי אבן בגימור שיש</p>
+            </a>
           </div>
-          <div>
-            <h4>Shop by collection</h4>
-            <ul>
-              <li><a href="#">Ember – New collection<span class="tag">New</span></a></li>
-              <li><a href="#">Midnight Garden</a></li>
-              <li><a href="#">After Dusk</a></li>
-              <li><a href="#">Salt &amp; Stone</a></li>
-              <li><a href="#">Signature collection</a></li>
-              <li><a href="#">The Classic Edit</a></li>
-            </ul>
-          </div>
-          <div>
-            <h4>Shop by scent</h4>
-            <ul>
-              <li><a href="#" data-f="floral">Floral</a></li>
-              <li><a href="#" data-f="woody">Woody</a></li>
-              <li><a href="#" data-f="fresh">Fresh</a></li>
-              <li><a href="#" data-f="gourmand">Gourmand</a></li>
-              <li><a href="#">Gift Card</a></li>
-            </ul>
-          </div>
-          <a href="#grid" class="mega-promo">
-            <p><b>EMBER</b>הקולקציה החדשה כבר כאן</p>
-            <svg viewBox="0 0 200 260" aria-hidden="true" class="always-lit" id="megaArt"></svg>
-          </a>
         </div>
       </div>
+      <div><a href="#">New In</a></div>
+      <div><a href="#">Gift Sets</a></div>
+      <div><a href="#">Corporate</a></div>
+      <div><a href="#" class="sale">Outlet</a></div>
+      <div><a href="#story">Our Story</a></div>
+    </nav>
+    <div class="head-end">
+      <button class="icon-btn" id="openSearch" aria-label="חיפוש">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      </button>
+      <a class="icon-btn" href="#" aria-label="חשבון">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.4-4 4.4-6 8-6s6.6 2 8 6"/></svg>
+      </a>
+      <button class="icon-btn" id="openCart" aria-label="סל קניות">
+        <svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
     </div>
-    <div><a href="#">Custom Made</a></div>
-    <div><a href="#">Workshops</a></div>
-    <div><a href="#">About us</a></div>
-    <div><a href="#">Journal</a></div>
-  </nav>
+  </div>
 </header>
+
+<section class="hero" aria-label="The Stone Collection">
+  <img src="images/lifestyle-table.jpg" alt="נר RONNE בכלי אבן בגימור שיש על שולחן עץ בסלון מואר">
+  <div class="hero-text">
+    <span class="label">New · The Stone Collection</span>
+    <h2>Quiet Light</h2>
+    <p>כלי אבן בגימור שיש, פתילת עץ שמפצפצת בעדינות וניחוח שממלא את הבית. האור השקט של הערב.</p>
+    <div class="hero-btns">
+      <a href="#grid" class="btn white">Shop now</a>
+      <a href="#story" class="btn ghost">Our story</a>
+    </div>
+  </div>
+  <div class="hero-cue"><i></i>Scroll</div>
+</section>
+
+<div class="usp">
+  <span><svg viewBox="0 0 24 24"><path d="M2 7h12v10H2zM14 10h4l3 3v4h-7"/><circle cx="6" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>משלוח חינם מעל ₪350</span>
+  <span><svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12"/><path d="M3 13h18M12 9v12M12 9c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1"/></svg>עטיפת מתנה חינם</span>
+  <span><svg viewBox="0 0 24 24"><path d="M12 3c3 4 5 6.5 5 10a5 5 0 0 1-10 0c0-3.5 2-6 5-10z"/></svg>שעוות סויה · פתילת עץ</span>
+  <span><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>14 ימים להחזרה</span>
+</div>
 
 <main>
   <div class="container">
@@ -376,7 +424,7 @@ footer li a:hover{color:var(--gold);opacity:1}
       <div class="label">Collection</div>
       <h1>Luxury Candles</h1>
       <p>בקולקציית הנרות שלנו, כל נר מספר סיפור ייחודי. כל ניחוח נולד מתוך מחשבה על הבית שבו ידלוק – על האווירה שלו, על הרגעים השקטים ועל האנשים שמתכנסים סביבו.</p>
-      <p>שעוות סויה טבעית, פתילות כותנה, שמנים ארומטיים משובחים ויציקה ידנית בסטודיו – מתחברים יחד ליצירה אחת מדויקת: על-זמנית, אלגנטית ומלאת אופי. נר שלא רק מאיר חדר, אלא מלווה ערב שלם.</p>
+      <p>שעוות סויה טבעית, פתילות כותנה, שמנים ארומטיים משובחים ועיצוב נקי – מתחברים יחד ליצירה אחת מדויקת: על-זמנית, אלגנטית ומלאת אופי. נר שלא רק מאיר חדר, אלא מלווה ערב שלם.</p>
     </section>
 
     <div class="toolbar">
@@ -415,12 +463,12 @@ footer li a:hover{color:var(--gold);opacity:1}
     </div>
   </div>
 
-  <section class="story">
-    <div class="story-art"><svg viewBox="0 0 600 460" preserveAspectRatio="xMidYMid slice" id="storyArt" class="always-lit" aria-hidden="true"></svg></div>
+  <section class="story" id="story">
+    <div class="story-art"><img src="images/lifestyle-armchair.jpg" alt="נר RONNE על שולחן עץ ליד כורסה וספר פתוח" loading="lazy"></div>
     <div class="story-text">
-      <span class="label">Meet the maker</span>
-      <h2>נוצק ביד.<br>נדלק בבית.</h2>
-      <p>כל נר של RONNE נוצק בעבודת יד בסטודיו הקטן שלנו, באצוות קטנות. אנחנו בוחרים כל ניחוח בקפידה, בודקים כל פתילה ומחכים בסבלנות שהשעווה תתייצב – כדי שהנר שיגיע אלייך ידלוק נקי, אחיד ומלא ריח עד הסוף.</p>
+      <span class="label">Our story</span>
+      <h2>נבחר בקפידה.<br>נדלק בבית.</h2>
+      <p>RONNE נולד מתוך אהבה לרגעים השקטים של הבית. אנחנו בוחרים כל ניחוח בקפידה, בודקים כל דגם בבעירה לפני שהוא עולה לאתר ומקפידים על חומרים נקיים – כדי שהנר שיגיע אלייך ידלוק נקי, אחיד ומלא ריח עד הסוף.</p>
       <a href="#" class="btn">About us</a>
     </div>
   </section>
@@ -450,7 +498,7 @@ footer li a:hover{color:var(--gold);opacity:1}
     <div class="foot-grid">
       <div>
         <div class="foot-logo">RONNE</div>
-        <p class="foot-about">סטודיו לנרות יוקרה בעבודת יד. שעוות סויה טבעית, ניחוחות עמוקים ועיצוב על-זמני – לבית, למתנה ולרגעים הקטנים.</p>
+        <p class="foot-about">מותג ישראלי לנרות ולריחות לבית. כלי אבן בגימור שיש, ניחוחות עמוקים ועיצוב על-זמני – לבית, למתנה ולרגעים הקטנים.</p>
         <div class="social">
           <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg></a>
           <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h2.5V4.5H14A3.5 3.5 0 0 0 10.5 8v2.5H8V14h2.5v6.5H14V14h2.5l.5-3.5h-3V8z"/></svg></a>
@@ -461,7 +509,7 @@ footer li a:hover{color:var(--gold);opacity:1}
         <h6>Inside Ronne</h6>
         <ul>
           <li><a href="#">About us</a></li>
-          <li><a href="#">Workshops</a></li>
+          <li><a href="#">Corporate Gifts</a></li>
           <li><a href="#">Collabs &amp; Events</a></li>
           <li><a href="#">Journal</a></li>
           <li><a href="#">Press</a></li>
@@ -516,15 +564,15 @@ footer li a:hover{color:var(--gold);opacity:1}
     <a href="#">Candles</a>
     <a href="#" style="color:#dd431c">OUTLET – Winter Sale</a>
     <a href="#">Shop All</a>
-    <a href="#" class="sub" data-f="jar">Glass Jar Candles</a>
+    <a href="#" class="sub" data-f="jar">Stone Vessels</a>
     <a href="#" class="sub" data-f="pillar">Pillar Candles</a>
     <a href="#" class="sub" data-f="taper">Taper Candles</a>
     <a href="#" class="sub" data-f="sculpt">Sculptural Candles</a>
     <a href="#" class="sub" data-f="travel">Travel Tins</a>
-    <a href="#">Custom Made</a>
-    <a href="#">Workshops</a>
-    <a href="#">About us</a>
-    <a href="#">Journal</a>
+    <a href="#">New In</a>
+    <a href="#">Gift Sets</a>
+    <a href="#">Corporate</a>
+    <a href="#story">Our Story</a>
     <a href="#">Log in</a>
   </div>
 </aside>
@@ -815,7 +863,7 @@ function openProduct(id) {
         <span class="vendor">Vendor: RONNE</span>
         <h2>${p.name}</h2>
         <div class="price">${fmt(sizePrice(p, sel))}${p.was ? ` <s style="color:#999;font-size:13px">${fmt(p.was)}</s>` : ''}</div>
-        <p>${p.notes}. נוצק בעבודת יד בסטודיו RONNE משעוות סויה טבעית ופתילת כותנה, באצוות קטנות. ניחוח עמוק שמתפשט בחדר בעדינות, בעירה נקייה ואחידה.</p>
+        <p>${p.notes}. שעוות סויה טבעית ופתילה שנבחרה במיוחד לגודל הכלי. ניחוח עמוק שמתפשט בחדר בעדינות, בעירה נקייה ואחידה.</p>
         <div class="sizes">${sizes.map(s=>`<button data-size="${s}" class="${s===sel?'on':''}">${s}</button>`).join('')}</div>
         <button class="btn dark" id="modalAdd" ${p.sold?'disabled':''}>${p.sold?'Sold out':'Add to cart'}</button>
         <div class="specs">
@@ -874,29 +922,15 @@ const anns = document.querySelectorAll('#announce span'); let ai = 0;
 setInterval(() => { anns[ai].classList.remove('on'); ai = (ai+1) % anns.length; anns[ai].classList.add('on'); }, 4000);
 
 window.addEventListener('scroll', () => {
-  $('#header').classList.toggle('scrolled', scrollY > 10);
+  const top = scrollY < 40;
+  $('#header').classList.toggle('over', top);
+  $('#header').classList.toggle('solid', !top);
   $('#toTop').classList.toggle('on', scrollY > 800);
 }, {passive:true});
+window.dispatchEvent(new Event('scroll'));
 $('#toTop').onclick = () => scrollTo({top:0, behavior:'smooth'});
 
 /* Decorative art */
-$('#megaArt').innerHTML = candleSVG({type:'pillar', color:'#c98a5a', tall:true}).replace(/^<svg[^>]*>|<\/svg>$/g,'');
-$('#megaArt').setAttribute('viewBox','80 60 240 290');
-(function story() {
-  const s = $('#storyArt');
-  let html = `<defs><radialGradient id="sg" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#7a5236" stop-opacity=".8"/><stop offset="1" stop-color="#2c2321" stop-opacity="0"/></radialGradient></defs>
-    <rect width="600" height="460" fill="#2c2321"/><ellipse cx="300" cy="230" rx="360" ry="260" fill="url(#sg)"/>`;
-  const set = [
-    {x:180, s:.9, p:{type:'pillar', color:'#e9dfcf', tall:true}},
-    {x:300, s:1.1, p:{type:'jar', color:'#3b2a26', glass:'#5a4a44', short:'Amber Noir'}},
-    {x:420, s:.8, p:{type:'pillar', color:'#cdb89c', ribbed:true}},
-  ];
-  set.forEach(o => {
-    const inner = candleSVG(o.p).replace(/^<svg[^>]*>|<\/svg>$/g,'');
-    html += `<g transform="translate(${o.x - 200*o.s} ${420 - 340*o.s}) scale(${o.s})">${inner}</g>`;
-  });
-  s.innerHTML = html;
-})();
 
 render(); renderCart();
 </script>
