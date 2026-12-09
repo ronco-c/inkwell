@@ -198,6 +198,20 @@ header.small .logo b{font-size:28px}
 .ticks li{display:flex;gap:12px;align-items:center;font-size:15px}
 .ticks li::before{content:"";width:18px;height:1px;background:var(--gold)}
 
+/* Colour Edit band */
+.colour{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);background:var(--paper)}
+.colour-copy{padding:clamp(40px,6vw,90px);display:flex;flex-direction:column;justify-content:center;gap:18px}
+.colour-copy .caps{color:var(--gold)}
+.colour-copy h2{font:400 clamp(34px,4vw,52px)/1.05 var(--serif)}
+.colour-copy p{color:var(--soft);font-size:16px;max-width:440px}
+.colour-media{position:relative;aspect-ratio:3/2;overflow:hidden}
+.colour-media img{width:100%;height:100%;object-fit:cover;transition:transform 2s var(--ease)}
+.colour:hover .colour-media img{transform:scale(1.03)}
+.swatches{display:flex;flex-wrap:wrap;gap:12px;margin:4px 0 8px}
+.swatches button{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:11.5px;color:var(--soft);unicode-bidi:plaintext}
+.swatches i{width:38px;height:38px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);outline:1px solid transparent;outline-offset:3px;transition:outline-color .3s,transform .4s var(--ease)}
+.swatches button:hover i{outline-color:var(--ink);transform:translateY(-3px)}
+
 /* Promise */
 .promise{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,90px);align-items:center}
 .promise-media{aspect-ratio:4/3;overflow:hidden}
@@ -410,6 +424,8 @@ footer li a:hover{color:var(--gold2)}
   .add::before{content:"+";font:300 22px/36px var(--sans)}
   .gift{grid-template-columns:1fr}
   .promise{grid-template-columns:1fr}
+  .colour{grid-template-columns:1fr}
+  .colour-media{grid-row:1}
   .tiers{grid-template-columns:1fr}
   .ladder{--k:6px;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x proximity;gap:22px;margin-inline:-16px;padding-inline:16px}
   .rung{scroll-snap-align:center}
@@ -457,6 +473,7 @@ footer li a:hover{color:var(--gold2)}
               <h4>By material</h4>
               <ul>
                 <li><a href="#shop" data-f="stone">Marble Look</a></li>
+                <li><a href="#shop" data-f="colour">Coloured Glass</a></li>
                 <li><a href="#shop" data-f="glass">Frosted Glass</a></li>
                 <li><a href="#shop" data-f="ceramic">Porcelain</a></li>
                 <li><a href="#shop" data-f="pillar">Pillars</a></li>
@@ -476,14 +493,15 @@ footer li a:hover{color:var(--gold2)}
               <h4>Collections</h4>
               <ul>
                 <li><a href="#shop" data-f="stone">The Marble Edit</a></li>
+                <li><a href="#colour">The Colour Edit</a></li>
                 <li><a href="#shop" data-f="glass">Signature Glass</a></li>
                 <li><a href="#shop" data-f="ceramic">Porcelaine</a></li>
                 <li><a href="#gift">The Gift Edition</a></li>
               </ul>
             </div>
-            <a href="#gift" class="mega-card">
-              <img class="lz" src="img/blanc-ivoire-card.webp" alt="" loading="lazy" onload="this.classList.add('ld')">
-              <p><b>The Gift Edition</b>נר ומארז מתנה מוזהב</p>
+            <a href="#colour" class="mega-card">
+              <img class="lz" src="img/colour-edit-card.webp" alt="" loading="lazy" onload="this.classList.add('ld')">
+              <p><b>The Colour Edit</b>חדש: זכוכית צבעונית ומכסה עץ</p>
             </a>
           </div>
         </div>
@@ -528,12 +546,19 @@ footer li a:hover{color:var(--gold2)}
       <p>שלוש פתילות, אור חם וניחוח עמוק של אוד, פצ׳ולי וטבק. לערבים הארוכים.</p>
       <div class="row"><button class="btn solid" data-view="2">לגלות את הנר</button><span class="price"><bdi>₪249</bdi></span></div>
     </div>
+    <div class="hc">
+      <span class="caps">New · The Colour Edit</span>
+      <h1>Couleurs</h1>
+      <p>שישה גוונים של זכוכית צבעונית, מכסה עץ עם הטבעת הלוגו וניחוחות חדשים – מאמרלד ועד כחול לילה.</p>
+      <div class="row"><a href="#shop" class="btn solid" data-f="colour">לקולקציה</a><span class="price"><small style="font:300 13px var(--sans);color:var(--muted)">החל מ-</small><bdi>₪89</bdi></span></div>
+    </div>
   </div>
   <div class="hero-media" id="heroMedia">
     <div class="slide on"><img src="img/nero-marble.webp" alt="נר Nero Marquina בכלי בגימור דמוי שיש שחור-לבן ליד מארז מתנה"></div>
     <div class="slide"><img src="img/carrara.webp" alt="נר Carrara בכלי בגימור דמוי שיש לבן עם מכסה תואם" loading="lazy"></div>
     <div class="slide"><img src="img/after-dusk.webp" alt="נר After Dusk בשלוש פתילות בקערה בגימור שיש שחור ליד מארז מתנה" loading="lazy"></div>
-    <div class="bars" id="bars"><button class="on" aria-label="שקופית 1"><i></i></button><button aria-label="שקופית 2"><i></i></button><button aria-label="שקופית 3"><i></i></button></div>
+    <div class="slide"><img src="img/colour-edit.webp" alt="קולקציית נרות Ronné בזכוכית צבעונית עם מכסי עץ" loading="lazy"></div>
+    <div class="bars" id="bars"><button class="on" aria-label="שקופית 1"><i></i></button><button aria-label="שקופית 2"><i></i></button><button aria-label="שקופית 3"><i></i></button><button aria-label="שקופית 4"><i></i></button></div>
     <div class="arrows"><button id="prev" aria-label="הקודם"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><button id="next" aria-label="הבא"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button></div>
   </div>
 </section>
@@ -549,7 +574,7 @@ footer li a:hover{color:var(--gold2)}
   <div class="sh rv"><span class="caps">Shop by material</span><h2>Made to be kept</h2><p>כלים שנשארים על המדף גם אחרי שהנר נגמר.</p></div>
   <div class="mats">
     <a href="#shop" class="mat rv" data-f="stone"><img class="lz" src="img/carrara-sq.webp" alt="" loading="lazy" onload="this.classList.add('ld')"><div><b>Marble Look</b><small>גימור דמוי שיש</small></div></a>
-    <a href="#shop" class="mat rv" style="--d:.1s" data-f="stone"><img class="lz" src="img/travertine-sq.webp" alt="" loading="lazy" onload="this.classList.add('ld')"><div><b>Travertine Look</b><small>גימור דמוי טרוורטין</small></div></a>
+    <a href="#shop" class="mat rv" style="--d:.1s" data-f="colour"><img class="lz" src="img/emeraude-sq.webp" alt="" loading="lazy" onload="this.classList.add('ld')"><div><b>Coloured Glass</b><small>זכוכית צבעונית · חדש</small></div></a>
     <a href="#shop" class="mat rv" style="--d:.2s" data-f="glass"><img class="lz" src="img/fig-cedar-sq.webp" alt="" loading="lazy" onload="this.classList.add('ld')"><div><b>Frosted Glass</b><small>זכוכית חלבית ומכסה עץ</small></div></a>
     <a href="#shop" class="mat rv" style="--d:.3s" data-f="pillar"><img class="lz" src="img/sage-pillar-sq.webp" alt="" loading="lazy" onload="this.classList.add('ld')"><div><b>Pillars</b><small>נרות עמוד מעוצבים</small></div></a>
   </div>
@@ -561,6 +586,7 @@ footer li a:hover{color:var(--gold2)}
     <div class="chips" id="chips">
       <button class="chip on" data-f="all">הכל</button>
       <button class="chip" data-f="stone">Marble Look</button>
+      <button class="chip" data-f="colour">Colour</button>
       <button class="chip" data-f="glass">Glass</button>
       <button class="chip" data-f="ceramic">Porcelain</button>
       <button class="chip" data-f="pillar">Pillars</button>
@@ -580,6 +606,17 @@ footer li a:hover{color:var(--gold2)}
     </div>
   </div>
   <div class="grid" id="grid"></div>
+</section>
+
+<section class="colour" id="colour">
+  <div class="colour-copy">
+    <span class="caps rv">New · The Colour Edit</span>
+    <h2 class="rv" style="--d:.08s">צבע אחד<br>משנה חדר.</h2>
+    <p class="rv" style="--d:.16s">זכוכית צבעונית בגימור מט או שקוף, מכסה עץ עם הטבעת הלוגו והטבעה מוזהבת. שישה גוונים – כל אחד עם ניחוח משלו.</p>
+    <div class="swatches rv" style="--d:.22s" id="swatches"></div>
+    <div class="rv" style="--d:.3s"><a href="#shop" class="btn" data-f="colour">לכל הגוונים</a></div>
+  </div>
+  <div class="colour-media"><img class="lz" src="img/colour-edit.webp" alt="קולקציית נרות Ronné בזכוכית צבעונית עם מכסי עץ" loading="lazy" onload="this.classList.add('ld')"></div>
 </section>
 
 <section class="sec ladder-sec" id="sizes">
@@ -696,6 +733,7 @@ footer li a:hover{color:var(--gold2)}
     </div>
     <div class="mlinks">
       <a href="#shop" data-f="all">כל הנרות</a>
+      <a href="#shop" data-f="colour">קולקציית הצבעים</a>
       <a href="#gift" data-close>מארזי מתנה</a>
       <a href="#corporate" data-close>מתנות לעסקים</a>
       <a href="#sizes" data-close>מדריך גדלים</a>
@@ -729,8 +767,8 @@ const sq = f => IMG + f + '-sq.webp', card = f => IMG + f + '-card.webp', full =
 const ld = "onload=\"this.classList.add('ld')\"";
 const fmt = n => `<bdi>₪${n.toLocaleString('en-US')}</bdi>`;
 
-const KIND = {stone:'Marble Look', glass:'Frosted Glass', ceramic:'Porcelain', pillar:'Pillar', bowl:'3-Wick'};
-const VESSEL = {stone:'גימור דמוי שיש', glass:'זכוכית חלבית', ceramic:'פורצלן מזוגג', pillar:'נר עמוד עצמאי', bowl:'קערה בגימור דמוי שיש'};
+const KIND = {stone:'Marble Look', colour:'Coloured Glass', glass:'Frosted Glass', ceramic:'Porcelain', pillar:'Pillar', bowl:'3-Wick'};
+const VESSEL = {stone:'גימור דמוי שיש', colour:'זכוכית צבעונית ומכסה עץ', glass:'זכוכית חלבית', ceramic:'פורצלן מזוגג', pillar:'נר עמוד עצמאי', bowl:'קערה בגימור דמוי שיש'};
 const products = [
   {id:1,  name:'Carrara',            type:'stone',   scent:'fresh',    img:['carrara','carrara-2'],       price:179, notes:'פשתן לבן, תה לבן, מושק', tag:'New', added:16},
   {id:2,  name:'After Dusk',         type:'bowl',    scent:'woody',    img:['after-dusk'],                price:249, notes:'אוד, פצ׳ולי, טבק', tag:'New', added:15},
@@ -746,6 +784,12 @@ const products = [
   {id:12, name:'Linen White',        type:'glass',   scent:'fresh',    img:['linen-white'],               price:109, notes:'פשתן, ברגמוט, עץ אלון', added:6},
   {id:13, name:'The Ivory Pillar',   type:'pillar',  scent:'fresh',    img:['ivory-pillar'],              price:69,  notes:'מושק לבן, שנהב', added:4},
   {id:14, name:'Sage Ribbed Pillar', type:'pillar',  scent:'floral',   img:['sage-pillar'],               price:79,  notes:'עלי תאנה, יסמין', added:3},
+  {id:15, name:'Émeraude',           type:'colour',  scent:'woody',    img:['emeraude','colour-edit'],    price:129, notes:'עלה תאנה ירוק, ארז, ברגמוט', tag:'New', added:22, c:'#1f6b47'},
+  {id:16, name:'Bleu Nuit',          type:'colour',  scent:'floral',   img:['bleu-nuit'],                 price:129, notes:'לבנדר, אירוס, ארז כחול', tag:'New', added:21, c:'#1d3a9a'},
+  {id:17, name:'Gris Perle',         type:'colour',  scent:'gourmand', img:['gris-perle'],                price:129, notes:'קשמיר, טונקה, מושק', added:20, c:'#8c929b'},
+  {id:18, name:'Ardoise',            type:'colour',  scent:'woody',    img:['ardoise'],                   price:129, notes:'ענבר מעושן, לבדנום, עץ שרוף', added:19, c:'#45403d'},
+  {id:19, name:'Forêt',              type:'colour',  scent:'woody',    img:['foret'],                     price:129, notes:'ווטיבר, ברוש, טחב אלון', added:18, c:'#1e3b2c'},
+  {id:20, name:'Olivier',            type:'colour',  scent:'fresh',    img:['olivier'],                   price:129, notes:'עלה זית, בזיליקום, ליים', added:17, c:'#8fa04e'},
 ];
 const byId = id => products.find(p => p.id === id);
 
@@ -795,6 +839,7 @@ function vessel(shape, z, box, f = 1, rich = true) {
 }
 const vsvg = (shape, z, box, H, f) => `<svg viewBox="0 ${-H} ${box} ${H + .5}" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${vessel(shape, z, box, f, false)}</svg>`;
 const TYPES = Object.keys(KIND);
+$('#swatches').innerHTML = products.filter(p => p.type === 'colour').map(p => `<button data-view="${p.id}" aria-label="${p.name}"><i style="--c:${p.c}"></i>${p.name}</button>`).join('');
 
 /* ---------- Collection ---------- */
 const state = {f:'all', sort:'featured'};
@@ -803,6 +848,7 @@ const reveal = root => (root || document).querySelectorAll('.rv:not(.in)').forEa
 
 function list() {
   let l = products.filter(p => state.f === 'all' || (TYPES.includes(state.f) ? p.type === state.f : p.scent === state.f));
+  if (state.sort === 'featured') l.sort((a, b) => (b.tag === 'New') - (a.tag === 'New'));
   if (state.sort === 'low') l.sort((a, b) => a.price - b.price);
   if (state.sort === 'high') l.sort((a, b) => b.price - a.price);
   if (state.sort === 'new') l.sort((a, b) => b.added - a.added);
