@@ -248,8 +248,17 @@ footer li a:hover{color:var(--gold);opacity:1}
 .drawer-foot .btn{width:100%;text-align:center}
 .cart-empty{text-align:center;padding:60px 0;color:var(--muted);letter-spacing:1px}
 .cart-empty .btn{margin-top:20px}
-.mob-nav a{display:block;padding:15px 0;border-bottom:1px solid var(--border);font-size:13px;letter-spacing:2px;text-transform:uppercase}
-.mob-nav .sub{padding-inline-start:16px;color:var(--muted);font-size:12px}
+.mob-nav{display:flex;flex-direction:column;gap:26px;padding-top:22px;padding-bottom:28px}
+.mob-logo{font-weight:300;font-size:20px;letter-spacing:8px}
+.mob-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mob-tiles a{position:relative;aspect-ratio:1/1;overflow:hidden;color:#fff;display:block}
+.mob-tiles img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mob-tiles a::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(30,22,18,.55),transparent 55%)}
+.mob-tiles span{position:absolute;z-index:1;bottom:10px;inset-inline-start:12px;font-size:14px}
+.mob-links a{display:flex;justify-content:space-between;align-items:center;padding:11px 0;font-size:21px;font-weight:300}
+.mob-links a::after{content:"←";font-size:15px;color:var(--muted)}
+.mob-foot{margin-top:auto;display:flex;gap:18px;font-size:13px;color:var(--muted);border-top:1px solid var(--border);padding-top:18px}
+.chip,nav.main a,.mega li a{unicode-bidi:plaintext}
 
 /* Search */
 .search{position:fixed;inset-inline:0;top:0;background:#fff;z-index:70;padding:30px 0 40px;transform:translateY(-100%);transition:transform .4s cubic-bezier(.3,.7,.2,1),visibility .4s;visibility:hidden}
@@ -603,24 +612,23 @@ footer li a:hover{color:var(--gold);opacity:1}
 
 <aside class="drawer from-start" id="mobNav" aria-label="תפריט">
   <div class="drawer-head">
-    <h3>Menu</h3>
+    <span class="mob-logo">RONNÉ</span>
     <button data-close aria-label="סגירה"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
   </div>
   <div class="drawer-body mob-nav">
-    <a href="#">Home</a>
-    <a href="#">Candles</a>
-    <a href="#" style="color:#dd431c">OUTLET – Winter Sale</a>
-    <a href="#">Shop All</a>
-    <a href="#" class="sub" data-f="stone">Marble Look</a>
-    <a href="#" class="sub" data-f="glass">Glass Vessels</a>
-    <a href="#" class="sub" data-f="ceramic">Ceramic Vessels</a>
-    <a href="#" class="sub" data-f="pillar">Pillar Candles</a>
-    <a href="#" class="sub" data-f="bowl">3-Wick Candles</a>
-    <a href="#">New In</a>
-    <a href="#">Gift Sets</a>
-    <a href="#">Corporate</a>
-    <a href="#story">Our Story</a>
-    <a href="#">Log in</a>
+    <div class="mob-tiles">
+      <a href="#grid" data-f="stone"><img src="img/carrara-sq.webp" alt="" loading="lazy"><span>דמוי שיש</span></a>
+      <a href="#grid" data-f="glass"><img src="img/fig-cedar-sq.webp" alt="" loading="lazy"><span>זכוכית</span></a>
+      <a href="#grid" data-f="ceramic"><img src="img/fleur-doranger-sq.webp" alt="" loading="lazy"><span>פורצלן</span></a>
+      <a href="#grid" data-f="pillar"><img src="img/sage-pillar-sq.webp" alt="" loading="lazy"><span>נרות עמוד</span></a>
+    </div>
+    <div class="mob-links">
+      <a href="#grid" data-close>כל הנרות</a>
+      <a href="#" data-close>מארזי מתנה</a>
+      <a href="#" data-close>מתנות לעסקים</a>
+      <a href="#story" data-close>הסיפור שלנו</a>
+    </div>
+    <div class="mob-foot"><a href="#">התחברות</a><a href="#">וואטסאפ</a><a href="#">Instagram</a></div>
   </div>
 </aside>
 
