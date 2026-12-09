@@ -322,9 +322,46 @@ footer li a:hover{color:var(--gold2)}
 .mtext h2{font:400 42px/1 var(--serif);unicode-bidi:plaintext}
 .mtext .price{font:400 26px/1 var(--serif)}
 .mtext p{color:var(--soft);line-height:1.85}
-.sizes{display:flex;gap:8px}
-.sizes button{border:1px solid var(--line);padding:10px 18px;font-size:13px;transition:.3s}
-.sizes button.on{border-color:var(--ink)}
+.sz-head{display:flex;justify-content:space-between;align-items:baseline;font-size:13px}
+.sz-head b{font-weight:400}
+.sz-head a{color:var(--muted);text-decoration:underline;text-underline-offset:4px;font-size:12.5px}
+.sizes{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px}
+.v-vein{fill:none;stroke:var(--gold2);opacity:.45}
+.sizes button{border:1px solid var(--line);padding:10px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;transition:border-color .3s,background .3s}
+.sizes button:hover{border-color:#cdbfae}
+.sizes button.on{border-color:var(--ink);background:var(--paper)}
+.sizes svg{width:100%;height:46px}
+.sizes span{font-size:11px;letter-spacing:.06em;line-height:1.2;text-align:center}
+.sizes small{display:block;color:var(--muted);font-size:11px}
+.sz-info{font-size:13px;color:var(--soft);background:var(--paper);padding:10px 14px;display:flex;flex-wrap:wrap;gap:4px 14px}
+.sz-info b{font-weight:400;color:var(--ink)}
+.v-body{fill:var(--paper2);stroke:var(--soft)}
+.v-lid{fill:none;stroke:var(--soft)}
+.v-wick{stroke:var(--soft)}
+.v-flame{fill:var(--gold)}
+.card-info .price small{font:300 12px var(--sans);color:var(--muted);margin-inline-end:4px}
+.card-info .sz{display:block;font:300 12px var(--sans);color:var(--muted);margin-top:6px;text-align:left}
+
+/* Size ladder */
+.ladder-sec{background:var(--dark);color:var(--cream);overflow:hidden}
+.ladder-sec .sh h2{color:var(--cream)}
+.ladder-sec .sh p{color:#b7aca3}
+.ladder{--k:min(9px,.78vw);display:flex;justify-content:center;align-items:flex-end;gap:clamp(14px,2.4vw,40px);direction:ltr;scrollbar-width:none}
+.rung{display:flex;flex-direction:column;align-items:center;color:var(--cream);flex:none}
+.rung svg{width:calc(var(--w) * var(--k));height:calc((var(--h) + 4) * var(--k));overflow:visible;transition:transform .7s var(--ease)}
+.rung:hover svg{transform:translateY(-8px)}
+.rung .base{align-self:stretch;height:1px;background:#4a3d38;margin:4px -20px 16px}
+.rung b{font:400 clamp(16px,1.6vw,22px)/1 var(--serif);white-space:nowrap}
+.rung span{direction:rtl;font-size:12px;color:#b7aca3;white-space:nowrap;margin-top:6px}
+.rung em{font-style:normal;font:400 clamp(15px,1.4vw,19px)/1 var(--serif);color:var(--gold2);margin-top:8px}
+.rung .v-body{fill:url(#marble);stroke:var(--gold2)}
+.rung .v-lid,.rung .v-wick{stroke:var(--gold2)}
+.rung .v-flame{fill:#f3c77a;stroke:none;transform-box:fill-box;transform-origin:50% 100%;animation:flick 2.6s ease-in-out infinite alternate}
+.rung:nth-child(2n) .v-flame{animation-delay:-1.3s}
+.sizes svg *,.rung svg *{vector-effect:non-scaling-stroke;stroke-width:1px}
+.v-flame{stroke:none}
+@keyframes flick{0%{transform:scale(1,1)}40%{transform:scale(.9,1.12)}100%{transform:scale(1.05,.92)}}
+.ladder-note{text-align:center;color:#b7aca3;font-size:13.5px;margin-top:34px}
 .specs{border-top:1px solid var(--line);padding-top:16px;display:grid;gap:7px;font-size:13.5px;color:var(--muted)}
 .specs b{color:var(--ink);font-weight:400}
 .mclose{position:absolute;top:14px;inset-inline-end:14px;z-index:3;width:40px;height:40px;border-radius:50%;background:rgba(251,249,246,.9);display:grid;place-items:center}
@@ -374,6 +411,10 @@ footer li a:hover{color:var(--gold2)}
   .gift{grid-template-columns:1fr}
   .promise{grid-template-columns:1fr}
   .tiers{grid-template-columns:1fr}
+  .ladder{--k:6px;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x proximity;gap:22px;margin-inline:-16px;padding-inline:16px}
+  .rung{scroll-snap-align:center}
+  .card-info .sz{text-align:right;margin-top:2px}
+  .sizes{grid-template-columns:repeat(var(--m),minmax(0,1fr))}
   .gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
   .gal a{flex:0 0 62%;scroll-snap-align:start}
   .trust{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -395,7 +436,8 @@ footer li a:hover{color:var(--gold2)}
 
 <div class="announce" aria-label="הודעות">
   <div class="marq" id="marq">
-    <span>יוקרה במחיר לכל כיס — נרות החל מ-₪69</span>
+    <span>יוקרה במחיר לכל כיס — נרות החל מ-₪49</span>
+    <span>מ-Petit ועד Monumental — 6 גדלים לכל ניחוח</span>
     <span>משלוח חינם בהזמנה מעל ₪299</span>
     <span>מארז מתנה מוזהב לכל נר</span>
     <span>The Marble Edit — חדש באתר</span>
@@ -448,6 +490,7 @@ footer li a:hover{color:var(--gold2)}
       </div>
       <a href="#shop" class="d-only" data-sort="new">New In</a>
       <a href="#gift" class="d-only">Gifts</a>
+      <a href="#sizes" class="d-only">Sizes</a>
     </nav>
 
     <a href="#" class="logo" aria-label="Ronné – דף הבית"><b>Ronné</b><small>Maison de Bougies</small></a>
@@ -471,13 +514,13 @@ footer li a:hover{color:var(--gold2)}
       <span class="caps">The Marble Edit · 01</span>
       <h1>Nero Marquina</h1>
       <p>גימור דמוי שיש שחור-לבן, הטבעה מוזהבת וניחוח של עשן גפרור, ווטיבר ופלפל שחור.</p>
-      <div class="row"><button class="btn solid" data-view="5">לגלות את הנר</button><span class="price"><bdi>₪179</bdi></span></div>
+      <div class="row"><button class="btn solid" data-view="5">לגלות את הנר</button><span class="price"><small style="font:300 13px var(--sans);color:var(--muted)">החל מ-</small><bdi>₪119</bdi></span></div>
     </div>
     <div class="hc">
       <span class="caps">The Marble Edit · 02</span>
       <h1>Carrara</h1>
       <p>לבן ושקט כמו בוקר באיטליה. פשתן לבן, תה לבן ומושק, בכלי בגימור דמוי שיש קררה.</p>
-      <div class="row"><button class="btn solid" data-view="1">לגלות את הנר</button><span class="price"><bdi>₪179</bdi></span></div>
+      <div class="row"><button class="btn solid" data-view="1">לגלות את הנר</button><span class="price"><small style="font:300 13px var(--sans);color:var(--muted)">החל מ-</small><bdi>₪119</bdi></span></div>
     </div>
     <div class="hc">
       <span class="caps">The Marble Edit · 03</span>
@@ -539,6 +582,17 @@ footer li a:hover{color:var(--gold2)}
   <div class="grid" id="grid"></div>
 </section>
 
+<section class="sec ladder-sec" id="sizes">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <linearGradient id="marble" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4efe7"/><stop offset=".45" stop-color="#e6ddd0"/><stop offset=".55" stop-color="#f7f3ec"/><stop offset="1" stop-color="#d9cdbd"/></linearGradient>
+  </defs></svg>
+  <div class="wrap">
+    <div class="sh rv"><span class="caps">From Petit to Monumental</span><h2>אותו ניחוח. כל גודל.</h2><p>מנר קטן למדף האמבטיה ועד נר מרכזי לסלון – כל ניחוח של Ronné מגיע בשישה גדלים.</p></div>
+    <div class="ladder rv" id="ladder"></div>
+    <p class="ladder-note rv">המחירים לדוגמה: Carrara בגימור דמוי שיש. לחצו על גודל כדי לבחור אותו.</p>
+  </div>
+</section>
+
 <section class="gift" id="gift">
   <div class="gift-media"><img class="lz" src="img/fleur-doranger.webp" alt="נר Fleur d’Oranger בכלי פורצלן מחורץ ליד מארז מתנה" loading="lazy" onload="this.classList.add('ld')"></div>
   <div class="gift-copy">
@@ -564,8 +618,8 @@ footer li a:hover{color:var(--gold2)}
       <p class="rv" style="--d:.22s">אנחנו רוצים שמי שנכנס לחדר יעצור, יסתכל וישאל: "מה זה?". נר שהוא פריט עיצוב, לא עוד אביזר. ואחרי הנר הראשון – כבר קשה להסתפק בפחות.</p>
       <div class="stats rv" style="--d:.28s">
         <div><b>~50</b><span>שעות בעירה בנר 250 גרם</span></div>
-        <div><b>14</b><span>ניחוחות בקולקציה</span></div>
-        <div><b>₪69</b><span>נקודת הכניסה ליוקרה</span></div>
+        <div><b>6</b><span>גדלים, מ-8 ועד 30 ס״מ</span></div>
+        <div><b>₪49</b><span>נקודת הכניסה ליוקרה</span></div>
       </div>
     </div>
   </div>
@@ -644,6 +698,7 @@ footer li a:hover{color:var(--gold2)}
       <a href="#shop" data-f="all">כל הנרות</a>
       <a href="#gift" data-close>מארזי מתנה</a>
       <a href="#corporate" data-close>מתנות לעסקים</a>
+      <a href="#sizes" data-close>מדריך גדלים</a>
       <a href="#promise" data-close>הסיפור שלנו</a>
     </div>
     <div class="mfoot"><a href="#">התחברות</a><a href="#">וואטסאפ</a><a href="#">Instagram</a></div>
@@ -672,7 +727,7 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 const IMG = 'img/';
 const sq = f => IMG + f + '-sq.webp', card = f => IMG + f + '-card.webp', full = f => IMG + f + '.webp';
 const ld = "onload=\"this.classList.add('ld')\"";
-const fmt = n => `<bdi>₪${n}</bdi>`;
+const fmt = n => `<bdi>₪${n.toLocaleString('en-US')}</bdi>`;
 
 const KIND = {stone:'Marble Look', glass:'Frosted Glass', ceramic:'Porcelain', pillar:'Pillar', bowl:'3-Wick'};
 const VESSEL = {stone:'גימור דמוי שיש', glass:'זכוכית חלבית', ceramic:'פורצלן מזוגג', pillar:'נר עמוד עצמאי', bowl:'קערה בגימור דמוי שיש'};
@@ -693,6 +748,52 @@ const products = [
   {id:14, name:'Sage Ribbed Pillar', type:'pillar',  scent:'floral',   img:['sage-pillar'],               price:79,  notes:'עלי תאנה, יסמין', added:3},
 ];
 const byId = id => products.find(p => p.id === id);
+
+/* Size ladder: cm = [width, height] */
+const LADDER = {
+  jar: [
+    {k:'Petit',      cm:[8,8],   g:'160g',  w:1, h:35,  m:.66},
+    {k:'Classique',  cm:[10,10], g:'250g',  w:1, h:50,  m:1},
+    {k:'Grand',      cm:[13,13], g:'600g',  w:2, h:90,  m:1.67},
+    {k:'Salon',      cm:[16,16], g:'1.2kg', w:3, h:140, m:2.5},
+    {k:'Maison',     cm:[22,21], g:'3kg',   w:5, h:220, m:4.4},
+    {k:'Monumental', cm:[30,28], g:'6.5kg', w:7, h:350, m:8.3},
+  ],
+  pillar: [
+    {k:'Petit',      cm:[6,9],   g:'230g',  w:1, h:30,  m:.7},
+    {k:'Classique',  cm:[7,13],  g:'450g',  w:1, h:45,  m:1},
+    {k:'Grand',      cm:[9,18],  g:'1kg',   w:1, h:80,  m:1.6},
+    {k:'Monumental', cm:[12,25], g:'2.4kg', w:3, h:140, m:2.6},
+  ],
+  bowl: [
+    {k:'Classique',  cm:[18,8],  g:'900g',  w:3, h:80,  m:1},
+    {k:'Grand',      cm:[24,10], g:'1.8kg', w:4, h:140, m:1.8},
+    {k:'Monumental', cm:[32,12], g:'3.5kg', w:6, h:250, m:3.2},
+  ],
+};
+const shapeOf = p => p.type === 'pillar' ? 'pillar' : p.type === 'bowl' ? 'bowl' : 'jar';
+const sizesFor = p => LADDER[shapeOf(p)];
+const defSize = p => sizesFor(p).find(z => z.k === 'Classique').k;
+const sizeOf = (p, k) => sizesFor(p).find(z => z.k === k) || sizesFor(p).find(z => z.k === 'Classique');
+const r9 = n => Math.max(9, Math.round(n / 10) * 10 - 1);
+const unit = (p, k) => r9(p.price * sizeOf(p, k).m);
+const minPrice = p => unit(p, sizesFor(p)[0].k);
+
+/* Vessel silhouette in cm units, baseline at y=0, flames above */
+function vessel(shape, z, box, f = 1, rich = true) {
+  const [w, h] = z.cm, x = (box - w) / 2, top = -h;
+  let body;
+  if (shape === 'bowl') body = `<path class="v-body" d="M${x} ${top}h${w}v${h * .45}q0 ${h * .55}-${w * .18} ${h * .55}h-${w * .64}q-${w * .18} 0-${w * .18}-${h * .55}z"/>`;
+  else body = `<rect class="v-body" x="${x}" y="${top}" width="${w}" height="${h}" rx="${shape === 'pillar' ? .25 : .5}"/>` +
+    (shape === 'jar' && rich ? `<line class="v-lid" x1="${x}" x2="${x + w}" y1="${top + h * .12}" y2="${top + h * .12}"/><path class="v-vein" d="M${x} ${top + h * .38}C${x + w * .35} ${top + h * .3} ${x + w * .45} ${top + h * .75} ${x + w} ${top + h * .62}"/>` : '');
+  let wicks = '';
+  for (let i = 0; i < z.w; i++) {
+    const cx = z.w === 1 ? box / 2 : x + w * .18 + (w * .64) * i / (z.w - 1);
+    wicks += `<line class="v-wick" x1="${cx}" x2="${cx}" y1="${top}" y2="${top - .9 * f}"/><ellipse class="v-flame" cx="${cx}" cy="${top - 1.9 * f}" rx="${.5 * f}" ry="${1.15 * f}"/>`;
+  }
+  return body + wicks;
+}
+const vsvg = (shape, z, box, H, f) => `<svg viewBox="0 ${-H} ${box} ${H + .5}" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${vessel(shape, z, box, f, false)}</svg>`;
 const TYPES = Object.keys(KIND);
 
 /* ---------- Collection ---------- */
@@ -717,7 +818,7 @@ function cardHTML(p, i) {
     </div>
     <div class="card-info">
       <div><span class="kind">${KIND[p.type]}</span><h3><a href="#" data-view="${p.id}">${p.name}</a></h3><div class="notes">${p.notes}</div></div>
-      <div class="price">${fmt(p.price)}</div>
+      <div class="price"><small>החל מ-</small>${fmt(minPrice(p))}<span class="sz">${sizesFor(p).length} גדלים</span></div>
     </div>
   </article>`;
 }
@@ -738,17 +839,15 @@ $('#sort').addEventListener('change', e => { state.sort = e.target.value; render
 
 /* ---------- Cart ---------- */
 let cart = [];
-try { cart = JSON.parse(localStorage.getItem('ronne-cart') || '[]').filter(l => byId(l.id)); } catch (e) { cart = []; }
+try { cart = JSON.parse(localStorage.getItem('ronne-cart') || '[]').filter(l => byId(l.id)); cart.forEach(l => l.size = sizeOf(byId(l.id), l.size).k); } catch (e) { cart = []; }
 const save = () => { try { localStorage.setItem('ronne-cart', JSON.stringify(cart)); } catch (e) {} };
 const FREE = 299;
-const sizesFor = p => ['stone', 'glass', 'ceramic'].includes(p.type) ? ['250g', '450g'] : [p.type === 'bowl' ? '900g' : 'One size'];
-const unit = (p, s) => p.price + (s === '450g' ? 60 : 0);
 
 function add(id, size) {
-  const p = byId(id); size = size || sizesFor(p)[0];
+  const p = byId(id); size = size || defSize(p);
   const l = cart.find(x => x.id === id && x.size === size);
   l ? l.qty++ : cart.push({id, size, qty: 1});
-  save(); drawCart(); toast(p.name + ' נוסף לסל');
+  save(); drawCart(); toast(`${p.name} · ${size} נוסף לסל`);
   $('#count').animate([{transform:'scale(1.6)'}, {transform:'scale(1)'}], {duration:400, easing:'ease-out'});
 }
 function drawCart() {
@@ -761,7 +860,7 @@ function drawCart() {
   $('#cartFoot').hidden = false;
   const left = Math.max(0, FREE - total);
   $('#cartBody').innerHTML = `<p class="ship">${left ? `עוד ${fmt(left)} למשלוח חינם` : 'המשלוח עלינו ✓'}</p><div class="shipbar"><i style="width:${Math.min(100, total / FREE * 100)}%"></i></div>` +
-    cart.map((l, i) => { const p = byId(l.id); return `<div class="line"><img src="${card(p.img[0])}" alt=""><div><h4>${p.name}</h4><div class="meta">${KIND[p.type]} · ${l.size}</div>
+    cart.map((l, i) => { const p = byId(l.id); return `<div class="line"><img src="${card(p.img[0])}" alt=""><div><h4>${p.name}</h4><div class="meta">${l.size} · ${sizeOf(p, l.size).g}</div>
       <div class="qty"><button data-inc="${i}" aria-label="הוספה">+</button><span>${l.qty}</span><button data-dec="${i}" aria-label="הפחתה">−</button></div><button class="rm" data-rm="${i}">הסרה</button></div>
       <div class="lp">${fmt(unit(p, l.size) * l.qty)}</div></div>`; }).join('');
   $('#cartFoot').innerHTML = `<div class="total"><span>סה״כ</span><span>${fmt(total)}</span></div><small>משלוח ומבצעים יחושבו בקופה</small><button class="btn solid" id="checkout">לתשלום</button>`;
@@ -777,18 +876,21 @@ $('#cartBody').addEventListener('click', e => {
 $('#cartFoot').addEventListener('click', e => { if (e.target.id === 'checkout') toast('אתר הדגמה – התשלום עדיין לא מחובר'); });
 
 /* ---------- Quick view ---------- */
-function view(id) {
-  const p = byId(id), sizes = sizesFor(p); let s = sizes[0], shot = 0;
+function view(id, pre) {
+  const p = byId(id), sizes = sizesFor(p), shape = shapeOf(p); let s = pre || defSize(p), shot = 0;
+  const box = Math.max(...sizes.map(z => z.cm[0])) + 1, f = box / 12, H = Math.max(...sizes.map(z => z.cm[1])) + 3.2 * f;
   const draw = () => {
     $('#mbox').innerHTML = `<button class="mclose x" data-close aria-label="סגירה"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
       <div class="mart"><img class="main" src="${full(p.img[shot])}" alt="${p.name}">
         ${p.img.length > 1 ? `<div class="thumbs">${p.img.map((f, k) => `<button data-shot="${k}" class="${k === shot ? 'on' : ''}" aria-label="תמונה ${k + 1}"><img src="${card(f)}" alt=""></button>`).join('')}</div>` : ''}</div>
       <div class="mtext"><span class="caps">${KIND[p.type]}</span><h2>${p.name}</h2><div class="price">${fmt(unit(p, s))}</div>
         <p>${p.notes}. ${VESSEL[p.type]} עם הטבעה מוזהבת, תערובת שעוות סויה ופתילה שנבחרה לגודל הכלי – בעירה נקייה וניחוח שממלא את החדר.</p>
-        ${sizes.length > 1 ? `<div class="sizes">${sizes.map(z => `<button data-size="${z}" class="${z === s ? 'on' : ''}">${z}${z === '450g' ? ' · +₪60' : ''}</button>`).join('')}</div>` : ''}
+        <div class="sz-head"><span>גודל: <b>${s}</b></span><a href="#sizes" data-close>מדריך גדלים</a></div>
+        <div class="sizes" style="--n:${sizes.length};--m:${sizes.length > 4 ? 3 : sizes.length}">${sizes.map(z => `<button data-size="${z.k}" class="${z.k === s ? 'on' : ''}" aria-label="${z.k}">${vsvg(shape, z, box, H, f)}<span>${z.k}<small>${fmt(unit(p, z.k))}</small></span></button>`).join('')}</div>
+        <div class="sz-info"><span><b>${sizeOf(p, s).cm[0]}×${sizeOf(p, s).cm[1]}</b> ס״מ</span><span><b>${sizeOf(p, s).g}</b></span><span><b>${sizeOf(p, s).w}</b> ${sizeOf(p, s).w > 1 ? 'פתילות' : 'פתילה'}</span><span><b>~${sizeOf(p, s).h}</b> שעות בעירה</span></div>
         <button class="btn solid" id="madd">הוספה לסל · ${fmt(unit(p, s))}</button>
         <div class="specs"><div><b>משפחת ניחוח:</b> ${({woody:'עצי', floral:'פרחוני', fresh:'רענן', gourmand:'גורמה'})[p.scent]}</div>
-          <div><b>זמן בעירה:</b> ~${p.type === 'bowl' ? 80 : p.type === 'pillar' ? 60 : s === '450g' ? 90 : 50} שעות</div>
+          <div><b>גדלים:</b> ${sizes.map(z => z.k).join(' · ')}</div>
           <div><b>כלי:</b> ${VESSEL[p.type]}</div><div><b>אריזה:</b> מארז מתנה מוזהב</div></div></div>`;
   };
   draw();
@@ -818,7 +920,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 document.addEventListener('click', e => {
   const o = e.target.closest('[data-open]'); if (o) { open(o.dataset.open); return; }
   const a = e.target.closest('[data-add]'); if (a) { e.stopPropagation(); add(+a.dataset.add); return; }
-  const v = e.target.closest('[data-view]'); if (v) { e.preventDefault(); view(+v.dataset.view); return; }
+  const v = e.target.closest('[data-view]'); if (v) { e.preventDefault(); view(+v.dataset.view, v.dataset.size); return; }
   const f = e.target.closest('a[data-f]'); if (f) { close(); setFilter(f.dataset.f); return; }
   const so = e.target.closest('[data-sort]'); if (so) { state.sort = so.dataset.sort; $('#sort').value = state.sort; setFilter('all'); return; }
   if (e.target.closest('[data-close]')) close();
@@ -830,7 +932,7 @@ function search(q) {
   const r = q ? products.filter(p => (p.name + ' ' + p.notes + ' ' + KIND[p.type]).toLowerCase().includes(q)) : [];
   $('#sHint').hidden = !!q;
   $('#sRes').innerHTML = q && !r.length ? '<p style="color:var(--muted)">לא נמצא ניחוח כזה. נסו "וניל" או "ארז".</p>' :
-    r.map(p => `<button data-view="${p.id}"><img src="${card(p.img[0])}" alt=""><span><b>${p.name}</b><span>${p.notes} · ${fmt(p.price)}</span></span></button>`).join('');
+    r.map(p => `<button data-view="${p.id}"><img src="${card(p.img[0])}" alt=""><span><b>${p.name}</b><span>${p.notes} · מ-${fmt(minPrice(p))}</span></span></button>`).join('');
 }
 $('#q').addEventListener('input', e => search(e.target.value));
 $$('[data-q]').forEach(b => b.onclick = () => { $('#q').value = b.dataset.q; search(b.dataset.q); });
@@ -868,6 +970,12 @@ addEventListener('scroll', onScroll, {passive:true}); onScroll();
 $('#totop').onclick = () => scrollTo({top:0, behavior:'smooth'});
 $$('img.lz').forEach(i => { if (i.complete && i.naturalWidth) i.classList.add('ld'); });
 
+(() => {
+  const p = byId(1), L = LADDER.jar;
+  $('#ladder').innerHTML = L.map(z => `<button class="rung" data-view="1" data-size="${z.k}" style="--w:${z.cm[0]};--h:${z.cm[1]}" aria-label="Carrara ${z.k}">
+    <svg viewBox="0 ${-(z.cm[1] + 4)} ${z.cm[0]} ${z.cm[1] + 4}" aria-hidden="true">${vessel('jar', z, z.cm[0])}</svg><i class="base"></i>
+    <b>${z.k}</b><span>${z.cm[0]}×${z.cm[1]} ס״מ · ${z.w} ${z.w > 1 ? 'פתילות' : 'פתילה'}</span><span>~${z.h} שעות</span><em>${fmt(unit(p, z.k))}</em></button>`).join('');
+})();
 render(); drawCart(); reveal();
 }
 </script>
