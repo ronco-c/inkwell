@@ -4,906 +4,872 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>נרות יוקרה לבית | RONNÉ</title>
-<meta name="description" content="RONNÉ – מותג ישראלי לנרות יוקרה וריחות לבית. כלים בגימור דמוי שיש, שעוות סויה ופתילות עץ – יוקרה במחיר לכל כיס.">
+<meta name="description" content="Ronné – Maison de Bougies. נרות יוקרה בכלים בגימור דמוי שיש, הטבעה מוזהבת וניחוחות עמוקים – יוקרה במחיר לכל כיס.">
+<script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Heebo:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Frank+Ruhl+Libre:wght@300;400&family=Jost:wght@300;400;500&family=Heebo:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/nero-marble.webp">
 <style>
+/* VOICE  occasion – quiet Italian luxury, calm and precise
+   IDEA   a marble-and-gold maison: the product's own serif lettering, gold foil, stone and paper
+   PICTURE the real product photography, always shown whole – nothing cropped out
+   COLOUR warm paper ground, deep espresso ink, antique gold accent
+   TYPE   Cormorant Garamond / Frank Ruhl Libre display + Jost / Heebo text
+   LAYOUT split hero (copy | photo), material tiles, 3-up photo grid, editorial bands */
 :root{
-  --bg:#ffffff;
-  --text:#000000;
-  --muted:#6b6461;
-  --accent:#654541;
-  --gold:#b9874c;
-  --border:#e9e9e9;
-  --card-bg:#f4f0ea;
-  --footer-bg:#382e2c;
-  --footer-border:#4d4240;
-  --footer-text:#f2efe7;
-  --announce-bg:#382e2c;
-  --announce-text:#f2efe7;
-  --font:"Jost","Heebo",sans-serif;
+  color-scheme:light;
+  --bg:#fbf9f6;--paper:#f3ede5;--paper2:#ebe3d8;--ink:#1d1714;--soft:#3d3430;--muted:#7a6f68;
+  --gold:#a8834f;--gold2:#c6a46c;--line:#e6dfd6;--dark:#231c19;--dark2:#2e2522;--cream:#f2ece3;
+  --serif:"Cormorant Garamond","Frank Ruhl Libre",serif;
+  --sans:"Jost","Heebo",sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --head:76px;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-html,body{overflow-x:clip}
-body{background:var(--bg);color:var(--text);font-family:var(--font);font-weight:400;font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:300 15px/1.7 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 img,svg{display:block}
-.caps{text-transform:uppercase;letter-spacing:2px}
-.container{max-width:1440px;margin:0 auto;padding:0 40px}
+.wrap{max-width:1360px;margin:0 auto;padding-inline:max(4vw,16px)}
+.caps{font-size:11px;letter-spacing:.28em;text-transform:uppercase;font-weight:400}
+.serif{font-family:var(--serif);font-weight:400}
+[id]{scroll-margin-top:calc(var(--head) + 10px)}
+.lz{opacity:0;transition:opacity 1s ease}
+.lz.ld{opacity:1}
+html.js .rv{opacity:0;transform:translateY(26px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0s)}
+html.js .rv.in{opacity:1;transform:none}
 
-/* Announcement */
-.announce{background:var(--announce-bg);color:var(--announce-text);text-align:center;font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:8px 16px;overflow:hidden;height:34px;position:relative;font-size:11px}
-.announce span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(100%);transition:.6s ease}
-.announce span.on{opacity:1;transform:none}
-.announce a{border-bottom:1px solid currentColor;margin-inline-start:8px}
+/* Buttons */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 34px;border:1px solid var(--ink);font:400 13.5px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;overflow:hidden;isolation:isolate;transition:color .5s var(--ease)}
+.btn::before{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleX(0);transform-origin:var(--o,right);transition:transform .55s var(--ease);z-index:-1}
+.btn:hover{color:#fff}
+.btn:hover::before{transform:scaleX(1)}
+.btn.solid{background:var(--ink);color:#fff}
+.btn.solid::before{background:var(--gold)}
+.btn.light{border-color:var(--cream);color:var(--cream)}
+.btn.light::before{background:var(--cream)}
+.btn.light:hover{color:var(--ink)}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.link{position:relative;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;padding-bottom:4px}
+.link::after{content:"";position:absolute;inset-inline:0;bottom:0;height:1px;background:currentColor;transform-origin:var(--o,right);transition:transform .5s var(--ease)}
+.link:hover::after{transform:scaleX(.35)}
 
-/* Header — transparent over the hero, solid on scroll or hover */
-header{position:sticky;top:0;z-index:40;background:#fff;color:#000;border-bottom:1px solid var(--border);transition:background .35s,color .35s,border-color .35s,box-shadow .35s}
-header.over{background:transparent;color:#fff;border-color:rgba(255,255,255,.28)}
-header.over:hover,header.over:focus-within{background:#fff;color:#000;border-color:var(--border)}
-header.solid{box-shadow:0 2px 18px rgba(0,0,0,.05)}
-.head-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;height:76px;gap:24px}
-.head-start{display:flex;align-items:center;gap:18px}
-.head-end{display:flex;justify-content:flex-end;align-items:center;gap:22px}
-.logo{font-family:"Jost",sans-serif;font-weight:300;font-size:30px;letter-spacing:11px;line-height:1;white-space:nowrap}
-.logo small{display:block;font-size:8.5px;letter-spacing:4.5px;margin-top:6px;opacity:.7;font-weight:400}
-.icon-btn{position:relative;width:22px;height:22px;display:grid;place-items:center}
-.icon-btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.3}
-.icon-btn:hover{opacity:.6}
-.cart-count{position:absolute;top:-7px;inset-inline-end:-9px;background:var(--gold);color:#fff;font-size:10px;min-width:17px;height:17px;border-radius:50%;display:grid;place-items:center;letter-spacing:0;transform:scale(0);transition:transform .25s}
-.cart-count.show{transform:scale(1)}
-.burger{display:none}
-nav.main{display:flex;justify-content:center;gap:30px;height:76px;align-items:stretch}
-nav.main>div{position:static;display:flex;align-items:center}
-nav.main>div>a{font-size:12px;letter-spacing:2px;text-transform:uppercase;position:relative;padding:4px 0;white-space:nowrap}
-nav.main>div>a::after{content:"";position:absolute;bottom:0;inset-inline:0;height:1px;background:currentColor;transform:scaleX(0);transition:transform .3s}
-nav.main>div:hover>a::after{transform:scaleX(1)}
-nav.main .sale{color:#dd431c}
-header.over:not(:hover):not(:focus-within) nav.main .sale{color:#ffd9c9}
-.mega{position:absolute;inset-inline:0;top:100%;background:#fff;color:#000;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:40px 0 46px;opacity:0;visibility:hidden;transform:translateY(-6px);transition:.25s ease}
-nav.main>div:hover .mega,nav.main>div:focus-within .mega{opacity:1;visibility:visible;transform:none}
-.mega-inner{display:grid;grid-template-columns:repeat(3,1fr) 1.5fr;gap:40px}
-.mega h4{font-size:11.5px;letter-spacing:2px;text-transform:uppercase;font-weight:500;margin-bottom:16px}
-.mega li{list-style:none;margin:9px 0;font-size:13px;letter-spacing:1px;color:var(--muted)}
-.mega li a:hover{color:var(--accent)}
-.mega li .tag{font-size:9px;letter-spacing:1.5px;color:var(--gold);margin:0 8px;text-transform:uppercase}
-.mega-promo{position:relative;overflow:hidden;min-height:240px;display:flex;align-items:flex-end;padding:22px;color:#fff}
-.mega-promo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:25% 50%;transition:transform 1.2s}
-.mega-promo:hover img{transform:scale(1.05)}
-.mega-promo::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(30,22,18,.6),transparent 60%)}
-.mega-promo p{position:relative;z-index:1;font-size:11px;letter-spacing:2px;text-transform:uppercase}
-.mega-promo p b{display:block;font-weight:400;font-size:19px;letter-spacing:3px;margin-bottom:4px}
+/* Announcement marquee */
+.announce{background:var(--dark);color:var(--cream);height:36px;overflow:hidden;display:flex;align-items:center;font-size:11.5px;letter-spacing:.12em}
+.marq{flex:none;display:flex;width:max-content;animation:marq 38s linear infinite;direction:ltr}
+.announce:hover .marq{animation-play-state:paused}
+.marq span{flex:none;direction:rtl;padding-inline:38px;white-space:nowrap;display:flex;align-items:center;gap:38px}
+.marq span::after{content:"✦";color:var(--gold2);font-size:8px}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* Header */
+header{position:sticky;top:0;z-index:40;background:rgba(251,249,246,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .4s,box-shadow .4s}
+header.small{border-color:var(--line);box-shadow:0 8px 30px -22px rgba(29,23,20,.35)}
+.head-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;height:var(--head);transition:height .45s var(--ease)}
+header.small .head-row{height:62px}
+.logo{display:flex;flex-direction:column;align-items:center;line-height:1}
+.logo b{font:500 34px/1 var(--serif);letter-spacing:.04em;transition:font-size .45s var(--ease)}
+header.small .logo b{font-size:28px}
+.logo small{font-size:8.5px;letter-spacing:.42em;text-transform:uppercase;color:var(--muted);margin-top:5px;font-weight:400}
+.nav{display:flex;align-items:center;gap:30px;height:100%}
+.nav.end{justify-content:flex-end}
+.nav>div{height:100%;display:flex;align-items:center}
+.nav>div>a,.nav>a{font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;font-weight:400;position:relative;padding:6px 0;unicode-bidi:plaintext}
+.nav>div>a::after,.nav>a::after{content:"";position:absolute;inset-inline:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .45s var(--ease)}
+.nav>div:hover>a::after,.nav>a:hover::after{transform:scaleX(1)}
+.icons{display:flex;align-items:center;gap:20px;margin-inline-start:12px}
+.ib{position:relative;width:24px;height:24px;display:grid;place-items:center;transition:opacity .3s}
+.ib:hover{opacity:.55}
+.ib svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.2}
+.count{position:absolute;top:-6px;inset-inline-end:-9px;min-width:17px;height:17px;border-radius:9px;background:var(--gold);color:#fff;font-size:10px;font-weight:500;display:grid;place-items:center;transform:scale(0);transition:transform .35s var(--ease)}
+.count.show{transform:scale(1)}
+.m-only{display:none}
+.mega{position:absolute;inset-inline:0;top:100%;background:var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:42px 0 48px;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .35s var(--ease),transform .35s var(--ease),visibility .35s}
+.nav>div:hover .mega,.nav>div:focus-within .mega{opacity:1;visibility:visible;transform:none}
+.mega-in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.6fr);gap:44px}
+.mega h4{font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;font-weight:500;margin-bottom:18px;color:var(--gold)}
+.mega li{list-style:none;margin:10px 0}
+.mega li a{font:400 19px/1.2 var(--serif);transition:color .3s,padding .3s;unicode-bidi:plaintext}
+.mega li a:hover{color:var(--gold);padding-inline-start:6px}
+.mega-card{position:relative;overflow:hidden;aspect-ratio:4/3;display:block;color:#fff}
+.mega-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.mega-card:hover img{transform:scale(1.05)}
+.mega-card::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(29,23,20,.55),transparent 55%)}
+.mega-card p{position:absolute;z-index:1;bottom:18px;inset-inline-start:20px}
+.mega-card p b{display:block;font:400 24px/1 var(--serif)}
 
 /* Hero */
-.hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);height:min(84vh,780px);min-height:560px;background:#f3ede5;color:#1d1714}
-.hero-media{position:relative;overflow:hidden;grid-column:2;grid-row:1}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);background:var(--paper);border-bottom:1px solid var(--line)}
+.hero-copy{position:relative;display:grid;align-items:center;padding:56px clamp(28px,5vw,84px)}
+.hc{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .9s var(--ease),transform .9s var(--ease),visibility .9s}
+.hc.on{opacity:1;visibility:visible;transform:none;transition-delay:.25s}
+.hc .caps{color:var(--gold)}
+.hc h1{font:400 clamp(44px,5.4vw,78px)/1 var(--serif);letter-spacing:.01em;margin:16px 0 18px}
+.hc p{font-size:16px;line-height:1.85;color:var(--soft);max-width:390px;margin-bottom:30px}
+.hc .row{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.hc .price{font:400 22px/1 var(--serif);color:var(--soft)}
+.hero-media{position:relative;aspect-ratio:3/2;overflow:hidden;background:var(--paper2);touch-action:pan-y}
 .slide{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}
 .slide.on{opacity:1}
-.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 7s ease-out}
+.slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.05);transition:transform 8s ease-out}
 .slide.on img{transform:scale(1)}
-.hero-dots{position:absolute;z-index:3;bottom:24px;left:50%;transform:translateX(-50%);display:flex;gap:10px}
-.hero-dots button{width:34px;height:20px;position:relative}
-.hero-dots button::before{content:"";position:absolute;inset-inline:0;top:9px;height:2px;background:rgba(255,255,255,.45)}
-.hero-dots button.on::before{background:#fff}
+.bars{position:absolute;z-index:2;bottom:22px;left:50%;transform:translateX(-50%);display:flex;gap:10px}
+.bars button{width:54px;height:18px;position:relative}
+.bars button::before,.bars button i{content:"";position:absolute;inset-inline:0;top:8px;height:2px;background:rgba(255,255,255,.45)}
+.bars button i{background:#fff;transform:scaleX(0);transform-origin:right}
+.bars button.on i{animation:bar 6.5s linear forwards}
+.hero-media:hover .bars button.on i{animation-play-state:paused}
+@keyframes bar{to{transform:scaleX(1)}}
+.arrows{position:absolute;z-index:2;inset-inline-end:18px;bottom:16px;display:flex;gap:6px}
+.arrows button{width:40px;height:40px;border-radius:50%;background:rgba(251,249,246,.85);display:grid;place-items:center;opacity:0;transform:translateY(6px);transition:.4s var(--ease)}
+.hero-media:hover .arrows button{opacity:1;transform:none}
+.arrows svg{width:16px;height:16px;stroke:var(--ink);fill:none;stroke-width:1.4}
 
-.hero-text{grid-column:1;grid-row:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:48px clamp(28px,5vw,80px)}
-.hero-text .label{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--muted)}
-.hero-text h2{font-weight:300;font-size:clamp(34px,5.2vw,64px);letter-spacing:5px;text-transform:uppercase;line-height:1.08;margin:10px 0 14px}
-.hero-text p{font-weight:300;font-size:16px;line-height:1.85;max-width:400px;color:#3a322e;margin-bottom:30px}
-.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
-.btn.white{background:#fff;color:#000;border-color:#fff}
-.btn.white:hover{background:transparent;color:#fff}
-.btn.ghost{border-color:#fff;color:#fff}
-.btn.ghost:hover{background:#fff;color:#000}
+/* USP */
+.usp{display:flex;justify-content:center;gap:clamp(22px,4vw,60px);padding:18px 16px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--soft);flex-wrap:wrap}
+.usp span{flex:none;display:flex;align-items:center;gap:9px;white-space:nowrap}
+.usp svg{width:17px;height:17px;stroke:var(--gold);fill:none;stroke-width:1.3}
 
+/* Section heads */
+.sec{padding-block:clamp(56px,8vw,110px)}
+.sh{text-align:center;margin-bottom:clamp(30px,4vw,52px)}
+.sh .caps{color:var(--gold)}
+.sh h2{font:400 clamp(34px,4.2vw,54px)/1.05 var(--serif);margin-top:12px}
+.sh p{color:var(--muted);margin-top:12px;font-size:15.5px}
 
-@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-.usp{display:flex;justify-content:center;gap:clamp(18px,4vw,56px);flex-wrap:wrap;padding:16px;border-bottom:1px solid var(--border);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
-.usp span{display:flex;align-items:center;gap:8px;white-space:nowrap}
-.usp svg{width:16px;height:16px;stroke:var(--gold);fill:none;stroke-width:1.4}
+/* Materials */
+.mats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.mat{position:relative;aspect-ratio:3/4;overflow:hidden;color:#fff;display:block}
+.mat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease),opacity 1s}
+.mat:hover img{transform:scale(1.07)}
+.mat::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(29,23,20,.62),rgba(29,23,20,0) 52%);transition:opacity .6s}
+.mat div{position:absolute;z-index:1;bottom:24px;inset-inline:24px}
+.mat b{display:block;font:400 28px/1 var(--serif)}
+.mat small{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:13px;opacity:.9}
+.mat small::after{content:"←";transition:transform .5s var(--ease)}
+.mat:hover small::after{transform:translateX(-6px)}
 
-/* Breadcrumbs + collection intro */
-.crumbs{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);padding:26px 0 0;text-align:center}
-.crumbs a:hover{color:var(--accent)}
-.intro{text-align:center;max-width:820px;margin:0 auto;padding:30px 20px 46px}
-.intro .label{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--muted)}
-.intro h1{font-weight:300;font-size:40px;letter-spacing:4px;text-transform:uppercase;margin:6px 0 22px;line-height:1.2}
-.intro p{color:#333;font-weight:300;font-size:15px;line-height:1.9;margin-bottom:12px}
-
-/* Toolbar */
-.toolbar{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:14px 0;margin-bottom:34px;gap:16px;flex-wrap:wrap}
-.filters{display:flex;gap:8px;flex-wrap:wrap}
-.chip{font-size:11.5px;letter-spacing:2px;text-transform:uppercase;padding:7px 15px;border:1px solid var(--border);transition:.2s}
-.chip:hover{border-color:#000}
-.chip.on{background:#000;color:#fff;border-color:#000}
-.tool-end{display:flex;align-items:center;gap:20px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
-.tool-end select{font:inherit;letter-spacing:1.5px;text-transform:uppercase;border:0;background:transparent;color:#000;cursor:pointer;padding:4px 2px}
-.tool-end select:focus{outline:1px solid var(--border)}
-
-/* Grid */
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:46px 22px}
-.card{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
-.card.in{opacity:1;transform:none}
-.card-media{position:relative;aspect-ratio:1/1;background:var(--card-bg);overflow:hidden;cursor:pointer}
-.card-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1),opacity .7s ease}
-.card:hover .card-media img{transform:scale(1.05)}
+/* Collection */
+.tools{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-block:1px solid var(--line);padding:14px 0;margin-bottom:40px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:13px;padding:8px 16px;border-radius:40px;border:1px solid transparent;color:var(--soft);transition:.3s;unicode-bidi:plaintext}
+.chip:hover{border-color:var(--line)}
+.chip.on{background:var(--ink);color:#fff}
+.sort{display:flex;align-items:center;gap:14px;font-size:13px;color:var(--muted)}
+.sort select{font:inherit;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);padding:4px 2px;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px 28px}
+.card{position:relative}
+.card-media{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--paper);cursor:pointer}
+.card-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease),opacity .9s ease}
+.card:hover .card-media img{transform:scale(1.045)}
 .card-media img.alt{opacity:0}
-.card:hover .card-media img.alt{opacity:1}
-.card-media .glow{position:absolute;inset:0;background:radial-gradient(circle at 50% 32%,rgba(255,196,120,.38),rgba(255,196,120,0) 55%);opacity:0;transition:opacity .8s}
-.card-media .dim{position:absolute;inset:0;background:#2a211f;opacity:0;transition:opacity .8s}
-.card:hover .glow{opacity:1}
-.card:hover .dim{opacity:.1}
-.flame{opacity:0;transition:opacity .6s .1s;transform-box:fill-box;transform-origin:50% 100%}
-.card:hover .flame,.always-lit .flame{opacity:1;animation:flicker 1.6s infinite ease-in-out}
-@keyframes flicker{0%,100%{transform:scale(1,1) rotate(0)}25%{transform:scale(.95,1.06) rotate(-2deg)}50%{transform:scale(1.03,.96) rotate(1.5deg)}75%{transform:scale(.97,1.04) rotate(-1deg)}}
-.badge{position:absolute;top:14px;inset-inline-start:14px;background:#fff;font-size:10px;letter-spacing:2px;text-transform:uppercase;padding:4px 10px;z-index:2}
-.badge.sale{background:#e9e9e9;color:#dd431c}
-.badge.sold{background:#ccc}
-.quick{position:absolute;bottom:14px;inset-inline:14px;background:#fff;font-size:11px;letter-spacing:2px;text-transform:uppercase;padding:12px;text-align:center;opacity:0;transform:translateY(10px);transition:.35s;z-index:2}
-.quick:hover{background:#000;color:#fff}
-.card:hover .quick{opacity:1;transform:none}
-.quick[disabled]{cursor:not-allowed;color:#999;background:#fff}
-.card-info{text-align:center;padding-top:16px}
-.card-info .vendor{font-size:10px;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
-.card-info h3{font-weight:400;font-size:12.5px;letter-spacing:2px;text-transform:uppercase;margin:4px 0 2px}
-.card-info .notes{font-size:12.5px;color:var(--muted);font-weight:300}
-.price,.lp,.total span:last-child,.ship-note b{unicode-bidi:isolate}
-.card-info .price{font-size:13px;letter-spacing:1.5px;margin-top:6px}
-.card-info .price s{color:#999;margin-inline-start:8px}
-.card-info .price .now{color:#dd431c}
-.swatches{display:flex;justify-content:center;gap:6px;margin-top:9px}
-.swatches i{width:12px;height:12px;border-radius:50%;border:1px solid rgba(0,0,0,.15);display:block}
-.loadmore{display:flex;flex-direction:column;align-items:center;gap:14px;margin:60px 0 80px}
-.loadmore small{font-size:11px;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
-.bar{width:200px;height:2px;background:var(--border);position:relative}
-.bar i{position:absolute;inset-block:0;inset-inline-start:0;background:#000;transition:width .4s}
-.btn{display:inline-block;border:1px solid #000;padding:15px 46px;font-size:12px;letter-spacing:2px;text-transform:uppercase;transition:.25s}
-.btn:hover{background:#000;color:#fff}
-.btn.dark{background:#000;color:#fff;border-color:#000}
-.btn.dark:hover{background:var(--accent);border-color:var(--accent)}
-.empty{grid-column:1/-1;text-align:center;padding:60px 0;color:var(--muted);letter-spacing:1px}
+.card:hover .card-media img.alt.ld{opacity:1}
+.tag{position:absolute;z-index:2;top:14px;inset-inline-start:14px;background:var(--bg);font-size:10px;letter-spacing:.2em;text-transform:uppercase;padding:5px 11px;font-weight:400}
+.add{position:absolute;z-index:2;bottom:14px;inset-inline:14px;min-height:46px;background:rgba(251,249,246,.94);font-size:13px;letter-spacing:.04em;font-weight:400;opacity:0;transform:translateY(12px);transition:opacity .45s var(--ease),transform .45s var(--ease),background .3s,color .3s}
+.card:hover .add{opacity:1;transform:none}
+.add:hover{background:var(--ink);color:#fff}
+.card-info{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding-top:18px}
+.card-info .kind{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:400;unicode-bidi:plaintext}
+.card-info h3{font:400 25px/1.1 var(--serif);margin:6px 0 4px;unicode-bidi:plaintext}
+.card-info h3 a{background:linear-gradient(currentColor,currentColor) 100% 100%/0 1px no-repeat;transition:background-size .5s var(--ease)}
+.card:hover .card-info h3 a{background-size:100% 1px}
+.card-info .notes{font-size:13.5px;color:var(--muted)}
+.card-info .price{font:400 22px/1 var(--serif);white-space:nowrap;padding-top:22px}
+.card-info h3,.card-info .kind{text-align:right}
+.promo{position:relative;overflow:hidden;background:var(--dark);color:var(--cream);display:flex;flex-direction:column;justify-content:flex-end;gap:12px;padding:34px;min-height:100%}
+.promo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28;transition:transform 1.6s var(--ease),opacity .8s}
+.promo:hover img{transform:scale(1.05);opacity:.2}
+.promo>*:not(img){position:relative}
+.promo .caps{color:var(--gold2)}
+.promo b{font:400 34px/1.05 var(--serif)}
+.empty{grid-column:1/-1;text-align:center;padding:60px 0;color:var(--muted)}
 
-/* Shop by material */
-.materials{padding:70px 0 10px}
-.sec-head{text-align:center;margin-bottom:34px}
-.sec-head .label{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--muted)}
-.sec-head h2{font-weight:300;font-size:clamp(26px,3vw,34px);letter-spacing:4px;text-transform:uppercase;margin-top:6px}
-.mat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.mat{position:relative;aspect-ratio:3/4;overflow:hidden;color:#fff;display:block;text-align:start}
-.mat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
-.mat:hover img{transform:scale(1.06)}
-.mat::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(30,22,18,.6),rgba(30,22,18,0) 50%)}
-.mat span{position:absolute;z-index:1;bottom:22px;inset-inline:22px;font-size:14px;letter-spacing:3px;text-transform:uppercase}
-.mat small{display:block;font-size:11px;letter-spacing:2px;opacity:.85;margin-top:4px;text-transform:none}
+/* Gift band */
+.gift{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);background:var(--paper)}
+.gift-media{position:relative;aspect-ratio:3/2;overflow:hidden}
+.gift-media img{width:100%;height:100%;object-fit:cover}
+.gift-copy{padding:clamp(40px,6vw,90px);display:flex;flex-direction:column;justify-content:center;gap:18px}
+.gift-copy .caps{color:var(--gold)}
+.gift-copy h2{font:400 clamp(34px,4vw,52px)/1.05 var(--serif)}
+.gift-copy p{color:var(--soft);font-size:16px;max-width:440px}
+.ticks{list-style:none;display:grid;gap:10px;margin:6px 0 10px}
+.ticks li{display:flex;gap:12px;align-items:center;font-size:15px}
+.ticks li::before{content:"";width:18px;height:1px;background:var(--gold)}
 
-/* Story banner */
-.story{display:grid;grid-template-columns:1fr 1fr;background:var(--card-bg);margin-bottom:0}
-.story-art{min-height:460px;position:relative;background:#2c2321;overflow:hidden}
-.story-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
-.story-text{padding:70px 8%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:18px}
-.story-text .label{font-size:11px;letter-spacing:3px;color:var(--muted);text-transform:uppercase}
-.story-text h2{font-weight:300;font-size:32px;letter-spacing:3px;text-transform:uppercase;line-height:1.25}
-.story-text p{font-weight:300;font-size:15px;line-height:1.9;color:#333;max-width:460px}
+/* Promise */
+.promise{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,90px);align-items:center}
+.promise-media{aspect-ratio:4/3;overflow:hidden}
+.promise-media img{width:100%;height:100%;object-fit:cover}
+.promise h2{font:400 clamp(38px,4.6vw,62px)/1.02 var(--serif);margin:14px 0 22px}
+.promise .caps{color:var(--gold)}
+.promise p{color:var(--soft);font-size:16.5px;line-height:1.9;margin-bottom:16px;max-width:520px}
+.stats{display:flex;gap:clamp(24px,4vw,54px);margin:26px 0 32px;flex-wrap:wrap}
+.stats div{border-top:1px solid var(--gold);padding-top:12px}
+.stats b{display:block;font:400 30px/1 var(--serif)}
+.stats span{font-size:12.5px;color:var(--muted)}
 
-/* Trust strip */
-.trust{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
-.trust div{text-align:center;padding:38px 18px;border-inline-start:1px solid var(--border)}
+/* Corporate */
+.corp{background:var(--dark);color:var(--cream)}
+.corp .sh h2{color:var(--cream)}
+.corp .sh p{color:#b7aca3}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:40px}
+.tier{border:1px solid #4a3d38;padding:34px 30px;display:flex;flex-direction:column;gap:12px;transition:border-color .5s,background .5s,transform .6s var(--ease)}
+.tier:hover{border-color:var(--gold);background:var(--dark2);transform:translateY(-4px)}
+.tier .caps{color:var(--gold2)}
+.tier b{font:400 34px/1 var(--serif)}
+.tier b small{font:300 13px var(--sans);color:#b7aca3;margin-inline-start:6px}
+.tier p{font-size:14.5px;color:#cfc5bc}
+.corp-cta{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+
+/* Gallery */
+.gal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.gal a{position:relative;aspect-ratio:1/1;overflow:hidden;display:block}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease),filter .6s}
+.gal a:hover img{transform:scale(1.08);filter:brightness(.85)}
+
+/* Trust + footer */
+.trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.trust div{padding:34px 18px;text-align:center;border-inline-start:1px solid var(--line)}
 .trust div:first-child{border-inline-start:0}
-.trust svg{width:28px;height:28px;margin:0 auto 12px;stroke:var(--accent);fill:none;stroke-width:1.2}
-.trust h5{font-weight:400;font-size:13px;letter-spacing:1px;margin-bottom:4px}
-.trust p{font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.trust svg{width:26px;height:26px;margin:0 auto 12px;stroke:var(--gold);fill:none;stroke-width:1.2}
+.trust h5{font:400 20px/1.2 var(--serif)}
+.trust p{font-size:13px;color:var(--muted);margin-top:4px}
+footer{background:var(--dark);color:var(--cream);padding-top:70px}
+.foot{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,.8fr)) minmax(0,1.5fr);gap:44px;padding-bottom:56px}
+.foot .logo{align-items:flex-start}
+.foot .logo small{color:#b7aca3}
+.foot-about{font-size:14px;color:#cfc5bc;max-width:300px;margin-top:18px;line-height:1.85}
+footer h6{font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;font-weight:500;color:var(--gold2);margin-bottom:20px}
+footer li{list-style:none;margin:10px 0;font-size:14px;color:#d8cfc6}
+footer li a{transition:color .3s}
+footer li a:hover{color:var(--gold2)}
+.news p{font:400 24px/1.25 var(--serif);margin-bottom:20px}
+.news form{display:flex;border-bottom:1px solid #6b5d56;transition:border-color .3s}
+.news form:focus-within{border-color:var(--gold2)}
+.news input{flex:1;background:transparent;border:0;color:var(--cream);font:inherit;font-size:16px;padding:12px 0;outline:none}
+.news input::placeholder{color:#9c9088}
+.news button{font-size:14px;letter-spacing:.04em;color:var(--gold2)}
+.news .ok{min-height:20px;margin-top:12px;font-size:13px;color:var(--gold2)}
+.foot-bottom{border-top:1px solid #3d322e;padding:22px 0;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:12px;color:#9c9088}
+.pay{display:flex;gap:8px;flex-wrap:wrap}
+.pay span{border:1px solid #4a3d38;padding:3px 9px;font-size:10px;letter-spacing:.1em}
 
-/* Footer */
-footer{background:var(--footer-bg);color:var(--footer-text);padding:70px 0 0}
-.foot-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr 1.6fr;gap:40px;padding-bottom:56px}
-footer h6{font-weight:400;font-size:12px;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:22px}
-footer li{list-style:none;margin:10px 0;font-size:13px;letter-spacing:.5px;opacity:.85}
-footer li a:hover{color:var(--gold);opacity:1}
-.foot-logo{font-weight:300;font-size:28px;letter-spacing:10px;margin-bottom:16px}
-.foot-about{font-size:13px;font-weight:300;line-height:1.9;opacity:.8;max-width:280px}
-.news p{font-size:14px;font-weight:300;opacity:.85;margin-bottom:18px}
-.news form{display:flex;border-bottom:1px solid var(--footer-text)}
-.news input{flex:1;background:transparent;border:0;color:var(--footer-text);font:inherit;padding:12px 0;font-size:13px;letter-spacing:1px;outline:none;min-width:0}
-.news input::placeholder{color:var(--footer-text);opacity:.6}
-.news button{font-size:11px;letter-spacing:2px;text-transform:uppercase;padding:0 4px}
-.news button:hover{color:var(--gold)}
-.news .ok{font-size:12px;letter-spacing:1px;color:var(--gold);margin-top:12px;min-height:18px}
-.social{display:flex;gap:16px;margin-top:26px}
-.social a{width:34px;height:34px;border:1px solid var(--footer-border);border-radius:50%;display:grid;place-items:center;transition:.2s}
-.social a:hover{border-color:var(--gold);color:var(--gold)}
-.social svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.4}
-.foot-bottom{border-top:1px solid var(--footer-border);padding:22px 0;display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:1.5px;opacity:.75;gap:16px;flex-wrap:wrap}
-.pay{display:flex;gap:8px}
-.pay span{border:1px solid var(--footer-border);padding:3px 8px;font-size:9.5px;letter-spacing:1px}
-
-/* Drawers */
-.overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);opacity:0;visibility:hidden;transition:.3s;z-index:60}
+/* Panels */
+.overlay{position:fixed;inset:0;z-index:60;background:rgba(29,23,20,.45);opacity:0;visibility:hidden;transition:.45s}
 .overlay.on{opacity:1;visibility:visible}
-.drawer{position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(420px,100%);background:#fff;z-index:70;transform:translateX(-100%);transition:transform .4s cubic-bezier(.3,.7,.2,1);display:flex;flex-direction:column;visibility:hidden}
+.drawer{position:fixed;top:0;bottom:0;z-index:70;width:min(430px,100%);background:var(--bg);display:flex;flex-direction:column;visibility:hidden;transition:transform .6s var(--ease),visibility .6s}
+.drawer.end{inset-inline-end:0;transform:translateX(-100%)}
+.drawer.start{inset-inline-start:0;transform:translateX(100%)}
 .drawer.on{transform:none;visibility:visible}
-.drawer.from-start{inset-inline-end:auto;inset-inline-start:0;transform:translateX(100%)}
-.drawer.from-start.on{transform:none;visibility:visible}
-.drawer-head{display:flex;justify-content:space-between;align-items:center;padding:22px 26px;border-bottom:1px solid var(--border)}
-.drawer-head h3{font-weight:400;font-size:14px;letter-spacing:2.5px;text-transform:uppercase}
-.drawer-body{flex:1;overflow:auto;padding:10px 26px}
-.drawer-foot{padding:22px 26px;border-top:1px solid var(--border)}
-.ship-note{font-size:12px;letter-spacing:.5px;color:var(--muted);margin:8px 0 2px}
-.ship-bar{height:3px;background:var(--border);margin-bottom:6px;position:relative}
-.ship-bar i{position:absolute;inset-block:0;inset-inline-start:0;background:var(--gold);transition:width .4s}
-.line{display:grid;grid-template-columns:84px 1fr auto;gap:14px;padding:18px 0;border-bottom:1px solid var(--border);align-items:start}
-.line .thumb{background:var(--card-bg);aspect-ratio:1/1}
-.line .thumb img{width:100%;height:100%;object-fit:cover}
-.line h4{font-weight:400;font-size:12px;letter-spacing:2px;text-transform:uppercase}
-.line .meta{font-size:12px;color:var(--muted)}
-.qty{display:inline-flex;border:1px solid var(--border);margin-top:10px;align-items:center}
-.qty button{width:28px;height:28px}
-.qty span{min-width:24px;text-align:center;font-size:12px}
-.line .rm{font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);border-bottom:1px solid currentColor;margin-top:8px}
-.line .lp{font-size:13px;letter-spacing:1px}
-.total{display:flex;justify-content:space-between;font-size:13px;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px}
-.drawer-foot small{display:block;color:var(--muted);font-size:11.5px;margin-bottom:16px}
-.drawer-foot .btn{width:100%;text-align:center}
-.cart-empty{text-align:center;padding:60px 0;color:var(--muted);letter-spacing:1px}
-.cart-empty .btn{margin-top:20px}
-.mob-nav{display:flex;flex-direction:column;gap:26px;padding-top:22px;padding-bottom:28px}
-.mob-logo{font-weight:300;font-size:20px;letter-spacing:8px}
-.mob-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.mob-tiles a{position:relative;aspect-ratio:1/1;overflow:hidden;color:#fff;display:block}
-.mob-tiles img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.mob-tiles a::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(30,22,18,.55),transparent 55%)}
-.mob-tiles span{position:absolute;z-index:1;bottom:10px;inset-inline-start:12px;font-size:14px}
-.mob-links a{display:flex;justify-content:space-between;align-items:center;padding:11px 0;font-size:21px;font-weight:300}
-.mob-links a::after{content:"←";font-size:15px;color:var(--muted)}
-.mob-foot{margin-top:auto;display:flex;gap:18px;font-size:13px;color:var(--muted);border-top:1px solid var(--border);padding-top:18px}
-.chip,nav.main a,.mega li a{unicode-bidi:plaintext}
-
-/* Search */
-.search{position:fixed;inset-inline:0;top:0;background:#fff;z-index:70;padding:30px 0 40px;transform:translateY(-100%);transition:transform .4s cubic-bezier(.3,.7,.2,1),visibility .4s;visibility:hidden}
+.d-head{display:flex;justify-content:space-between;align-items:center;padding:20px 26px;border-bottom:1px solid var(--line)}
+.d-head h3{font:400 26px/1 var(--serif)}
+.d-body{flex:1;overflow:auto;padding:12px 26px}
+.d-foot{padding:22px 26px;border-top:1px solid var(--line)}
+.x svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.2;fill:none}
+.ship{font-size:13px;color:var(--soft);margin:10px 0 8px}
+.shipbar{height:2px;background:var(--line);margin-bottom:6px}
+.shipbar i{display:block;height:100%;background:var(--gold);transition:width .6s var(--ease)}
+.line{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.line img{width:96px;aspect-ratio:4/3;object-fit:cover}
+.line h4{font:400 20px/1.1 var(--serif);unicode-bidi:plaintext}
+.line .meta{font-size:12.5px;color:var(--muted)}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);margin-top:10px}
+.qty button{width:30px;height:30px}
+.qty span{min-width:22px;text-align:center;font-size:13px}
+.rm{display:block;font-size:12px;color:var(--muted);text-decoration:underline;margin-top:8px}
+.lp{font:400 19px/1 var(--serif);white-space:nowrap}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}
+.total span:last-child{font:400 26px/1 var(--serif)}
+.d-foot small{display:block;color:var(--muted);font-size:12px;margin-bottom:16px}
+.d-foot .btn{width:100%}
+.cart-empty{text-align:center;padding:70px 0;color:var(--muted)}
+.cart-empty p{font:400 24px/1.2 var(--serif);color:var(--ink);margin-bottom:20px}
+.mnav{display:flex;flex-direction:column;gap:26px;padding-top:22px;padding-bottom:26px}
+.mtiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mtiles a{position:relative;aspect-ratio:1/1;overflow:hidden;color:#fff}
+.mtiles img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mtiles a::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(29,23,20,.55),transparent 55%)}
+.mtiles span{position:absolute;z-index:1;bottom:10px;inset-inline-start:12px;font:400 19px/1 var(--serif)}
+.mlinks a{display:flex;justify-content:space-between;align-items:center;padding:10px 0;font:400 25px/1.2 var(--serif)}
+.mlinks a::after{content:"←";font:300 15px var(--sans);color:var(--gold)}
+.mfoot{margin-top:auto;display:flex;gap:20px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:18px}
+.search{position:fixed;inset-inline:0;top:0;z-index:70;background:var(--bg);padding:28px 0 34px;transform:translateY(-100%);visibility:hidden;transition:transform .6s var(--ease),visibility .6s;max-height:100svh;overflow:auto}
 .search.on{transform:none;visibility:visible}
-.search-row{display:flex;align-items:center;gap:14px;border-bottom:1px solid #000;padding-bottom:10px}
-.search-row input{flex:1;border:0;font:inherit;font-size:22px;font-weight:300;letter-spacing:1px;outline:none;background:transparent}
-.trending{margin-top:20px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
-.trending button{margin-inline-start:14px;color:#000;letter-spacing:2px;text-transform:uppercase;font-size:11px;border-bottom:1px solid transparent}
-.trending button:hover{border-color:#000}
-
-/* Quick view modal */
-.modal{position:fixed;inset:0;display:grid;place-items:center;z-index:80;opacity:0;visibility:hidden;transition:.3s;padding:16px}
+.s-row{display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--ink);padding-bottom:12px}
+.s-row input{flex:1;border:0;background:transparent;outline:none;font:400 28px/1.2 var(--serif);color:var(--ink)}
+.s-row svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.2}
+.s-res{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:22px}
+.s-res button{display:flex;gap:14px;align-items:center;text-align:start}
+.s-res img{width:84px;aspect-ratio:4/3;object-fit:cover}
+.s-res b{display:block;font:400 19px/1.1 var(--serif);unicode-bidi:plaintext}
+.s-res span{font-size:13px;color:var(--muted)}
+.s-hint{margin-top:18px;font-size:13px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
+.s-hint button{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.modal{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px;opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}
 .modal.on{opacity:1;visibility:visible}
-.modal-box{background:#fff;width:min(940px,100%);max-height:92vh;overflow:auto;display:grid;grid-template-columns:1fr 1fr;position:relative;transform:scale(.97);transition:.3s}
-.modal.on .modal-box{transform:none}
-.modal-art{background:var(--card-bg);aspect-ratio:1/1;position:relative}
-.modal-art img.main{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.modal-thumbs{position:absolute;bottom:12px;inset-inline-start:12px;display:flex;gap:8px;z-index:2}
-.modal-thumbs button{width:56px;height:56px;border:1px solid rgba(255,255,255,.7);opacity:.75;overflow:hidden}
-.modal-thumbs button.on{opacity:1;border-color:#000}
-.modal-thumbs img{width:100%;height:100%;object-fit:cover}
-.modal-text{padding:44px 40px;display:flex;flex-direction:column;gap:14px}
-.modal-text .vendor{font-size:10.5px;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
-.modal-text h2{font-weight:300;font-size:24px;letter-spacing:3px;text-transform:uppercase}
-.modal-text .price{font-size:16px;letter-spacing:1.5px}
-.modal-text p{font-weight:300;line-height:1.85;color:#333}
-.specs{border-top:1px solid var(--border);padding-top:14px;font-size:12.5px;color:var(--muted);display:grid;gap:6px}
-.specs b{font-weight:400;color:#000;letter-spacing:1px}
+.mbox{position:relative;background:var(--bg);width:min(1040px,100%);max-height:92svh;overflow:auto;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);transform:translateY(18px) scale(.98);transition:transform .6s var(--ease)}
+.modal.on .mbox{transform:none}
+.mart{position:relative;background:var(--paper);display:flex;flex-direction:column}
+.mart .main{width:100%;aspect-ratio:4/3;object-fit:cover}
+.thumbs{display:flex;gap:8px;padding:10px}
+.thumbs button{width:72px;aspect-ratio:4/3;overflow:hidden;opacity:.55;outline:1px solid transparent;transition:.3s}
+.thumbs button.on{opacity:1;outline-color:var(--ink)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.mtext{padding:44px 40px;display:flex;flex-direction:column;gap:16px}
+.mtext .caps{color:var(--gold)}
+.mtext h2{font:400 42px/1 var(--serif);unicode-bidi:plaintext}
+.mtext .price{font:400 26px/1 var(--serif)}
+.mtext p{color:var(--soft);line-height:1.85}
 .sizes{display:flex;gap:8px}
-.sizes button{border:1px solid var(--border);padding:8px 14px;font-size:11px;letter-spacing:2px;text-transform:uppercase}
-.sizes button.on{border-color:#000}
-.close{position:absolute;top:14px;inset-inline-end:14px;width:32px;height:32px;display:grid;place-items:center;z-index:3}
-.close svg,.drawer-head svg,.search-row svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.3;fill:none}
-
-.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,30px);background:#000;color:#fff;font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:13px 24px;opacity:0;transition:.35s;z-index:90;pointer-events:none;white-space:nowrap}
+.sizes button{border:1px solid var(--line);padding:10px 18px;font-size:13px;transition:.3s}
+.sizes button.on{border-color:var(--ink)}
+.specs{border-top:1px solid var(--line);padding-top:16px;display:grid;gap:7px;font-size:13.5px;color:var(--muted)}
+.specs b{color:var(--ink);font-weight:400}
+.mclose{position:absolute;top:14px;inset-inline-end:14px;z-index:3;width:40px;height:40px;border-radius:50%;background:rgba(251,249,246,.9);display:grid;place-items:center}
+.toast{position:fixed;bottom:26px;left:50%;z-index:90;transform:translate(-50%,20px);background:var(--ink);color:#fff;font-size:13px;padding:14px 26px;opacity:0;transition:.45s var(--ease);pointer-events:none;white-space:nowrap}
 .toast.on{opacity:1;transform:translate(-50%,0)}
-.to-top{position:fixed;bottom:24px;inset-inline-start:24px;width:42px;height:42px;border:1px solid var(--border);background:#fff;display:grid;place-items:center;opacity:0;visibility:hidden;transition:.3s;z-index:30}
-.to-top.on{opacity:1;visibility:visible}
-.to-top svg{width:16px;height:16px;stroke:#000;fill:none;stroke-width:1.4}
+.totop{position:fixed;bottom:24px;inset-inline-start:24px;z-index:30;width:46px;height:46px;border-radius:50%;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;opacity:0;visibility:hidden;transform:translateY(10px);transition:.4s var(--ease)}
+.totop.on{opacity:1;visibility:visible;transform:none}
+.totop svg{width:16px;height:16px;stroke:var(--ink);fill:none;stroke-width:1.4}
 
-@media (max-width:1180px){
-  nav.main{gap:20px}
-  nav.main>div>a{font-size:11px;letter-spacing:1.5px}
-}
 @media (max-width:1100px){
-  .grid{grid-template-columns:repeat(3,1fr)}
-  .foot-grid{grid-template-columns:1fr 1fr}
+  .nav>div>a,.nav>a{letter-spacing:.14em;font-size:11px}
+  .nav{gap:20px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .promo{display:none}
+  .foot{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gal{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media (max-width:860px){
-  .container{padding:0 16px}
-  nav.main{display:none}
-  .head-row{grid-template-columns:minmax(0,1fr) auto;height:64px;gap:10px}
-  .head-end{gap:18px}
-  .head-end a.icon-btn{display:none}
-
-
-  .hero-text h2{font-size:34px;letter-spacing:4px}
-  .hero-text p{margin-bottom:18px}
-  .hero-btns .btn{padding:13px 26px}
-  .hero{grid-template-columns:1fr;height:auto;min-height:0}
-  .hero-media{grid-column:1;grid-row:1;height:64svh;min-height:380px}
-  .hero-text{grid-column:1;grid-row:2;padding:34px 20px 40px}
-
-  .hero-text p{font-size:15px}
-  .usp{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}
-  .burger{display:grid}
-  .logo{font-size:24px;letter-spacing:8px}
-  .logo small{font-size:7.5px;letter-spacing:3px}
-  .head-end{gap:16px}
-  .grid{grid-template-columns:repeat(2,1fr);gap:34px 12px}
-  .intro h1{font-size:28px}
-  .intro p{font-size:14px}
-  .toolbar{flex-direction:column;align-items:stretch}
-  .filters{overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}
+  :root{--head:64px}
+  .nav .d-only,.nav>div:not(.icons){display:none}
+  .m-only{display:grid}
+  .icons{margin:0;gap:18px}
+  .icons .d-only{display:none}
+  .logo b{font-size:29px}
+  header.small .logo b{font-size:26px}
+  .logo small{font-size:7.5px;letter-spacing:.32em}
+  .hero{grid-template-columns:1fr}
+  .hero-media{grid-row:1}
+  .hero-copy{padding:30px 20px 38px}
+  .hc h1{font-size:46px;margin:10px 0 12px}
+  .hc p{font-size:15px;margin-bottom:22px}
+  .arrows{display:none}
+  .usp{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .mats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .mat div{bottom:14px;inset-inline:14px}
+  .mat b{font-size:22px}
+  .tools{flex-direction:column;align-items:stretch}
+  .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
   .chip{white-space:nowrap}
-  .tool-end{justify-content:space-between}
-  .quick{opacity:1;transform:none;bottom:8px;inset-inline:8px;padding:9px;font-size:10px}
-  .story{grid-template-columns:1fr}
-  .mat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .mat span{bottom:14px;inset-inline:14px;font-size:12px}
-  .materials{padding:46px 0 0}
-  .hero-dots{bottom:20px}
-  .story-art{min-height:300px}
-  .story-text{padding:44px 20px}
-  .story-text h2{font-size:24px}
-  .trust{grid-template-columns:1fr 1fr}
+  .grid{gap:34px 12px}
+  .card-info{flex-direction:column;gap:2px;padding-top:12px}
+  .card-info h3{font-size:20px}
+  .card-info .notes{font-size:12.5px}
+  .card-info .price{padding-top:6px;font-size:19px}
+  .add{opacity:1;transform:none;min-height:0;width:36px;height:36px;border-radius:50%;bottom:8px;inset-inline:auto 8px;font-size:0;box-shadow:0 2px 10px rgba(29,23,20,.15)}
+  .add::before{content:"+";font:300 22px/36px var(--sans)}
+  .gift{grid-template-columns:1fr}
+  .promise{grid-template-columns:1fr}
+  .tiers{grid-template-columns:1fr}
+  .gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .gal a{flex:0 0 62%;scroll-snap-align:start}
+  .trust{grid-template-columns:repeat(2,minmax(0,1fr))}
   .trust div:nth-child(3){border-inline-start:0}
-  .trust div:nth-child(n+3){border-top:1px solid var(--border)}
-  .foot-grid{grid-template-columns:1fr}
-  .modal-box{grid-template-columns:1fr}
-  .modal-text{padding:28px 22px}
-  .announce{font-size:10.5px;letter-spacing:1.5px}
+  .trust div:nth-child(n+3){border-top:1px solid var(--line)}
+  .foot{grid-template-columns:1fr}
+  .mbox{grid-template-columns:1fr}
+  .mtext{padding:26px 20px 30px}
+  .mtext h2{font-size:34px}
 }
 @media (prefers-reduced-motion:reduce){
-  *{animation:none!important;transition:none!important}
-  .card{opacity:1;transform:none}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html.js .rv{opacity:1;transform:none}
+  .marq{animation:none}
 }
 </style>
 </head>
 <body>
 
-<div class="announce" id="announce">
-  <span class="on">יוקרה במחיר לכל כיס — נרות החל מ-₪79</span>
-  <span>משלוח חינם בכל הארץ בהזמנה מעל ₪299</span>
-  <span>The Marble Edit — חדש באתר <a href="#grid">לצפייה</a></span>
-  <span>מתנות לעסקים ולאירועים — דברו איתנו</span>
+<div class="announce" aria-label="הודעות">
+  <div class="marq" id="marq">
+    <span>יוקרה במחיר לכל כיס — נרות החל מ-₪69</span>
+    <span>משלוח חינם בהזמנה מעל ₪299</span>
+    <span>מארז מתנה מוזהב לכל נר</span>
+    <span>The Marble Edit — חדש באתר</span>
+  </div>
 </div>
 
 <header id="header">
-  <div class="container head-row">
-    <div class="head-start">
-      <button class="icon-btn burger" id="burger" aria-label="תפריט">
-        <svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
-      </button>
-      <a href="#" class="logo">RONNÉ<small>MAISON DE BOUGIES</small></a>
-    </div>
-    <nav class="main" aria-label="ראשי">
+  <div class="wrap head-row">
+    <nav class="nav" aria-label="ראשי">
+      <button class="ib m-only" id="burger" aria-label="תפריט"><svg viewBox="0 0 24 24"><path d="M3 8h18M3 16h12"/></svg></button>
+      <button class="ib m-only" data-open="search" aria-label="חיפוש"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
       <div>
-        <a href="#grid">Shop</a>
+        <a href="#shop">Shop</a>
         <div class="mega">
-          <div class="container mega-inner">
+          <div class="wrap mega-in">
             <div>
-              <h4>Shop by type</h4>
+              <h4>By material</h4>
               <ul>
-                <li><a href="#" data-f="stone">Marble Look</a></li>
-                <li><a href="#" data-f="glass">Glass Vessels</a></li>
-                <li><a href="#" data-f="ceramic">Ceramic Vessels</a></li>
-                <li><a href="#" data-f="pillar">Pillar Candles</a></li>
-                <li><a href="#" data-f="bowl">3-Wick Candles</a></li>
+                <li><a href="#shop" data-f="stone">Marble Look</a></li>
+                <li><a href="#shop" data-f="glass">Frosted Glass</a></li>
+                <li><a href="#shop" data-f="ceramic">Porcelain</a></li>
+                <li><a href="#shop" data-f="pillar">Pillars</a></li>
+                <li><a href="#shop" data-f="bowl">3-Wick</a></li>
               </ul>
             </div>
             <div>
-              <h4>Shop by collection</h4>
+              <h4>By scent</h4>
               <ul>
-                <li><a href="#" data-f="stone">The Marble Edit<span class="tag">New</span></a></li>
-                <li><a href="#" data-f="glass">Signature Glass</a></li>
-                <li><a href="#" data-f="bowl">After Dusk</a></li>
-                <li><a href="#" data-f="ceramic">Porcelaine</a></li>
-                <li><a href="#">Gift Sets</a></li>
+                <li><a href="#shop" data-f="woody">Woody</a></li>
+                <li><a href="#shop" data-f="floral">Floral</a></li>
+                <li><a href="#shop" data-f="fresh">Fresh</a></li>
+                <li><a href="#shop" data-f="gourmand">Gourmand</a></li>
               </ul>
             </div>
             <div>
-              <h4>Shop by scent</h4>
+              <h4>Collections</h4>
               <ul>
-                <li><a href="#" data-f="floral">Floral</a></li>
-                <li><a href="#" data-f="woody">Woody</a></li>
-                <li><a href="#" data-f="fresh">Fresh</a></li>
-                <li><a href="#" data-f="gourmand">Gourmand</a></li>
+                <li><a href="#shop" data-f="stone">The Marble Edit</a></li>
+                <li><a href="#shop" data-f="glass">Signature Glass</a></li>
+                <li><a href="#shop" data-f="ceramic">Porcelaine</a></li>
+                <li><a href="#gift">The Gift Edition</a></li>
               </ul>
             </div>
-            <a href="#grid" class="mega-promo">
-              <img src="img/blanc-ivoire.webp" alt="" loading="lazy">
-              <p><b>The Gift Edition</b>נר ומארז מתנה</p>
+            <a href="#gift" class="mega-card">
+              <img class="lz" src="img/blanc-ivoire-card.webp" alt="" loading="lazy" onload="this.classList.add('ld')">
+              <p><b>The Gift Edition</b>נר ומארז מתנה מוזהב</p>
             </a>
           </div>
         </div>
       </div>
-      <div><a href="#">New In</a></div>
-      <div><a href="#">Gift Sets</a></div>
-      <div><a href="#">Corporate</a></div>
-      <div><a href="#" class="sale">Outlet</a></div>
-      <div><a href="#story">Our Story</a></div>
+      <a href="#shop" class="d-only" data-sort="new">New In</a>
+      <a href="#gift" class="d-only">Gifts</a>
     </nav>
-    <div class="head-end">
-      <button class="icon-btn" id="openSearch" aria-label="חיפוש">
-        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
-      </button>
-      <a class="icon-btn" href="#" aria-label="חשבון">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.4-4 4.4-6 8-6s6.6 2 8 6"/></svg>
-      </a>
-      <button class="icon-btn" id="openCart" aria-label="סל קניות">
-        <svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
-        <span class="cart-count" id="cartCount">0</span>
-      </button>
-    </div>
+
+    <a href="#" class="logo" aria-label="Ronné – דף הבית"><b>Ronné</b><small>Maison de Bougies</small></a>
+
+    <nav class="nav end" aria-label="משני">
+      <a href="#corporate" class="d-only">Corporate</a>
+      <a href="#promise" class="d-only">Our Story</a>
+      <div class="icons">
+        <button class="ib d-only" data-open="search" aria-label="חיפוש"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
+        <a class="ib d-only" href="#" aria-label="חשבון"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.4-4 4.4-6 8-6s6.6 2 8 6"/></svg></a>
+        <button class="ib" data-open="cart" aria-label="סל קניות"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="count" id="count">0</span></button>
+      </div>
+    </nav>
   </div>
 </header>
 
-<section class="hero" aria-label="Ronné – The Marble Edit">
-  <div class="hero-text">
-    <span class="label">New · The Marble Edit</span>
-    <h2>Quiet Luxury</h2>
-    <p>מראה של שיש, הטבעה מוזהבת וניחוחות עמוקים – נר שנראה כמו פריט עיצוב, במחיר שמתאים לכל כיס.</p>
-    <div class="hero-btns">
-      <a href="#grid" class="btn dark">Shop now</a>
-      <a href="#materials" class="btn">Explore</a>
+<main>
+<section class="hero" aria-label="The Marble Edit">
+  <div class="hero-copy" id="heroCopy">
+    <div class="hc on">
+      <span class="caps">The Marble Edit · 01</span>
+      <h1>Nero Marquina</h1>
+      <p>גימור דמוי שיש שחור-לבן, הטבעה מוזהבת וניחוח של עשן גפרור, ווטיבר ופלפל שחור.</p>
+      <div class="row"><button class="btn solid" data-view="5">לגלות את הנר</button><span class="price"><bdi>₪179</bdi></span></div>
+    </div>
+    <div class="hc">
+      <span class="caps">The Marble Edit · 02</span>
+      <h1>Carrara</h1>
+      <p>לבן ושקט כמו בוקר באיטליה. פשתן לבן, תה לבן ומושק, בכלי בגימור דמוי שיש קררה.</p>
+      <div class="row"><button class="btn solid" data-view="1">לגלות את הנר</button><span class="price"><bdi>₪179</bdi></span></div>
+    </div>
+    <div class="hc">
+      <span class="caps">The Marble Edit · 03</span>
+      <h1>After Dusk</h1>
+      <p>שלוש פתילות, אור חם וניחוח עמוק של אוד, פצ׳ולי וטבק. לערבים הארוכים.</p>
+      <div class="row"><button class="btn solid" data-view="2">לגלות את הנר</button><span class="price"><bdi>₪249</bdi></span></div>
     </div>
   </div>
-  <div class="hero-media">
-    <div class="slide on"><img src="img/carrara.webp" alt="נר RONNÉ בכלי בגימור שיש קררה לבן עם מכסה תואם" style="object-position:50% 55%"></div>
-    <div class="slide"><img src="img/after-dusk.webp" alt="נר After Dusk בשלוש פתילות בקערה בגימור שיש שחור ליד מארז מתנה" loading="lazy" style="object-position:45% 60%"></div>
-    <div class="slide"><img src="img/nero-marble.webp" alt="נר RONNÉ בכלי בגימור שיש שחור-לבן עם מארז מתנה" loading="lazy" style="object-position:35% 55%"></div>
-    <div class="hero-dots" id="heroDots"><button class="on" aria-label="תמונה 1"></button><button aria-label="תמונה 2"></button><button aria-label="תמונה 3"></button></div>
+  <div class="hero-media" id="heroMedia">
+    <div class="slide on"><img src="img/nero-marble.webp" alt="נר Nero Marquina בכלי בגימור דמוי שיש שחור-לבן ליד מארז מתנה"></div>
+    <div class="slide"><img src="img/carrara.webp" alt="נר Carrara בכלי בגימור דמוי שיש לבן עם מכסה תואם" loading="lazy"></div>
+    <div class="slide"><img src="img/after-dusk.webp" alt="נר After Dusk בשלוש פתילות בקערה בגימור שיש שחור ליד מארז מתנה" loading="lazy"></div>
+    <div class="bars" id="bars"><button class="on" aria-label="שקופית 1"><i></i></button><button aria-label="שקופית 2"><i></i></button><button aria-label="שקופית 3"><i></i></button></div>
+    <div class="arrows"><button id="prev" aria-label="הקודם"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><button id="next" aria-label="הבא"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button></div>
   </div>
 </section>
 
 <div class="usp">
   <span><svg viewBox="0 0 24 24"><path d="M2 7h12v10H2zM14 10h4l3 3v4h-7"/><circle cx="6" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>משלוח חינם מעל ₪299</span>
-  <span><svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12"/><path d="M3 13h18M12 9v12M12 9c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1"/></svg>עטיפת מתנה חינם</span>
-  <span><svg viewBox="0 0 24 24"><path d="M12 3c3 4 5 6.5 5 10a5 5 0 0 1-10 0c0-3.5 2-6 5-10z"/></svg>שעוות סויה · פתילת עץ</span>
+  <span><svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12"/><path d="M3 13h18M12 9v12M12 9c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1"/></svg>מארז מתנה לכל נר</span>
+  <span><svg viewBox="0 0 24 24"><path d="M12 3c3 4 5 6.5 5 10a5 5 0 0 1-10 0c0-3.5 2-6 5-10z"/></svg>תערובת שעוות סויה</span>
   <span><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>14 ימים להחזרה</span>
 </div>
 
-<section class="materials container" id="materials">
-  <div class="sec-head"><div class="label">Shop by material</div><h2>Made to be kept</h2></div>
-  <div class="mat-grid">
-    <a href="#grid" class="mat" data-f="stone"><img src="img/carrara-sq.webp" alt="" loading="lazy"><span>Marble Look<small>גימור דמוי שיש קררה ונרו</small></span></a>
-    <a href="#grid" class="mat" data-f="stone"><img src="img/travertine-sq.webp" alt="" loading="lazy"><span>Travertine Look<small>גימור דמוי טרוורטין</small></span></a>
-    <a href="#grid" class="mat" data-f="glass"><img src="img/fig-cedar-sq.webp" alt="" loading="lazy"><span>Glass<small>זכוכית חלבית ומכסה עץ</small></span></a>
-    <a href="#grid" class="mat" data-f="pillar"><img src="img/sage-pillar-sq.webp" alt="" loading="lazy"><span>Pillars<small>נרות עמוד מעוצבים</small></span></a>
+<section class="sec wrap" id="materials">
+  <div class="sh rv"><span class="caps">Shop by material</span><h2>Made to be kept</h2><p>כלים שנשארים על המדף גם אחרי שהנר נגמר.</p></div>
+  <div class="mats">
+    <a href="#shop" class="mat rv" data-f="stone"><img class="lz" src="img/carrara-sq.webp" alt="" loading="lazy" onload="this.classList.add('ld')"><div><b>Marble Look</b><small>גימור דמוי שיש</small></div></a>
+    <a href="#shop" class="mat rv" style="--d:.1s" data-f="stone"><img class="lz" src="img/travertine-sq.webp" alt="" loading="lazy" onload="this.classList.add('ld')"><div><b>Travertine Look</b><small>גימור דמוי טרוורטין</small></div></a>
+    <a href="#shop" class="mat rv" style="--d:.2s" data-f="glass"><img class="lz" src="img/fig-cedar-sq.webp" alt="" loading="lazy" onload="this.classList.add('ld')"><div><b>Frosted Glass</b><small>זכוכית חלבית ומכסה עץ</small></div></a>
+    <a href="#shop" class="mat rv" style="--d:.3s" data-f="pillar"><img class="lz" src="img/sage-pillar-sq.webp" alt="" loading="lazy" onload="this.classList.add('ld')"><div><b>Pillars</b><small>נרות עמוד מעוצבים</small></div></a>
   </div>
 </section>
 
-<main>
-  <div class="container">
-    <div class="crumbs"><a href="#">Home</a> / Candles</div>
-    <section class="intro">
-      <div class="label">Collection</div>
-      <h1>Luxury Candles</h1>
-      <p>בקולקציית הנרות שלנו, כל נר מספר סיפור ייחודי. כל ניחוח נולד מתוך מחשבה על הבית שבו ידלוק – על האווירה שלו, על הרגעים השקטים ועל האנשים שמתכנסים סביבו.</p>
-      <p>כלים בגימור דמוי שיש וטרוורטין, זכוכית חלבית ופורצלן, שעוות סויה ושמנים ארומטיים משובחים – מתחברים יחד ליצירה אחת מדויקת: על-זמנית, אלגנטית ומלאת אופי. נר שלא רק מאיר חדר, אלא מלווה ערב שלם.</p>
-    </section>
-
-    <div class="toolbar">
-      <div class="filters" id="filters" role="tablist">
-        <button class="chip on" data-f="all">הכל</button>
-        <button class="chip" data-f="stone">Marble Look</button>
-        <button class="chip" data-f="glass">Glass</button>
-        <button class="chip" data-f="ceramic">Ceramic</button>
-        <button class="chip" data-f="pillar">Pillar</button>
-        <button class="chip" data-f="bowl">3-Wick</button>
-        <button class="chip" data-f="woody">Woody</button>
-        <button class="chip" data-f="floral">Floral</button>
-        <button class="chip" data-f="fresh">Fresh</button>
-        <button class="chip" data-f="gourmand">Gourmand</button>
-      </div>
-      <div class="tool-end">
-        <span id="countLabel"></span>
-        <label>מיון:
-          <select id="sort">
-            <option value="featured">Featured</option>
-            <option value="new">New</option>
-            <option value="low">Price, low to high</option>
-            <option value="high">Price, high to low</option>
-            <option value="az">A–Z</option>
-          </select>
-        </label>
-      </div>
+<section class="sec wrap" id="shop" style="padding-top:0">
+  <div class="sh rv"><span class="caps">The collection</span><h2>Luxury, for every home</h2><p>כל נר הוא פריט עיצוב – ומחיר שמאפשר להכניס אותו הביתה.</p></div>
+  <div class="tools rv">
+    <div class="chips" id="chips">
+      <button class="chip on" data-f="all">הכל</button>
+      <button class="chip" data-f="stone">Marble Look</button>
+      <button class="chip" data-f="glass">Glass</button>
+      <button class="chip" data-f="ceramic">Porcelain</button>
+      <button class="chip" data-f="pillar">Pillars</button>
+      <button class="chip" data-f="bowl">3-Wick</button>
+      <button class="chip" data-f="woody">Woody</button>
+      <button class="chip" data-f="floral">Floral</button>
+      <button class="chip" data-f="fresh">Fresh</button>
+      <button class="chip" data-f="gourmand">Gourmand</button>
     </div>
-
-    <div class="grid" id="grid"></div>
-
-    <div class="loadmore" id="loadmore">
-      <small id="progressText"></small>
-      <div class="bar"><i id="progressBar"></i></div>
-      <button class="btn" id="loadBtn">Load more</button>
+    <div class="sort"><span id="countLabel"></span>
+      <select id="sort" aria-label="מיון">
+        <option value="featured">מומלצים</option>
+        <option value="new">חדשים</option>
+        <option value="low">מחיר: מהנמוך</option>
+        <option value="high">מחיר: מהגבוה</option>
+      </select>
     </div>
   </div>
+  <div class="grid" id="grid"></div>
+</section>
 
-  <section class="story" id="story">
-    <div class="story-art"><img src="img/ivory-pillar.webp" alt="נר עמוד שנהב של RONNÉ על מגש בגימור טרוורטין" loading="lazy"></div>
-    <div class="story-text">
-      <span class="label">The Ronné promise</span>
-      <h2>נר אחד.<br>ואין דרך חזרה.</h2>
-      <p>בנינו את Ronné כמותג יוקרה עם מטרה אחת: שכל נר בבית יהיה ברמת גימור מושלמת – ושזה יהיה במחיר שכל אחד יכול להרשות לעצמו. גימור דמוי שיש שנראה כמו הדבר האמיתי, הטבעה מוזהבת, מכסה שנסגר בדיוק במקום – וניחוח שנשאר באוויר גם אחרי שהלהבה כבתה.</p>
-      <p>אנחנו רוצים שמי שנכנס לחדר יעצור, יסתכל ויישאל: "מה זה?". נר שהוא פריט עיצוב, לא עוד אביזר. ואחרי הנר הראשון – כבר קשה להסתפק בפחות.</p>
-      <a href="#" class="btn">About us</a>
-    </div>
-  </section>
+<section class="gift" id="gift">
+  <div class="gift-media"><img class="lz" src="img/fleur-doranger.webp" alt="נר Fleur d’Oranger בכלי פורצלן מחורץ ליד מארז מתנה" loading="lazy" onload="this.classList.add('ld')"></div>
+  <div class="gift-copy">
+    <span class="caps rv">The Gift Edition</span>
+    <h2 class="rv" style="--d:.08s">מתנה שפותחים<br>לאט.</h2>
+    <p class="rv" style="--d:.16s">כל נר של Ronné מגיע במארז קשיח עם הטבעה מוזהבת. בלי עטיפה, בלי מאמץ – רק לשלוח.</p>
+    <ul class="ticks rv" style="--d:.24s">
+      <li>מארז מתנה קשיח עם הטבעה מוזהבת</li>
+      <li>כרטיס ברכה אישי בכתב יד</li>
+      <li>משלוח ישירות למקבל/ת המתנה</li>
+    </ul>
+    <div class="rv" style="--d:.32s"><a href="#shop" class="btn">לבחור מתנה</a></div>
+  </div>
+</section>
 
-  <section class="trust">
+<section class="sec wrap" id="promise">
+  <div class="promise">
+    <div class="promise-media rv"><img class="lz" src="img/ivory-pillar.webp" alt="נר עמוד שנהב של Ronné על מגש בגימור טרוורטין" loading="lazy" onload="this.classList.add('ld')"></div>
     <div>
-      <svg viewBox="0 0 32 32"><path d="M6 13h20M6 13l2-6h16l2 6v12H6z"/><path d="M13 18h6"/></svg>
-      <h5>מדיניות החזרות</h5><p>14 Day return policy</p>
+      <span class="caps rv">The Ronné promise</span>
+      <h2 class="rv" style="--d:.08s">נר אחד.<br>ואין דרך חזרה.</h2>
+      <p class="rv" style="--d:.16s">בנינו את Ronné כמותג יוקרה עם מטרה אחת: שכל נר בבית יהיה ברמת גימור מושלמת – ושזה יהיה במחיר שכל אחד יכול להרשות לעצמו. גימור דמוי שיש שנראה כמו הדבר האמיתי, הטבעה מוזהבת, מכסה שנסגר בדיוק במקום – וניחוח שנשאר באוויר גם אחרי שהלהבה כבתה.</p>
+      <p class="rv" style="--d:.22s">אנחנו רוצים שמי שנכנס לחדר יעצור, יסתכל וישאל: "מה זה?". נר שהוא פריט עיצוב, לא עוד אביזר. ואחרי הנר הראשון – כבר קשה להסתפק בפחות.</p>
+      <div class="stats rv" style="--d:.28s">
+        <div><b>~50</b><span>שעות בעירה בנר 250 גרם</span></div>
+        <div><b>14</b><span>ניחוחות בקולקציה</span></div>
+        <div><b>₪69</b><span>נקודת הכניסה ליוקרה</span></div>
+      </div>
     </div>
-    <div>
-      <svg viewBox="0 0 32 32"><path d="M7 25l1.6-4.6A9.5 9.5 0 1 1 12 24z"/><path d="M12.5 12.5c0 4 3 7 7 7l1.5-2-2.5-1.5-1 1c-1.5-.5-2.5-1.5-3-3l1-1L14 10.5z"/></svg>
-      <h5>שירות לקוחות</h5><p>Whatsapp 050-000-0000</p>
+  </div>
+</section>
+
+<section class="sec corp" id="corporate">
+  <div class="wrap">
+    <div class="sh rv"><span class="caps">Ronné for business</span><h2>מתנות לעובדים וללקוחות</h2><p>מארזים ממותגים לחגים, לקליטת עובדים ולאירועי חברה – מ-50 יחידות.</p></div>
+    <div class="tiers">
+      <div class="tier rv"><span class="caps">Essential</span><b><bdi>₪99</bdi><small>ליחידה, החל מ-</small></b><p>נר בזכוכית חלבית במארז Ronné, עם כרטיס ברכה ממותג.</p></div>
+      <div class="tier rv" style="--d:.1s"><span class="caps">Signature</span><b><bdi>₪159</bdi><small>ליחידה, החל מ-</small></b><p>נר בגימור דמוי שיש, מארז קשיח ושרוול עם הלוגו שלכם.</p></div>
+      <div class="tier rv" style="--d:.2s"><span class="caps">Premium</span><b><bdi>₪249</bdi><small>ליחידה, החל מ-</small></b><p>נר 3 פתילות או זוג נרות, מארז מוזהב ומשלוח לבית כל עובד.</p></div>
     </div>
-    <div>
-      <svg viewBox="0 0 32 32"><path d="M3 9h16v13H3zM19 13h6l4 4v5H19"/><circle cx="8" cy="23" r="2.2"/><circle cx="24" cy="23" r="2.2"/></svg>
-      <h5>משלוחים חינם בכל הארץ</h5><p>Express delivery</p>
-    </div>
-    <div>
-      <svg viewBox="0 0 32 32"><rect x="7" y="14" width="18" height="13" rx="1"/><path d="M11 14v-4a5 5 0 0 1 10 0v4"/><circle cx="16" cy="20.5" r="1.5"/></svg>
-      <h5>תשלומים מאובטחים</h5><p>Visa, Mastercard, Apple Pay, Google Pay</p>
-    </div>
-  </section>
+    <div class="corp-cta rv"><a href="#" class="btn light">לבקשת הצעת מחיר</a><a href="#" class="btn light">קטלוג לעסקים</a></div>
+  </div>
+</section>
+
+<section class="sec wrap" style="padding-bottom:clamp(40px,6vw,80px)">
+  <div class="sh rv"><span class="caps">The mood</span><h2>Ronné at home</h2></div>
+  <div class="gal rv">
+    <a href="#" data-view="4"><img class="lz" src="img/rose-velours-card.webp" alt="Rose Velours" loading="lazy" onload="this.classList.add('ld')"></a>
+    <a href="#" data-view="9"><img class="lz" src="img/terre-brune-card.webp" alt="Terre Brune" loading="lazy" onload="this.classList.add('ld')"></a>
+    <a href="#" data-view="8"><img class="lz" src="img/salt-bloom-card.webp" alt="Salt Bloom" loading="lazy" onload="this.classList.add('ld')"></a>
+    <a href="#" data-view="3"><img class="lz" src="img/travertine-2-card.webp" alt="Travertine" loading="lazy" onload="this.classList.add('ld')"></a>
+    <a href="#" data-view="14"><img class="lz" src="img/sage-pillar-card.webp" alt="Sage Ribbed Pillar" loading="lazy" onload="this.classList.add('ld')"></a>
+    <a href="#" data-view="10"><img class="lz" src="img/vanilla-smoke-card.webp" alt="Vanilla Smoke" loading="lazy" onload="this.classList.add('ld')"></a>
+  </div>
+</section>
+
+<section class="trust">
+  <div><svg viewBox="0 0 32 32"><path d="M3 9h16v13H3zM19 13h6l4 4v5H19"/><circle cx="8" cy="23" r="2.2"/><circle cx="24" cy="23" r="2.2"/></svg><h5>משלוח חינם</h5><p>בהזמנה מעל ₪299</p></div>
+  <div><svg viewBox="0 0 32 32"><path d="M6 13h20M6 13l2-6h16l2 6v12H6z"/><path d="M13 18h6"/></svg><h5>החזרה קלה</h5><p>14 ימים מקבלת ההזמנה</p></div>
+  <div><svg viewBox="0 0 32 32"><path d="M7 25l1.6-4.6A9.5 9.5 0 1 1 12 24z"/></svg><h5>שירות בוואטסאפ</h5><p>050-000-0000</p></div>
+  <div><svg viewBox="0 0 32 32"><rect x="7" y="14" width="18" height="13" rx="1"/><path d="M11 14v-4a5 5 0 0 1 10 0v4"/></svg><h5>תשלום מאובטח</h5><p>Visa · Mastercard · Apple Pay · Bit</p></div>
+</section>
 </main>
 
 <footer>
-  <div class="container">
-    <div class="foot-grid">
+  <div class="wrap">
+    <div class="foot">
       <div>
-        <div class="foot-logo">RONNÉ</div>
-        <p class="foot-about">מותג ישראלי לנרות ולריחות לבית. כלים בגימור דמוי שיש, ניחוחות עמוקים ועיצוב על-זמני – יוקרה במחיר לכל כיס, לבית ולמתנה.</p>
-        <div class="social">
-          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg></a>
-          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h2.5V4.5H14A3.5 3.5 0 0 0 10.5 8v2.5H8V14h2.5v6.5H14V14h2.5l.5-3.5h-3V8z"/></svg></a>
-          <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M14 4v10.5a3.5 3.5 0 1 1-3.5-3.5M14 4c.5 2.5 2.3 4 5 4"/></svg></a>
-        </div>
+        <a href="#" class="logo"><b>Ronné</b><small>Maison de Bougies</small></a>
+        <p class="foot-about">מותג ישראלי לנרות ולריחות לבית. כלים בגימור דמוי שיש, ניחוחות עמוקים ועיצוב על-זמני – יוקרה במחיר לכל כיס.</p>
       </div>
-      <div>
-        <h6>Inside Ronné</h6>
-        <ul>
-          <li><a href="#">About us</a></li>
-          <li><a href="#">Corporate Gifts</a></li>
-          <li><a href="#">Collabs &amp; Events</a></li>
-          <li><a href="#">Journal</a></li>
-          <li><a href="#">Press</a></li>
-        </ul>
-      </div>
-      <div>
-        <h6>Info &amp; Legal</h6>
-        <ul>
-          <li><a href="#">הוראות בטיחות ושימוש בנר</a></li>
-          <li><a href="#">הצהרת נגישות</a></li>
-          <li><a href="#">תנאי שימוש</a></li>
-          <li><a href="#">משלוחים / החזרה והחלפה</a></li>
-          <li><a href="#">Sitemap</a></li>
-        </ul>
-      </div>
+      <div><h6>Shop</h6><ul><li><a href="#shop">כל הנרות</a></li><li><a href="#gift">מארזי מתנה</a></li><li><a href="#corporate">מתנות לעסקים</a></li><li><a href="#promise">הסיפור שלנו</a></li></ul></div>
+      <div><h6>Info</h6><ul><li><a href="#">הוראות שימוש ובטיחות</a></li><li><a href="#">משלוחים והחזרות</a></li><li><a href="#">תנאי שימוש</a></li><li><a href="#">הצהרת נגישות</a></li></ul></div>
       <div class="news">
-        <h6>Join the inner circle</h6>
-        <p>הירשמי לניוזלטר שלנו וקבלי 10% הנחה על ההזמנה הראשונה</p>
-        <form id="newsForm" novalidate>
-          <input type="email" id="newsEmail" placeholder="Email" aria-label="Email" required>
-          <button type="submit">Subscribe</button>
-        </form>
+        <h6>The inner circle</h6>
+        <p>ניחוחות חדשים לפני כולם, ו-10% על ההזמנה הראשונה.</p>
+        <form id="newsForm" novalidate><input type="email" id="newsEmail" placeholder="כתובת אימייל" aria-label="אימייל"><button type="submit">הצטרפות</button></form>
         <div class="ok" id="newsOk" aria-live="polite"></div>
       </div>
     </div>
-    <div class="foot-bottom">
-      <span>© 2026, RONNÉ – רוני</span>
-      <div class="pay"><span>VISA</span><span>MASTERCARD</span><span>APPLE PAY</span><span>GOOGLE PAY</span><span>BIT</span></div>
-    </div>
+    <div class="foot-bottom"><span>© 2026 Ronné – Maison de Bougies</span><div class="pay"><span>VISA</span><span>MASTERCARD</span><span>APPLE PAY</span><span>GOOGLE PAY</span><span>BIT</span></div></div>
   </div>
 </footer>
 
-<!-- Overlay, drawers, search, modal -->
 <div class="overlay" id="overlay"></div>
 
-<aside class="drawer" id="cart" aria-label="סל קניות">
-  <div class="drawer-head">
-    <h3>Your cart</h3>
-    <button data-close aria-label="סגירה"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
-  </div>
-  <div class="drawer-body" id="cartBody"></div>
-  <div class="drawer-foot" id="cartFoot"></div>
+<aside class="drawer end" id="cart" aria-label="סל קניות">
+  <div class="d-head"><h3>הסל שלך</h3><button class="x" data-close aria-label="סגירה"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+  <div class="d-body" id="cartBody"></div>
+  <div class="d-foot" id="cartFoot"></div>
 </aside>
 
-<aside class="drawer from-start" id="mobNav" aria-label="תפריט">
-  <div class="drawer-head">
-    <span class="mob-logo">RONNÉ</span>
-    <button data-close aria-label="סגירה"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
-  </div>
-  <div class="drawer-body mob-nav">
-    <div class="mob-tiles">
-      <a href="#grid" data-f="stone"><img src="img/carrara-sq.webp" alt="" loading="lazy"><span>דמוי שיש</span></a>
-      <a href="#grid" data-f="glass"><img src="img/fig-cedar-sq.webp" alt="" loading="lazy"><span>זכוכית</span></a>
-      <a href="#grid" data-f="ceramic"><img src="img/fleur-doranger-sq.webp" alt="" loading="lazy"><span>פורצלן</span></a>
-      <a href="#grid" data-f="pillar"><img src="img/sage-pillar-sq.webp" alt="" loading="lazy"><span>נרות עמוד</span></a>
+<aside class="drawer start" id="menu" aria-label="תפריט">
+  <div class="d-head"><a href="#" class="logo" style="align-items:flex-start"><b style="font-size:26px">Ronné</b></a><button class="x" data-close aria-label="סגירה"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+  <div class="d-body mnav">
+    <div class="mtiles">
+      <a href="#shop" data-f="stone"><img src="img/carrara-sq.webp" alt="" loading="lazy"><span>דמוי שיש</span></a>
+      <a href="#shop" data-f="glass"><img src="img/fig-cedar-sq.webp" alt="" loading="lazy"><span>זכוכית</span></a>
+      <a href="#shop" data-f="ceramic"><img src="img/fleur-doranger-sq.webp" alt="" loading="lazy"><span>פורצלן</span></a>
+      <a href="#shop" data-f="pillar"><img src="img/sage-pillar-sq.webp" alt="" loading="lazy"><span>נרות עמוד</span></a>
     </div>
-    <div class="mob-links">
-      <a href="#grid" data-close>כל הנרות</a>
-      <a href="#" data-close>מארזי מתנה</a>
-      <a href="#" data-close>מתנות לעסקים</a>
-      <a href="#story" data-close>הסיפור שלנו</a>
+    <div class="mlinks">
+      <a href="#shop" data-f="all">כל הנרות</a>
+      <a href="#gift" data-close>מארזי מתנה</a>
+      <a href="#corporate" data-close>מתנות לעסקים</a>
+      <a href="#promise" data-close>הסיפור שלנו</a>
     </div>
-    <div class="mob-foot"><a href="#">התחברות</a><a href="#">וואטסאפ</a><a href="#">Instagram</a></div>
+    <div class="mfoot"><a href="#">התחברות</a><a href="#">וואטסאפ</a><a href="#">Instagram</a></div>
   </div>
 </aside>
 
 <div class="search" id="search">
-  <div class="container">
-    <div class="search-row">
+  <div class="wrap">
+    <div class="s-row">
       <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
-      <input type="search" id="searchInput" placeholder="מה תרצי להדליק היום?" aria-label="חיפוש">
-      <button data-close aria-label="סגירה"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+      <input type="search" id="q" placeholder="איזה ניחוח תרצו להדליק?" aria-label="חיפוש">
+      <button class="x" data-close aria-label="סגירה"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
     </div>
-    <div class="trending">Trending searches
-      <button data-q="Amber">Amber</button>
-      <button data-q="Fig">Fig</button>
-      <button data-q="Taper">Taper</button>
-      <button data-q="Vanilla">Vanilla</button>
-    </div>
+    <div class="s-hint" id="sHint">פופולרי: <button data-q="וניל">וניל</button><button data-q="ורד">ורד</button><button data-q="Carrara">Carrara</button><button data-q="ארז">ארז</button></div>
+    <div class="s-res" id="sRes"></div>
   </div>
 </div>
 
-<div class="modal" id="modal" role="dialog" aria-modal="true">
-  <div class="modal-box" id="modalBox"></div>
-</div>
-
-<div class="toast" id="toast"></div>
-<button class="to-top" id="toTop" aria-label="חזרה למעלה"><svg viewBox="0 0 24 24"><path d="M6 14l6-6 6 6"/></svg></button>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="פרטי מוצר"><div class="mbox" id="mbox"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<button class="totop" id="totop" aria-label="חזרה למעלה"><svg viewBox="0 0 24 24"><path d="M6 14l6-6 6 6"/></svg></button>
 
 <script>
-/* ---------- Images ---------- */
+{
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const IMG = 'img/';
-const sq = f => IMG + f + '-sq.webp';
-const full = f => IMG + f + '.webp';
-const artHTML = (p, cls = '') => `<img class="${cls}" src="${sq(p.img[0])}" alt="${p.name} – נר RONNÉ" loading="lazy">`;
+const sq = f => IMG + f + '-sq.webp', card = f => IMG + f + '-card.webp', full = f => IMG + f + '.webp';
+const ld = "onload=\"this.classList.add('ld')\"";
+const fmt = n => `<bdi>₪${n}</bdi>`;
 
-/* ---------- Catalogue ---------- */
+const KIND = {stone:'Marble Look', glass:'Frosted Glass', ceramic:'Porcelain', pillar:'Pillar', bowl:'3-Wick'};
+const VESSEL = {stone:'גימור דמוי שיש', glass:'זכוכית חלבית', ceramic:'פורצלן מזוגג', pillar:'נר עמוד עצמאי', bowl:'קערה בגימור דמוי שיש'};
 const products = [
-  {id:1,  name:'Carrara',          type:'stone',   scent:'fresh',    img:['carrara','carrara-2'],     price:179, notes:'פשתן לבן, תה לבן, מושק', badge:'New', added:16},
-  {id:2,  name:'After Dusk',       type:'bowl',    scent:'woody',    img:['after-dusk'],              price:249, notes:'שלוש פתילות · אוד, פצ׳ולי, טבק', badge:'New', added:15},
-  {id:3,  name:'Travertine',       type:'stone',   scent:'woody',    img:['travertine','travertine-2'], price:169, notes:'ארז, עור רך, ענבר', added:14},
-  {id:4,  name:'Rose Velours',     type:'ceramic', scent:'floral',   img:['rose-velours'],            price:149, notes:'ורד דמשקאי, אירוס, ענבר רך', badge:'Bestseller', added:9},
-  {id:5,  name:'Nero Marquina',    type:'stone',   scent:'woody',    img:['nero-marble'],             price:189, notes:'עשן גפרור, ווטיבר, פלפל שחור', added:13},
-  {id:6,  name:'Fig & Cedar',      type:'glass',   scent:'woody',    img:['fig-cedar'],               price:119, notes:'תאנה ירוקה, ארז, טחב', added:8},
-  {id:7,  name:'Fleur d’Oranger',  type:'ceramic', scent:'floral',   img:['fleur-doranger'],          price:149, notes:'פריחת הדרים, נרולי, דבש', added:12},
-  {id:8,  name:'Salt Bloom',       type:'glass',   scent:'fresh',    img:['salt-bloom'],              price:119, notes:'מלח ים, מרווה, אלמוגים', added:7},
-  {id:9,  name:'Terre Brune',      type:'stone',   scent:'gourmand', img:['terre-brune'],             price:179, notes:'קקאו, טונקה, אגוז קלוי', added:11},
-  {id:10, name:'Vanilla Smoke',    type:'glass',   scent:'gourmand', img:['vanilla-smoke'],           price:99, was:129, notes:'וניל בורבון, עשן עדין, קרמל', added:5},
-  {id:11, name:'Blanc Ivoire',     type:'ceramic', scent:'fresh',    img:['blanc-ivoire'],            price:139, notes:'כותנה נקייה, אירוס לבן, מושק', added:10},
-  {id:12, name:'Linen White',      type:'glass',   scent:'fresh',    img:['linen-white'],             price:109, notes:'פשתן, ברגמוט, עץ אלון', added:6},
-  {id:13, name:'The Ivory Pillar', type:'pillar',  scent:'fresh',    img:['ivory-pillar'],            price:79, notes:'נר עמוד · מושק לבן, שנהב', added:4},
-  {id:14, name:'Sage Ribbed Pillar', type:'pillar', scent:'floral',  img:['sage-pillar'],             price:89, notes:'נר עמוד מחורץ · עלי תאנה, יסמין', added:3},
+  {id:1,  name:'Carrara',            type:'stone',   scent:'fresh',    img:['carrara','carrara-2'],       price:179, notes:'פשתן לבן, תה לבן, מושק', tag:'New', added:16},
+  {id:2,  name:'After Dusk',         type:'bowl',    scent:'woody',    img:['after-dusk'],                price:249, notes:'אוד, פצ׳ולי, טבק', tag:'New', added:15},
+  {id:3,  name:'Travertine',         type:'stone',   scent:'woody',    img:['travertine','travertine-2'], price:169, notes:'ארז, עור רך, ענבר', added:14},
+  {id:4,  name:'Rose Velours',       type:'ceramic', scent:'floral',   img:['rose-velours'],              price:149, notes:'ורד דמשקאי, אירוס, ענבר רך', tag:'Bestseller', added:9},
+  {id:5,  name:'Nero Marquina',      type:'stone',   scent:'woody',    img:['nero-marble'],               price:179, notes:'עשן גפרור, ווטיבר, פלפל שחור', added:13},
+  {id:6,  name:'Fig & Cedar',        type:'glass',   scent:'woody',    img:['fig-cedar'],                 price:119, notes:'תאנה ירוקה, ארז, טחב', added:8},
+  {id:7,  name:'Fleur d’Oranger',    type:'ceramic', scent:'floral',   img:['fleur-doranger'],            price:149, notes:'פריחת הדרים, נרולי, דבש', added:12},
+  {id:8,  name:'Salt Bloom',         type:'glass',   scent:'fresh',    img:['salt-bloom'],                price:119, notes:'מלח ים, מרווה, אלמוגים', added:7},
+  {id:9,  name:'Terre Brune',        type:'stone',   scent:'gourmand', img:['terre-brune'],               price:169, notes:'קקאו, טונקה, אגוז קלוי', added:11},
+  {id:10, name:'Vanilla Smoke',      type:'glass',   scent:'gourmand', img:['vanilla-smoke'],             price:119, notes:'וניל בורבון, עשן עדין, קרמל', tag:'Bestseller', added:5},
+  {id:11, name:'Blanc Ivoire',       type:'ceramic', scent:'fresh',    img:['blanc-ivoire'],              price:139, notes:'כותנה נקייה, אירוס לבן, מושק', added:10},
+  {id:12, name:'Linen White',        type:'glass',   scent:'fresh',    img:['linen-white'],               price:109, notes:'פשתן, ברגמוט, עץ אלון', added:6},
+  {id:13, name:'The Ivory Pillar',   type:'pillar',  scent:'fresh',    img:['ivory-pillar'],              price:69,  notes:'מושק לבן, שנהב', added:4},
+  {id:14, name:'Sage Ribbed Pillar', type:'pillar',  scent:'floral',   img:['sage-pillar'],               price:79,  notes:'עלי תאנה, יסמין', added:3},
 ];
-const filterGroups = {stone:'type',glass:'type',ceramic:'type',pillar:'type',bowl:'type',woody:'scent',floral:'scent',fresh:'scent',gourmand:'scent'};
-const fmt = n => '<bdi dir="ltr">₪' + n.toLocaleString('en-US', {minimumFractionDigits:2}) + ' NIS</bdi>';
+const byId = id => products.find(p => p.id === id);
+const TYPES = Object.keys(KIND);
 
-/* ---------- Grid ---------- */
-const PAGE = 12;
-let state = {filter:'all', sort:'featured', shown:PAGE, query:''};
-const $ = s => document.querySelector(s);
+/* ---------- Collection ---------- */
+const state = {f:'all', sort:'featured'};
+const ro = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } }), {rootMargin:'0px 0px -8% 0px'});
+const reveal = root => (root || document).querySelectorAll('.rv:not(.in)').forEach(el => ro.observe(el));
 
-function visible() {
-  let list = products.filter(p => {
-    if (state.filter !== 'all') {
-      const g = filterGroups[state.filter];
-      if (g === 'type' && p.type !== state.filter) return false;
-      if (g === 'scent' && p.scent !== state.filter) return false;
-    }
-    if (state.query) {
-      const q = state.query.toLowerCase();
-      if (!(p.name + ' ' + p.notes + ' ' + p.type + ' ' + p.scent).toLowerCase().includes(q)) return false;
-    }
-    return true;
-  });
-  const s = state.sort;
-  if (s === 'low') list.sort((a,b)=>a.price-b.price);
-  if (s === 'high') list.sort((a,b)=>b.price-a.price);
-  if (s === 'az') list.sort((a,b)=>a.name.localeCompare(b.name));
-  if (s === 'new') list.sort((a,b)=>b.added-a.added);
-  return list;
+function list() {
+  let l = products.filter(p => state.f === 'all' || (TYPES.includes(state.f) ? p.type === state.f : p.scent === state.f));
+  if (state.sort === 'low') l.sort((a, b) => a.price - b.price);
+  if (state.sort === 'high') l.sort((a, b) => b.price - a.price);
+  if (state.sort === 'new') l.sort((a, b) => b.added - a.added);
+  return l;
 }
-
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin:'0px 0px -40px'});
-
 function cardHTML(p, i) {
-  const badge = p.sold ? '<span class="badge sold">Sold out</span>' : p.was ? '<span class="badge sale">Sale</span>' : p.badge ? `<span class="badge">${p.badge}</span>` : '';
-  const price = p.was ? `<span class="now">${fmt(p.price)}</span><s>${fmt(p.was)}</s>` : fmt(p.price);
-  return `<article class="card" style="transition-delay:${(i%4)*70}ms">
+  return `<article class="card rv" style="--d:${(i % 3) * .08}s">
     <div class="card-media" data-view="${p.id}">
-      ${artHTML(p)}${p.img[1] ? `<img class="alt" src="${sq(p.img[1])}" alt="" loading="lazy">` : ''}${badge}
-      <button class="quick" data-add="${p.id}" ${p.sold?'disabled':''}>${p.sold?'Sold out':'Add to cart'}</button>
+      <img class="lz" src="${card(p.img[0])}" alt="${p.name} – נר Ronné" loading="lazy" ${ld}>
+      ${p.img[1] ? `<img class="lz alt" src="${card(p.img[1])}" alt="" loading="lazy" ${ld}>` : ''}
+      ${p.tag ? `<span class="tag">${p.tag}</span>` : ''}
+      <button class="add" data-add="${p.id}">הוספה לסל</button>
     </div>
     <div class="card-info">
-      <div class="vendor">Vendor: RONNÉ</div>
-      <h3><a href="#" data-view="${p.id}">${p.name}</a></h3>
-      <div class="notes">${p.notes}</div>
-      <div class="price">${price}</div>
+      <div><span class="kind">${KIND[p.type]}</span><h3><a href="#" data-view="${p.id}">${p.name}</a></h3><div class="notes">${p.notes}</div></div>
+      <div class="price">${fmt(p.price)}</div>
     </div>
   </article>`;
 }
-
 function render() {
-  const list = visible(), grid = $('#grid');
-  const slice = list.slice(0, state.shown);
-  grid.innerHTML = slice.length ? slice.map(cardHTML).join('') : '<div class="empty">לא נמצאו מוצרים. נסי סינון אחר.</div>';
-  grid.querySelectorAll('.card').forEach(c => io.observe(c));
-  $('#countLabel').textContent = list.length + ' products';
-  const lm = $('#loadmore');
-  lm.style.display = list.length ? 'flex' : 'none';
-  $('#progressText').textContent = `You've viewed ${slice.length} of ${list.length} products`;
-  $('#progressBar').style.width = (list.length ? slice.length / list.length * 100 : 0) + '%';
-  $('#loadBtn').style.display = slice.length < list.length ? '' : 'none';
+  const l = list(), g = $('#grid');
+  g.innerHTML = l.length ? l.map(cardHTML).join('') : '<div class="empty">לא נמצאו נרות בסינון הזה.</div>';
+  if (state.f === 'all') g.insertAdjacentHTML('beforeend', `<a href="#gift" class="promo rv" style="--d:.16s"><img class="lz" src="${card('after-dusk')}" alt="" loading="lazy" ${ld}><span class="caps">The Gift Edition</span><b>כל נר מגיע<br>במארז מתנה.</b><span class="link" style="align-self:flex-start">לגלות עוד</span></a>`);
+  $('#countLabel').textContent = l.length + ' נרות';
+  reveal(g);
 }
-
 function setFilter(f) {
-  state.filter = f; state.shown = PAGE; state.query = '';
-  document.querySelectorAll('#filters .chip').forEach(c => c.classList.toggle('on', c.dataset.f === f));
+  state.f = f;
+  $$('#chips .chip').forEach(c => c.classList.toggle('on', c.dataset.f === f));
   render();
 }
-
-$('#filters').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) setFilter(b.dataset.f); });
+$('#chips').addEventListener('click', e => { const c = e.target.closest('.chip'); if (c) setFilter(c.dataset.f); });
 $('#sort').addEventListener('change', e => { state.sort = e.target.value; render(); });
-$('#loadBtn').addEventListener('click', () => { state.shown += PAGE; render(); });
-document.querySelectorAll('nav [data-f], .mob-nav [data-f], .mat[data-f]').forEach(a => a.addEventListener('click', e => {
-  e.preventDefault(); closeAll(); setFilter(a.dataset.f); $('#grid').scrollIntoView({behavior:'smooth', block:'start'});
-}));
 
 /* ---------- Cart ---------- */
 let cart = [];
-try { cart = JSON.parse(localStorage.getItem('ronne-cart') || '[]'); } catch (e) { cart = []; }
+try { cart = JSON.parse(localStorage.getItem('ronne-cart') || '[]').filter(l => byId(l.id)); } catch (e) { cart = []; }
 const save = () => { try { localStorage.setItem('ronne-cart', JSON.stringify(cart)); } catch (e) {} };
 const FREE = 299;
+const sizesFor = p => ['stone', 'glass', 'ceramic'].includes(p.type) ? ['250g', '450g'] : [p.type === 'bowl' ? '900g' : 'One size'];
+const unit = (p, s) => p.price + (s === '450g' ? 60 : 0);
 
-function addToCart(id, size) {
-  const p = products.find(x => x.id === id); if (!p || p.sold) return;
-  size = size || defaultSize(p);
-  const line = cart.find(l => l.id === id && l.size === size);
-  line ? line.qty++ : cart.push({id, size, qty:1});
-  save(); renderCart(); toast('נוסף לסל · ' + p.name);
-  const cc = $('#cartCount'); cc.animate([{transform:'scale(1.5)'},{transform:'scale(1)'}], {duration:300});
+function add(id, size) {
+  const p = byId(id); size = size || sizesFor(p)[0];
+  const l = cart.find(x => x.id === id && x.size === size);
+  l ? l.qty++ : cart.push({id, size, qty: 1});
+  save(); drawCart(); toast(p.name + ' נוסף לסל');
+  $('#count').animate([{transform:'scale(1.6)'}, {transform:'scale(1)'}], {duration:400, easing:'ease-out'});
 }
-function defaultSize(p) { return p.type === 'pillar' ? 'One size' : p.type === 'bowl' ? '900g' : '250g'; }
-function sizePrice(p, size) { return p.price + (size === '450g' ? 60 : 0); }
-
-function renderCart() {
-  const count = cart.reduce((s,l)=>s+l.qty, 0);
-  const cc = $('#cartCount'); cc.textContent = count; cc.classList.toggle('show', count > 0);
-  const total = cart.reduce((s,l)=>{ const p = products.find(x=>x.id===l.id); return s + sizePrice(p,l.size)*l.qty; }, 0);
+function drawCart() {
+  const n = cart.reduce((s, l) => s + l.qty, 0), total = cart.reduce((s, l) => s + unit(byId(l.id), l.size) * l.qty, 0);
+  $('#count').textContent = n; $('#count').classList.toggle('show', n > 0);
   if (!cart.length) {
-    $('#cartBody').innerHTML = `<div class="cart-empty"><p>Your cart is empty</p><button class="btn" data-close>Continue shopping</button></div>`;
-    $('#cartFoot').style.display = 'none';
-    return;
+    $('#cartBody').innerHTML = '<div class="cart-empty"><p>הסל עדיין ריק</p><a href="#shop" class="btn" data-close>לקולקציה</a></div>';
+    $('#cartFoot').hidden = true; return;
   }
-  $('#cartFoot').style.display = '';
+  $('#cartFoot').hidden = false;
   const left = Math.max(0, FREE - total);
-  $('#cartBody').innerHTML = `
-    <p class="ship-note">${left ? `עוד ${fmt(left)} למשלוח חינם` : 'מגיע לך משלוח חינם ✓'}</p>
-    <div class="ship-bar"><i style="width:${Math.min(100,total/FREE*100)}%"></i></div>` +
-    cart.map((l,i) => { const p = products.find(x=>x.id===l.id); return `
-    <div class="line">
-      <div class="thumb">${artHTML(p)}</div>
-      <div>
-        <h4>${p.name}</h4>
-        <div class="meta">${l.size}</div>
-        <div class="qty"><button data-dec="${i}" aria-label="הפחתה">−</button><span>${l.qty}</span><button data-inc="${i}" aria-label="הוספה">+</button></div><br>
-        <button class="rm" data-rm="${i}">Remove</button>
-      </div>
-      <div class="lp">${fmt(sizePrice(p,l.size)*l.qty)}</div>
-    </div>`; }).join('');
-  $('#cartFoot').innerHTML = `
-    <div class="total"><span>Estimated total</span><span>${fmt(total)}</span></div>
-    <small>Taxes, discounts and shipping calculated at checkout</small>
-    <button class="btn dark" id="checkout">Check out</button>`;
+  $('#cartBody').innerHTML = `<p class="ship">${left ? `עוד ${fmt(left)} למשלוח חינם` : 'המשלוח עלינו ✓'}</p><div class="shipbar"><i style="width:${Math.min(100, total / FREE * 100)}%"></i></div>` +
+    cart.map((l, i) => { const p = byId(l.id); return `<div class="line"><img src="${card(p.img[0])}" alt=""><div><h4>${p.name}</h4><div class="meta">${KIND[p.type]} · ${l.size}</div>
+      <div class="qty"><button data-inc="${i}" aria-label="הוספה">+</button><span>${l.qty}</span><button data-dec="${i}" aria-label="הפחתה">−</button></div><button class="rm" data-rm="${i}">הסרה</button></div>
+      <div class="lp">${fmt(unit(p, l.size) * l.qty)}</div></div>`; }).join('');
+  $('#cartFoot').innerHTML = `<div class="total"><span>סה״כ</span><span>${fmt(total)}</span></div><small>משלוח ומבצעים יחושבו בקופה</small><button class="btn solid" id="checkout">לתשלום</button>`;
 }
 $('#cartBody').addEventListener('click', e => {
-  const t = e.target;
+  const t = e.target.closest('button'); if (!t) return;
   if (t.dataset.inc) cart[+t.dataset.inc].qty++;
-  else if (t.dataset.dec) { const l = cart[+t.dataset.dec]; l.qty--; if (!l.qty) cart.splice(+t.dataset.dec,1); }
-  else if (t.dataset.rm) cart.splice(+t.dataset.rm,1);
+  else if (t.dataset.dec) { const i = +t.dataset.dec; if (!--cart[i].qty) cart.splice(i, 1); }
+  else if (t.dataset.rm) cart.splice(+t.dataset.rm, 1);
   else return;
-  save(); renderCart();
+  save(); drawCart();
 });
-$('#cartFoot').addEventListener('click', e => { if (e.target.id === 'checkout') toast('זהו אתר הדגמה – התשלום אינו פעיל'); });
+$('#cartFoot').addEventListener('click', e => { if (e.target.id === 'checkout') toast('אתר הדגמה – התשלום עדיין לא מחובר'); });
 
 /* ---------- Quick view ---------- */
-function openProduct(id) {
-  const p = products.find(x => x.id === id);
-  const sizes = ['stone','glass','ceramic'].includes(p.type) ? ['250g','450g'] : [defaultSize(p)];
-  let sel = sizes[0], shot = 0;
-  const box = $('#modalBox');
+function view(id) {
+  const p = byId(id), sizes = sizesFor(p); let s = sizes[0], shot = 0;
   const draw = () => {
-    box.innerHTML = `
-      <button class="close" data-close aria-label="סגירה"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
-      <div class="modal-art"><img class="main" src="${full(p.img[shot])}" alt="${p.name}">${p.img.length>1?`<div class="modal-thumbs">${p.img.map((f,k)=>`<button data-shot="${k}" class="${k===shot?'on':''}" aria-label="תמונה ${k+1}"><img src="${sq(f)}" alt=""></button>`).join('')}</div>`:''}</div>
-      <div class="modal-text">
-        <span class="vendor">Vendor: RONNÉ</span>
-        <h2>${p.name}</h2>
-        <div class="price">${fmt(sizePrice(p, sel))}${p.was ? ` <s style="color:#999;font-size:13px">${fmt(p.was)}</s>` : ''}</div>
-        <p>${p.notes}. תערובת שעוות סויה ופתילה שנבחרה במיוחד לגודל הכלי. ניחוח עמוק שמתפשט בחדר בעדינות, בעירה נקייה ואחידה.</p>
-        <div class="sizes">${sizes.map(s=>`<button data-size="${s}" class="${s===sel?'on':''}">${s}</button>`).join('')}</div>
-        <button class="btn dark" id="modalAdd" ${p.sold?'disabled':''}>${p.sold?'Sold out':'Add to cart'}</button>
-        <div class="specs">
-          <div><b>Scent family:</b> ${p.scent}</div>
-          <div><b>Burn time:</b> ${p.type==='bowl'?'~80':p.type==='pillar'?'~60':sel==='450g'?'~90':'~50'} שעות</div>
-          <div><b>Vessel:</b> ${({stone:'Marble-effect finish',glass:'Frosted glass',ceramic:'Glazed porcelain',pillar:'Free-standing',bowl:'Marble-effect bowl'})[p.type]}</div>
-          <div><b>Wax:</b> Soy wax blend · Cotton wick</div>
-        </div>
-      </div>`;
+    $('#mbox').innerHTML = `<button class="mclose x" data-close aria-label="סגירה"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+      <div class="mart"><img class="main" src="${full(p.img[shot])}" alt="${p.name}">
+        ${p.img.length > 1 ? `<div class="thumbs">${p.img.map((f, k) => `<button data-shot="${k}" class="${k === shot ? 'on' : ''}" aria-label="תמונה ${k + 1}"><img src="${card(f)}" alt=""></button>`).join('')}</div>` : ''}</div>
+      <div class="mtext"><span class="caps">${KIND[p.type]}</span><h2>${p.name}</h2><div class="price">${fmt(unit(p, s))}</div>
+        <p>${p.notes}. ${VESSEL[p.type]} עם הטבעה מוזהבת, תערובת שעוות סויה ופתילה שנבחרה לגודל הכלי – בעירה נקייה וניחוח שממלא את החדר.</p>
+        ${sizes.length > 1 ? `<div class="sizes">${sizes.map(z => `<button data-size="${z}" class="${z === s ? 'on' : ''}">${z}${z === '450g' ? ' · +₪60' : ''}</button>`).join('')}</div>` : ''}
+        <button class="btn solid" id="madd">הוספה לסל · ${fmt(unit(p, s))}</button>
+        <div class="specs"><div><b>משפחת ניחוח:</b> ${({woody:'עצי', floral:'פרחוני', fresh:'רענן', gourmand:'גורמה'})[p.scent]}</div>
+          <div><b>זמן בעירה:</b> ~${p.type === 'bowl' ? 80 : p.type === 'pillar' ? 60 : s === '450g' ? 90 : 50} שעות</div>
+          <div><b>כלי:</b> ${VESSEL[p.type]}</div><div><b>אריזה:</b> מארז מתנה מוזהב</div></div></div>`;
   };
   draw();
-  box.onclick = e => {
-    const s = e.target.closest('[data-size]');
-    if (s) { sel = s.dataset.size; draw(); }
-    const t = e.target.closest('[data-shot]');
+  $('#mbox').onclick = e => {
+    const z = e.target.closest('[data-size]'), t = e.target.closest('[data-shot]');
+    if (z) { s = z.dataset.size; draw(); }
     if (t) { shot = +t.dataset.shot; draw(); }
-    if (e.target.id === 'modalAdd') { addToCart(p.id, sel); closeAll(); }
+    if (e.target.closest('#madd')) { add(p.id, s); close(); }
   };
-  open('#modal');
+  open('modal');
 }
 
 /* ---------- Panels ---------- */
-function open(sel) { closeAll(true); $(sel).classList.add('on'); $('#overlay').classList.add('on'); document.body.style.overflow = 'hidden'; }
-function closeAll(keep) { ['#cart','#mobNav','#search','#modal'].forEach(s => $(s).classList.remove('on')); if (!keep) { $('#overlay').classList.remove('on'); document.body.style.overflow = ''; } }
-$('#openCart').onclick = () => open('#cart');
-$('#burger').onclick = () => open('#mobNav');
-$('#openSearch').onclick = () => { open('#search'); setTimeout(()=>$('#searchInput').focus(), 300); };
-$('#overlay').onclick = () => closeAll();
-$('#modal').addEventListener('click', e => { if (e.target.id === 'modal') closeAll(); });
-document.addEventListener('click', e => {
-  if (e.target.closest('[data-close]')) { closeAll(); return; }
-  const add = e.target.closest('[data-add]');
-  if (add) { e.stopPropagation(); addToCart(+add.dataset.add); return; }
-  const v = e.target.closest('[data-view]');
-  if (v) { e.preventDefault(); openProduct(+v.dataset.view); }
-});
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
-
-function runSearch(q) {
-  state.query = q.trim(); state.filter = 'all'; state.shown = PAGE;
-  document.querySelectorAll('#filters .chip').forEach(c => c.classList.toggle('on', c.dataset.f === 'all'));
-  render(); closeAll(); $('#grid').scrollIntoView({behavior:'smooth'});
+const panels = {cart:'#cart', menu:'#menu', search:'#search', modal:'#modal'};
+function open(k) {
+  close(true); $(panels[k]).classList.add('on'); $('#overlay').classList.add('on'); document.body.style.overflow = 'hidden';
+  if (k === 'search') setTimeout(() => $('#q').focus(), 350);
 }
-$('#searchInput').addEventListener('keydown', e => { if (e.key === 'Enter') runSearch(e.target.value); });
-document.querySelectorAll('[data-q]').forEach(b => b.onclick = () => runSearch(b.dataset.q));
-
-/* ---------- Misc ---------- */
-let tt;
-function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(()=>t.classList.remove('on'), 2200); }
-
-$('#newsForm').addEventListener('submit', e => {
-  e.preventDefault();
-  const v = $('#newsEmail').value.trim();
-  $('#newsOk').textContent = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? 'תודה! קוד ההנחה שלך: RONNE10' : 'נא להזין כתובת אימייל תקינה';
-  if (/@/.test(v)) $('#newsEmail').value = '';
+function close(keep) {
+  Object.values(panels).forEach(s => $(s).classList.remove('on'));
+  if (!keep) { $('#overlay').classList.remove('on'); document.body.style.overflow = ''; }
+}
+$('#burger').onclick = () => open('menu');
+$('#overlay').onclick = () => close();
+$('#modal').addEventListener('click', e => { if (e.target.id === 'modal') close(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+document.addEventListener('click', e => {
+  const o = e.target.closest('[data-open]'); if (o) { open(o.dataset.open); return; }
+  const a = e.target.closest('[data-add]'); if (a) { e.stopPropagation(); add(+a.dataset.add); return; }
+  const v = e.target.closest('[data-view]'); if (v) { e.preventDefault(); view(+v.dataset.view); return; }
+  const f = e.target.closest('a[data-f]'); if (f) { close(); setFilter(f.dataset.f); return; }
+  const so = e.target.closest('[data-sort]'); if (so) { state.sort = so.dataset.sort; $('#sort').value = state.sort; setFilter('all'); return; }
+  if (e.target.closest('[data-close]')) close();
 });
 
-const anns = document.querySelectorAll('#announce span'); let ai = 0;
-setInterval(() => { anns[ai].classList.remove('on'); ai = (ai+1) % anns.length; anns[ai].classList.add('on'); }, 4000);
+/* ---------- Live search ---------- */
+function search(q) {
+  q = q.trim().toLowerCase();
+  const r = q ? products.filter(p => (p.name + ' ' + p.notes + ' ' + KIND[p.type]).toLowerCase().includes(q)) : [];
+  $('#sHint').hidden = !!q;
+  $('#sRes').innerHTML = q && !r.length ? '<p style="color:var(--muted)">לא נמצא ניחוח כזה. נסו "וניל" או "ארז".</p>' :
+    r.map(p => `<button data-view="${p.id}"><img src="${card(p.img[0])}" alt=""><span><b>${p.name}</b><span>${p.notes} · ${fmt(p.price)}</span></span></button>`).join('');
+}
+$('#q').addEventListener('input', e => search(e.target.value));
+$$('[data-q]').forEach(b => b.onclick = () => { $('#q').value = b.dataset.q; search(b.dataset.q); });
 
-window.addEventListener('scroll', () => {
-  const top = scrollY < 40;
-  $('#header').classList.toggle('solid', !top);
-  $('#toTop').classList.toggle('on', scrollY > 800);
-}, {passive:true});
-window.dispatchEvent(new Event('scroll'));
-{
-  const slides = document.querySelectorAll('.hero .slide'), dots = document.querySelectorAll('#heroDots button');
-  let cur = 0, timer;
-  const show = n => { slides[cur].classList.remove('on'); dots[cur].classList.remove('on'); cur = (n + slides.length) % slides.length; slides[cur].classList.add('on'); dots[cur].classList.add('on'); };
-  const play = () => { clearInterval(timer); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => show(cur + 1), 6000); };
-  dots.forEach((d, k) => d.onclick = () => { show(k); play(); });
+/* ---------- Hero ---------- */
+const slides = $$('#heroMedia .slide'), copies = $$('#heroCopy .hc'), bars = $$('#bars button');
+let cur = 0, timer;
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function show(n) {
+  [slides, copies, bars].forEach(g => g[cur].classList.remove('on'));
+  cur = (n + slides.length) % slides.length;
+  bars[cur].querySelector('i').style.animation = 'none'; void bars[cur].offsetWidth; bars[cur].querySelector('i').style.animation = '';
+  [slides, copies, bars].forEach(g => g[cur].classList.add('on'));
   play();
 }
-$('#toTop').onclick = () => scrollTo({top:0, behavior:'smooth'});
+function play() { clearTimeout(timer); if (!still) timer = setTimeout(() => show(cur + 1), 6500); }
+bars.forEach((b, k) => b.onclick = () => show(k));
+$('#next').onclick = () => show(cur + 1); $('#prev').onclick = () => show(cur - 1);
+const hm = $('#heroMedia'); let x0 = null;
+hm.addEventListener('mouseenter', () => clearTimeout(timer)); hm.addEventListener('mouseleave', play);
+hm.addEventListener('touchstart', e => x0 = e.touches[0].clientX, {passive:true});
+hm.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) show(cur + (dx > 0 ? 1 : -1)); x0 = null; });
+play();
 
-/* Decorative art */
+/* ---------- Misc ---------- */
+let tt; function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2300); }
+$('#newsForm').addEventListener('submit', e => {
+  e.preventDefault(); const v = $('#newsEmail').value.trim();
+  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { $('#newsOk').textContent = 'ברוכים הבאים! קוד ההנחה שלכם: RONNE10'; $('#newsEmail').value = ''; }
+  else $('#newsOk').textContent = 'נא להזין כתובת אימייל תקינה';
+});
+$('#marq').innerHTML += $('#marq').innerHTML;
+const onScroll = () => { $('#header').classList.toggle('small', scrollY > 30); $('#totop').classList.toggle('on', scrollY > 900); };
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
+$('#totop').onclick = () => scrollTo({top:0, behavior:'smooth'});
+$$('img.lz').forEach(i => { if (i.complete && i.naturalWidth) i.classList.add('ld'); });
 
-render(); renderCart();
+render(); drawCart(); reveal();
+}
 </script>
 </body>
 </html>
