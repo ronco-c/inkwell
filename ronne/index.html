@@ -356,26 +356,8 @@ footer li a:hover{color:var(--gold2)}
 .card-info .price small{font:300 12px var(--sans);color:var(--muted);margin-inline-end:4px}
 .card-info .sz{display:block;font:300 12px var(--sans);color:var(--muted);margin-top:6px;text-align:left}
 
-/* Size ladder */
-.ladder-sec{background:var(--dark);color:var(--cream);overflow:hidden}
-.ladder-sec .sh h2{color:var(--cream)}
-.ladder-sec .sh p{color:#b7aca3}
-.ladder{--k:min(9px,.78vw);display:flex;justify-content:center;align-items:flex-end;gap:clamp(14px,2.4vw,40px);direction:ltr;scrollbar-width:none}
-.rung{display:flex;flex-direction:column;align-items:center;color:var(--cream);flex:none}
-.rung svg{width:calc(var(--w) * var(--k));height:calc((var(--h) + 4) * var(--k));overflow:visible;transition:transform .7s var(--ease)}
-.rung:hover svg{transform:translateY(-8px)}
-.rung .base{align-self:stretch;height:1px;background:#4a3d38;margin:4px -20px 16px}
-.rung b{font:400 clamp(16px,1.6vw,22px)/1 var(--serif);white-space:nowrap}
-.rung span{direction:rtl;font-size:12px;color:#b7aca3;white-space:nowrap;margin-top:6px}
-.rung em{font-style:normal;font:400 clamp(15px,1.4vw,19px)/1 var(--serif);color:var(--gold2);margin-top:8px}
-.rung .v-body{fill:url(#marble);stroke:var(--gold2)}
-.rung .v-lid,.rung .v-wick{stroke:var(--gold2)}
-.rung .v-flame{fill:#f3c77a;stroke:none;transform-box:fill-box;transform-origin:50% 100%;animation:flick 2.6s ease-in-out infinite alternate}
-.rung:nth-child(2n) .v-flame{animation-delay:-1.3s}
-.sizes svg *,.rung svg *{vector-effect:non-scaling-stroke;stroke-width:1px}
+.sizes svg *{vector-effect:non-scaling-stroke;stroke-width:1px}
 .v-flame{stroke:none}
-@keyframes flick{0%{transform:scale(1,1)}40%{transform:scale(.9,1.12)}100%{transform:scale(1.05,.92)}}
-.ladder-note{text-align:center;color:#b7aca3;font-size:13.5px;margin-top:34px}
 .specs{border-top:1px solid var(--line);padding-top:16px;display:grid;gap:7px;font-size:13.5px;color:var(--muted)}
 .specs b{color:var(--ink);font-weight:400}
 .mclose{position:absolute;top:14px;inset-inline-end:14px;z-index:3;width:40px;height:40px;border-radius:50%;background:rgba(251,249,246,.9);display:grid;place-items:center}
@@ -427,8 +409,6 @@ footer li a:hover{color:var(--gold2)}
   .colour{grid-template-columns:1fr}
   .colour-media{grid-row:1}
   .tiers{grid-template-columns:1fr}
-  .ladder{--k:6px;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x proximity;gap:22px;margin-inline:-16px;padding-inline:16px}
-  .rung{scroll-snap-align:center}
   .card-info .sz{text-align:right;margin-top:2px}
   .sizes{grid-template-columns:repeat(var(--m),minmax(0,1fr))}
   .gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
@@ -487,8 +467,6 @@ header{background:rgba(250,250,248,.96)}
 .mtext .caps{color:var(--muted)}
 .lp,.total span:last-child{font-family:var(--sans);font-size:17px}
 .hc .price{font:400 18px/1 var(--sans)}
-.ladder-sec .caps{color:var(--gold2)}
-.rung em{font-family:var(--sans);font-size:15px}
 .trust h5{font:400 19px/1.2 var(--serif)}
 /* light footer, as on most European maison sites */
 footer{background:var(--paper);color:var(--ink);border-top:1px solid var(--line)}
@@ -563,7 +541,6 @@ footer li a:hover{color:var(--ink);text-decoration:underline;text-underline-offs
       </div>
       <a href="#shop" class="d-only" data-sort="new">New In</a>
       <a href="#gift" class="d-only">Gifts</a>
-      <a href="#sizes" class="d-only">Sizes</a>
     </nav>
 
     <a href="#" class="logo" aria-label="Ronné – דף הבית"><b>Ronné</b><small>Maison de Bougies</small></a>
@@ -674,17 +651,6 @@ footer li a:hover{color:var(--ink);text-decoration:underline;text-underline-offs
   <div class="colour-media"><img class="lz" src="img/colour-edit.webp" alt="קולקציית נרות Ronné בזכוכית צבעונית עם מכסי עץ" loading="lazy" onload="this.classList.add('ld')"></div>
 </section>
 
-<section class="sec ladder-sec" id="sizes">
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-    <linearGradient id="marble" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4efe7"/><stop offset=".45" stop-color="#e6ddd0"/><stop offset=".55" stop-color="#f7f3ec"/><stop offset="1" stop-color="#d9cdbd"/></linearGradient>
-  </defs></svg>
-  <div class="wrap">
-    <div class="sh rv"><span class="caps">From Petit to Monumental</span><h2>אותו ניחוח. כל גודל.</h2><p>מנר קטן למדף האמבטיה ועד נר מרכזי לסלון – כל ניחוח של Ronné מגיע בשישה גדלים.</p></div>
-    <div class="ladder rv" id="ladder"></div>
-    <p class="ladder-note rv">המחירים לדוגמה: Carrara בגימור דמוי שיש. לחצו על גודל כדי לבחור אותו.</p>
-  </div>
-</section>
-
 <section class="gift" id="gift">
   <div class="gift-media"><img class="lz" src="img/fleur-doranger.webp" alt="נר Fleur d’Oranger בכלי פורצלן מחורץ ליד מארז מתנה" loading="lazy" onload="this.classList.add('ld')"></div>
   <div class="gift-copy">
@@ -791,7 +757,6 @@ footer li a:hover{color:var(--ink);text-decoration:underline;text-underline-offs
       <a href="#shop" data-f="colour">קולקציית הצבעים</a>
       <a href="#gift" data-close>מארזי מתנה</a>
       <a href="#corporate" data-close>מתנות לעסקים</a>
-      <a href="#sizes" data-close>מדריך גדלים</a>
       <a href="#promise" data-close>הסיפור שלנו</a>
     </div>
     <div class="mfoot"><a href="#">התחברות</a><a href="#">וואטסאפ</a><a href="#">Instagram</a></div>
@@ -986,7 +951,7 @@ function view(id, pre) {
         ${p.img.length > 1 ? `<div class="thumbs">${p.img.map((f, k) => `<button data-shot="${k}" class="${k === shot ? 'on' : ''}" aria-label="תמונה ${k + 1}"><img src="${card(f)}" alt=""></button>`).join('')}</div>` : ''}</div>
       <div class="mtext"><span class="caps">${KIND[p.type]}</span><h2>${p.name}</h2><div class="price">${fmt(unit(p, s))}</div>
         <p>${p.notes}. ${VESSEL[p.type]} עם הטבעה מוזהבת, תערובת שעוות סויה ופתילה שנבחרה לגודל הכלי – בעירה נקייה וניחוח שממלא את החדר.</p>
-        <div class="sz-head"><span>גודל: <b>${s}</b></span><a href="#sizes" data-close>מדריך גדלים</a></div>
+        <div class="sz-head"><span>גודל: <b>${s}</b></span></div>
         <div class="sizes" style="--n:${sizes.length};--m:${sizes.length > 4 ? 3 : sizes.length}">${sizes.map(z => `<button data-size="${z.k}" class="${z.k === s ? 'on' : ''}" aria-label="${z.k}">${vsvg(shape, z, box, H, f)}<span>${z.k}<small>${fmt(unit(p, z.k))}</small></span></button>`).join('')}</div>
         <div class="sz-info"><span><b>${sizeOf(p, s).cm[0]}×${sizeOf(p, s).cm[1]}</b> ס״מ</span><span><b>${sizeOf(p, s).g}</b></span><span><b>${sizeOf(p, s).w}</b> ${sizeOf(p, s).w > 1 ? 'פתילות' : 'פתילה'}</span><span><b>~${sizeOf(p, s).h}</b> שעות בעירה</span></div>
         <button class="btn solid" id="madd">הוספה לסל · ${fmt(unit(p, s))}</button>
@@ -1070,12 +1035,6 @@ addEventListener('scroll', onScroll, {passive:true}); onScroll();
 $('#totop').onclick = () => scrollTo({top:0, behavior:'smooth'});
 $$('img.lz').forEach(i => { if (i.complete && i.naturalWidth) i.classList.add('ld'); });
 
-(() => {
-  const p = byId(1), L = LADDER.jar;
-  $('#ladder').innerHTML = L.map(z => `<button class="rung" data-view="1" data-size="${z.k}" style="--w:${z.cm[0]};--h:${z.cm[1]}" aria-label="Carrara ${z.k}">
-    <svg viewBox="0 ${-(z.cm[1] + 4)} ${z.cm[0]} ${z.cm[1] + 4}" aria-hidden="true">${vessel('jar', z, z.cm[0])}</svg><i class="base"></i>
-    <b>${z.k}</b><span>${z.cm[0]}×${z.cm[1]} ס״מ · ${z.w} ${z.w > 1 ? 'פתילות' : 'פתילה'}</span><span>~${z.h} שעות</span><em>${fmt(unit(p, z.k))}</em></button>`).join('');
-})();
 render(); drawCart(); reveal();
 }
 </script>
