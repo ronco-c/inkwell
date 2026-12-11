@@ -88,6 +88,7 @@ header.small .logo b{font-size:28px}
 .m-only{display:none}
 .mega{position:absolute;inset-inline:0;top:100%;background:var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:42px 0 48px;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .35s var(--ease),transform .35s var(--ease),visibility .35s}
 .nav>div:hover .mega,.nav>div:focus-within .mega{opacity:1;visibility:visible;transform:none}
+.nav>div.shut .mega{opacity:0;visibility:hidden;transform:translateY(-8px)}
 .mega-in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.6fr);gap:44px}
 .mega h4{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;margin-bottom:18px;color:var(--gold)}
 .mega li{list-style:none;margin:10px 0}
@@ -184,6 +185,9 @@ header.small .logo b{font-size:28px}
 .promo>*:not(img){position:relative}
 .promo .caps{color:var(--gold2)}
 .promo b{font:400 34px/1.05 var(--serif)}
+.more{display:flex;flex-direction:column;align-items:center;gap:16px;margin-top:56px}
+.more[hidden]{display:none}
+.more p{font-size:13px;color:var(--muted)}
 .empty{grid-column:1/-1;text-align:center;padding:60px 0;color:var(--muted)}
 
 /* Gift band */
@@ -312,6 +316,7 @@ footer li a:hover{color:var(--gold2)}
 .search{position:fixed;inset-inline:0;top:0;z-index:70;background:var(--bg);padding:28px 0 34px;transform:translateY(-100%);visibility:hidden;transition:transform .6s var(--ease),visibility .6s;max-height:100svh;overflow:auto}
 .search.on{transform:none;visibility:visible}
 .s-row{display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--ink);padding-bottom:12px}
+.s-row input::-webkit-search-cancel-button{display:none}
 .s-row input{flex:1;border:0;background:transparent;outline:none;font:400 28px/1.2 var(--serif);color:var(--ink)}
 .s-row svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.2}
 .s-res{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:22px}
@@ -394,7 +399,7 @@ footer li a:hover{color:var(--gold2)}
   .mats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .mat div{bottom:14px;inset-inline:14px}
   .mat b{font-size:22px}
-  .tools{flex-direction:column;align-items:stretch}
+  .tools{flex-direction:column;align-items:stretch;flex-wrap:nowrap}
   .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
   .chip{white-space:nowrap}
   .grid{gap:34px 12px}
@@ -482,7 +487,7 @@ footer li a:hover{color:var(--ink);text-decoration:underline;text-underline-offs
 .news button{font-weight:500}
 .foot-bottom{border-top-color:var(--line)}
 .pay span{border-color:var(--line);color:var(--soft)}
-@media (max-width:860px){.marq span{padding-inline:12px;font-size:11px}.nav>div>a,.nav>a{font-size:13px}}
+@media (max-width:860px){.announce{height:auto;min-height:34px;padding:7px 0}.marq span{padding-inline:12px;font-size:11px;white-space:normal;text-align:center;line-height:1.35}.nav>div>a,.nav>a{font-size:13px}}
 </style>
 </head>
 <body>
@@ -631,6 +636,7 @@ footer li a:hover{color:var(--ink);text-decoration:underline;text-underline-offs
     </div>
   </div>
   <div class="grid" id="grid"></div>
+  <div class="more" id="more"><p id="moreInfo"></p><button class="btn" id="moreBtn"></button></div>
 </section>
 
 <section class="colour" id="colour">
@@ -881,24 +887,32 @@ function cardHTML(p, i) {
     </div>
   </article>`;
 }
-function render() {
-  const l = list(), g = $('#grid');
-  g.innerHTML = l.length ? l.map(cardHTML).join('') : '<div class="empty">לא נמצאו נרות בסינון הזה.</div>';
-  if (state.f === 'all') g.insertAdjacentHTML('beforeend', `<a href="#gift" class="promo rv" style="--d:.16s"><img class="lz" src="${card('after-dusk')}" alt="" loading="lazy" ${ld}><span class="caps">The Gift Edition</span><b>כל נר מגיע<br>במארז מתנה.</b><span class="link" style="align-self:flex-start">לגלות עוד</span></a>`);
+const PAGE = () => matchMedia('(max-width:860px)').matches ? 8 : 9;
+state.shown = PAGE();
+function render(more) {
+  const l = list(), g = $('#grid'), from = more ? g.querySelectorAll('.card').length : 0, vis = l.slice(0, state.shown);
+  if (!more) g.innerHTML = l.length ? '' : '<div class="empty">לא נמצאו נרות בסינון הזה.</div>';
+  g.insertAdjacentHTML('beforeend', vis.slice(from).map((p, i) => cardHTML(p, i)).join(''));
+  const left = l.length - vis.length;
+  $('#more').hidden = !left;
+  $('#moreBtn').textContent = `הצגת עוד ${Math.min(left, PAGE())} נרות`;
+  $('#moreInfo').textContent = `מוצגים ${vis.length} מתוך ${l.length}`;
+  if (state.f === 'all' && !left) g.insertAdjacentHTML('beforeend', `<a href="#gift" class="promo rv" style="--d:.16s"><img class="lz" src="${card('after-dusk')}" alt="" loading="lazy" ${ld}><span class="caps">The Gift Edition</span><b>כל נר מגיע<br>במארז מתנה.</b><span class="link" style="align-self:flex-start">לגלות עוד</span></a>`);
   $('#countLabel').textContent = l.length + ' נרות';
   reveal(g);
 }
+$('#moreBtn').addEventListener('click', () => { state.shown += PAGE(); render(true); });
 function setFilter(f) {
-  state.f = f;
+  state.f = f; state.shown = PAGE();
   $$('#chips .chip').forEach(c => c.classList.toggle('on', c.dataset.f === f));
   render();
 }
 $('#chips').addEventListener('click', e => { const c = e.target.closest('.chip'); if (c) setFilter(c.dataset.f); });
-$('#sort').addEventListener('change', e => { state.sort = e.target.value; render(); });
+$('#sort').addEventListener('change', e => { state.sort = e.target.value; state.shown = PAGE(); render(); });
 
 /* ---------- Cart ---------- */
 let cart = [];
-try { cart = JSON.parse(localStorage.getItem('ronne-cart') || '[]').filter(l => byId(l.id)); cart.forEach(l => l.size = sizeOf(byId(l.id), l.size).k); } catch (e) { cart = []; }
+try { cart = JSON.parse(localStorage.getItem('ronne-cart') || '[]').filter(l => byId(l.id)); cart.forEach(l => l.size = sizeOf(byId(l.id), l.size).k); cart = cart.reduce((a, l) => { const d = a.find(x => x.id === l.id && x.size === l.size); d ? d.qty += l.qty : a.push(l); return a; }, []); } catch (e) { cart = []; }
 const save = () => { try { localStorage.setItem('ronne-cart', JSON.stringify(cart)); } catch (e) {} };
 const FREE = 299;
 
@@ -936,27 +950,37 @@ $('#cartFoot').addEventListener('click', e => { if (e.target.id === 'checkout') 
 
 /* ---------- Quick view ---------- */
 function view(id, pre) {
-  const p = byId(id), sizes = sizesFor(p), shape = shapeOf(p); let s = pre || defSize(p), shot = 0;
+  const p = byId(id), sizes = sizesFor(p), shape = shapeOf(p); let s = pre || defSize(p);
   const box = Math.max(...sizes.map(z => z.cm[0])) + 1, f = box / 12, H = Math.max(...sizes.map(z => z.cm[1])) + 3.2 * f;
-  const draw = () => {
-    $('#mbox').innerHTML = `<button class="mclose x" data-close aria-label="סגירה"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
-      <div class="mart"><img class="main" src="${full(p.img[shot])}" alt="${p.name}">
-        ${p.img.length > 1 ? `<div class="thumbs">${p.img.map((f, k) => `<button data-shot="${k}" class="${k === shot ? 'on' : ''}" aria-label="תמונה ${k + 1}"><img src="${card(f)}" alt=""></button>`).join('')}</div>` : ''}</div>
-      <div class="mtext"><span class="caps">${KIND[p.type]}</span><h2>${p.name}</h2><div class="price">${fmt(unit(p, s))}</div>
+  const z0 = () => sizeOf(p, s);
+  const info = () => { const z = z0(); return `<span><b>${z.cm[0]}×${z.cm[1]}</b> ס״מ</span><span><b>${z.g}</b></span><span><b>${z.w}</b> ${z.w > 1 ? 'פתילות' : 'פתילה'}</span><span><b>~${z.h}</b> שעות בעירה</span>`; };
+  const m = $('#mbox');
+  m.innerHTML = `<button class="mclose x" data-close aria-label="סגירה"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+      <div class="mart"><img class="main" id="mmain" src="${full(p.img[0])}" alt="${p.name}" style="background:var(--paper) url(${card(p.img[0])}) center/cover">
+        ${p.img.length > 1 ? `<div class="thumbs">${p.img.map((f, k) => `<button data-shot="${k}" class="${k === 0 ? 'on' : ''}" aria-label="תמונה ${k + 1}"><img src="${card(f)}" alt=""></button>`).join('')}</div>` : ''}</div>
+      <div class="mtext"><span class="caps">${KIND[p.type]}</span><h2>${p.name}</h2><div class="price" id="mprice">${fmt(unit(p, s))}</div>
         <p>${p.notes}. ${VESSEL[p.type]} עם הטבעה מוזהבת, תערובת שעוות סויה ופתילה שנבחרה לגודל הכלי – בעירה נקייה וניחוח שממלא את החדר.</p>
-        <div class="sz-head"><span>גודל: <b>${s}</b></span></div>
-        <div class="sizes" style="--n:${sizes.length};--m:${sizes.length > 4 ? 3 : sizes.length}">${sizes.map(z => `<button data-size="${z.k}" class="${z.k === s ? 'on' : ''}" aria-label="${z.k}">${vsvg(shape, z, box, H, f)}<span>${z.k}<small>${fmt(unit(p, z.k))}</small></span></button>`).join('')}</div>
-        <div class="sz-info"><span><b>${sizeOf(p, s).cm[0]}×${sizeOf(p, s).cm[1]}</b> ס״מ</span><span><b>${sizeOf(p, s).g}</b></span><span><b>${sizeOf(p, s).w}</b> ${sizeOf(p, s).w > 1 ? 'פתילות' : 'פתילה'}</span><span><b>~${sizeOf(p, s).h}</b> שעות בעירה</span></div>
+        <div class="sz-head"><span>גודל: <b id="msize">${s}</b></span></div>
+        <div class="sizes" style="--n:${sizes.length};--m:${sizes.length > 4 ? 3 : sizes.length}">${sizes.map(z => `<button data-size="${z.k}" class="${z.k === s ? 'on' : ''}" aria-label="${z.k}" aria-pressed="${z.k === s}">${vsvg(shape, z, box, H, f)}<span>${z.k}<small>${fmt(unit(p, z.k))}</small></span></button>`).join('')}</div>
+        <div class="sz-info" id="minfo">${info()}</div>
         <button class="btn solid" id="madd">הוספה לסל · ${fmt(unit(p, s))}</button>
         <div class="specs"><div><b>משפחת ניחוח:</b> ${({woody:'עצי', floral:'פרחוני', fresh:'רענן', gourmand:'גורמה'})[p.scent]}</div>
           <div><b>גדלים:</b> ${sizes.map(z => z.k).join(' · ')}</div>
           <div><b>כלי:</b> ${VESSEL[p.type]}</div><div><b>אריזה:</b> מארז מתנה מוזהב</div></div></div>`;
-  };
-  draw();
-  $('#mbox').onclick = e => {
+  m.scrollTop = 0;
+  m.onclick = e => {
     const z = e.target.closest('[data-size]'), t = e.target.closest('[data-shot]');
-    if (z) { s = z.dataset.size; draw(); }
-    if (t) { shot = +t.dataset.shot; draw(); }
+    if (z) {
+      s = z.dataset.size;
+      m.querySelectorAll('[data-size]').forEach(b => { b.classList.toggle('on', b === z); b.setAttribute('aria-pressed', b === z); });
+      $('#msize').textContent = s; $('#mprice').innerHTML = fmt(unit(p, s)); $('#minfo').innerHTML = info();
+      $('#madd').innerHTML = `הוספה לסל · ${fmt(unit(p, s))}`;
+    }
+    if (t) {
+      const k = +t.dataset.shot, img = $('#mmain');
+      m.querySelectorAll('[data-shot]').forEach(b => b.classList.toggle('on', b === t));
+      img.style.backgroundImage = `url(${card(p.img[k])})`; img.src = full(p.img[k]);
+    }
     if (e.target.closest('#madd')) { add(p.id, s); close(); }
   };
   open('modal');
@@ -977,6 +1001,7 @@ $('#overlay').onclick = () => close();
 $('#modal').addEventListener('click', e => { if (e.target.id === 'modal') close(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 document.addEventListener('click', e => {
+  const mg = e.target.closest('.mega a'); if (mg) { const m = mg.closest('.nav>div'); m.classList.add('shut'); mg.blur(); m.addEventListener('mouseleave', () => m.classList.remove('shut'), {once:true}); }
   const o = e.target.closest('[data-open]'); if (o) { open(o.dataset.open); return; }
   const a = e.target.closest('[data-add]'); if (a) { e.stopPropagation(); add(+a.dataset.add); return; }
   const v = e.target.closest('[data-view]'); if (v) { e.preventDefault(); view(+v.dataset.view, v.dataset.size); return; }
