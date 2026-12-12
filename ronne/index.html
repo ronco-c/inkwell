@@ -19,8 +19,8 @@
    LAYOUT split hero (copy | photo), material tiles, 3-up photo grid, editorial bands */
 :root{
   color-scheme:light;
-  --bg:#fafaf8;--paper:#f2f0eb;--paper2:#e8e4dc;--ink:#1d1d1b;--soft:#46423e;--muted:#7d7872;
-  --gold:#8a6d4b;--gold2:#c2a782;--line:#e4e1db;--dark:#1d1d1b;--dark2:#2a2927;--cream:#f4f2ee;
+  --bg:#f8f3ea;--paper:#f0e8da;--paper2:#e7dcc8;--ink:#221d17;--soft:#4b4238;--muted:#867a6b;
+  --gold:#8f6f47;--gold2:#c9ad84;--line:#e3d8c5;--dark:#221d17;--dark2:#2e2820;--cream:#f8f3ea;
   --serif:"EB Garamond","Assistant",serif;
   --sans:"Figtree","Assistant",sans-serif;
   --ease:cubic-bezier(.2,.7,.2,1);
@@ -437,7 +437,7 @@ footer li a:hover{color:var(--gold2)}
 .announce{height:34px;justify-content:center;font-size:12px;letter-spacing:.02em;background:var(--ink)}
 .marq{animation:none;width:auto;flex:1;justify-content:center;direction:rtl}
 .marq span::after{content:none}
-header{background:rgba(250,250,248,.96)}
+header{background:rgba(248,243,234,.96)}
 .logo b{font-family:var(--serif);font-weight:400;letter-spacing:.01em}
 .logo small{font-family:var(--sans);font-weight:400;font-size:8px;letter-spacing:.32em}
 .nav>div>a,.nav>a{font-size:13px;letter-spacing:.01em;text-transform:none;font-weight:400}
@@ -488,6 +488,29 @@ footer li a:hover{color:var(--ink);text-decoration:underline;text-underline-offs
 .foot-bottom{border-top-color:var(--line)}
 .pay span{border-color:var(--line);color:var(--soft)}
 @media (max-width:860px){.announce{height:auto;min-height:34px;padding:7px 0}.marq span{padding-inline:12px;font-size:11px;white-space:normal;text-align:center;line-height:1.35}.nav>div>a,.nav>a{font-size:13px}}
+/* ===== Cream homepage + pages ===== */
+section{scroll-margin-top:90px}
+body:not([data-page=shop]) #shop,body:not([data-page=gift]) #gift,body:not([data-page=corporate]) #corporate{display:none}
+body[data-page] .hero,body[data-page] #featured,body[data-page] #promise{display:none}
+body[data-page=gift] #gift,body[data-page=corporate] #corporate{margin-top:0}
+.feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2.2vw,32px)}
+.ft{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.ft-img{display:block;width:100%;aspect-ratio:4/5;overflow:hidden;background:var(--paper);margin-bottom:16px}
+.ft-img img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.ft:hover .ft-img img{transform:scale(1.04)}
+.ft b{font:400 23px/1.2 var(--serif)}
+.ft small{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.feat-cta{text-align:center;margin-top:clamp(38px,5vw,60px)}
+#featured .sh{text-align:center;align-items:center}
+.mfeature{display:grid;gap:10px}
+.mfeature a{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;color:#fff}
+.mfeature img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.mfeature a:hover img{transform:scale(1.04)}
+.mfeature a::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(34,29,23,.6),transparent 60%)}
+.mfeature span{position:absolute;z-index:1;bottom:14px;inset-inline-start:16px;display:flex;flex-direction:column;gap:4px;font:400 23px/1.15 var(--serif)}
+.mfeature small{font:500 10px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.mlinks a{font-size:22px;padding:8px 0}
+@media (max-width:860px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}.ft b{font-size:19px}}
 </style>
 </head>
 <body>
@@ -501,7 +524,7 @@ footer li a:hover{color:var(--ink);text-decoration:underline;text-underline-offs
 <header id="header">
   <div class="wrap head-row">
     <nav class="nav" aria-label="ראשי">
-      <button class="ib m-only" id="burger" aria-label="תפריט"><svg viewBox="0 0 24 24"><path d="M3 8h18M3 16h12"/></svg></button>
+      <button class="ib" id="burger" aria-label="תפריט"><svg viewBox="0 0 24 24"><path d="M3 8h18M3 16h12"/></svg></button>
       <button class="ib m-only" data-open="search" aria-label="חיפוש"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
       <div>
         <a href="#shop">Shop</a>
@@ -531,13 +554,13 @@ footer li a:hover{color:var(--ink);text-decoration:underline;text-underline-offs
               <h4>Collections</h4>
               <ul>
                 <li><a href="#shop" data-f="stone">The Marble Edit</a></li>
-                <li><a href="#colour">The Colour Edit</a></li>
+                <li><a href="#shop" data-f="colour">The Colour Edit</a></li>
                 <li><a href="#shop" data-f="glass">Signature Glass</a></li>
                 <li><a href="#shop" data-f="ceramic">Porcelaine</a></li>
                 <li><a href="#gift">The Gift Edition</a></li>
               </ul>
             </div>
-            <a href="#colour" class="mega-card">
+            <a href="#shop" data-f="colour" class="mega-card">
               <img class="lz" src="img/colour-edit-card.webp" alt="" loading="lazy" onload="this.classList.add('ld')">
               <p><b>The Colour Edit</b>חדש: זכוכית צבעונית ומכסה עץ</p>
             </a>
@@ -545,13 +568,11 @@ footer li a:hover{color:var(--ink);text-decoration:underline;text-underline-offs
         </div>
       </div>
       <a href="#shop" class="d-only" data-sort="new">New In</a>
-      <a href="#gift" class="d-only">Gifts</a>
     </nav>
 
     <a href="#" class="logo" aria-label="Ronné – דף הבית"><b>Ronné</b><small>Maison de Bougies</small></a>
 
     <nav class="nav end" aria-label="משני">
-      <a href="#corporate" class="d-only">Corporate</a>
       <a href="#promise" class="d-only">Our Story</a>
       <div class="icons">
         <button class="ib d-only" data-open="search" aria-label="חיפוש"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
@@ -600,17 +621,35 @@ footer li a:hover{color:var(--ink);text-decoration:underline;text-underline-offs
   </div>
 </section>
 
-<section class="sec wrap" id="materials">
-  <div class="sh rv"><span class="caps">Shop by material</span><h2>Made to be kept</h2><p>כלים שנשארים על המדף גם אחרי שהנר נגמר.</p></div>
-  <div class="mats">
-    <a href="#shop" class="mat rv" data-f="stone"><img class="lz" src="img/carrara-sq.webp" alt="" loading="lazy" onload="this.classList.add('ld')"><div><b>Marble Look</b><small>גימור דמוי שיש</small></div></a>
-    <a href="#shop" class="mat rv" style="--d:.1s" data-f="colour"><img class="lz" src="img/emeraude-sq.webp" alt="" loading="lazy" onload="this.classList.add('ld')"><div><b>Coloured Glass</b><small>זכוכית צבעונית · חדש</small></div></a>
-    <a href="#shop" class="mat rv" style="--d:.2s" data-f="glass"><img class="lz" src="img/fig-cedar-sq.webp" alt="" loading="lazy" onload="this.classList.add('ld')"><div><b>Frosted Glass</b><small>זכוכית חלבית ומכסה עץ</small></div></a>
-    <a href="#shop" class="mat rv" style="--d:.3s" data-f="pillar"><img class="lz" src="img/sage-pillar-sq.webp" alt="" loading="lazy" onload="this.classList.add('ld')"><div><b>Pillars</b><small>נרות עמוד מעוצבים</small></div></a>
+<section class="sec wrap" id="featured">
+  <div class="sh rv"><span class="caps">The collection</span><h2>Selected pieces</h2></div>
+  <div class="feat">
+    <a href="#" class="ft rv" data-view="1"><span class="ft-img"><img class="lz" src="img/carrara-sq.webp" alt="נר Carrara" loading="lazy" onload="this.classList.add('ld')"></span><b>Carrara</b><small>Marble Look</small></a>
+    <a href="#" class="ft rv" style="--d:.1s" data-view="5"><span class="ft-img"><img class="lz" src="img/nero-marble-sq.webp" alt="נר Nero Marquina" loading="lazy" onload="this.classList.add('ld')"></span><b>Nero Marquina</b><small>Marble Look</small></a>
+    <a href="#" class="ft rv" style="--d:.2s" data-view="15"><span class="ft-img"><img class="lz" src="img/emeraude-sq.webp" alt="נר Émeraude" loading="lazy" onload="this.classList.add('ld')"></span><b>Émeraude</b><small>Coloured Glass</small></a>
+    <a href="#" class="ft rv" style="--d:.3s" data-view="7"><span class="ft-img"><img class="lz" src="img/fleur-doranger-sq.webp" alt="נר Fleur d’Oranger" loading="lazy" onload="this.classList.add('ld')"></span><b>Fleur d’Oranger</b><small>Porcelain</small></a>
+  </div>
+  <div class="feat-cta rv"><a href="#shop" class="btn" data-f="all">לכל הקולקציה</a></div>
+</section>
+
+<section class="sec wrap" id="promise">
+  <div class="promise">
+    <div class="promise-media rv"><img class="lz" src="img/ivory-pillar.webp" alt="נר עמוד שנהב של Ronné על מגש בגימור טרוורטין" loading="lazy" onload="this.classList.add('ld')"></div>
+    <div>
+      <span class="caps rv">Our story</span>
+      <h2 class="rv" style="--d:.08s">סיפור חיינו</h2>
+      <p class="rv" style="--d:.16s">בנינו את Ronné כמותג יוקרה עם מטרה אחת: שכל נר בבית יהיה ברמת גימור מושלמת – ושזה יהיה במחיר שכל אחד יכול להרשות לעצמו. גימור דמוי שיש שנראה כמו הדבר האמיתי, הטבעה מוזהבת, מכסה שנסגר בדיוק במקום – וניחוח שנשאר באוויר גם אחרי שהלהבה כבתה.</p>
+      <p class="rv" style="--d:.22s">אנחנו רוצים שמי שנכנס לחדר יעצור, יסתכל וישאל: "מה זה?". נר שהוא פריט עיצוב, לא עוד אביזר. ואחרי הנר הראשון – כבר קשה להסתפק בפחות.</p>
+      <div class="stats rv" style="--d:.28s">
+        <div><b>~50</b><span>שעות בעירה בנר 250 גרם</span></div>
+        <div><b>6</b><span>גדלים, מ-8 ועד 30 ס״מ</span></div>
+        <div><b>₪49</b><span>נקודת הכניסה ליוקרה</span></div>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="sec wrap" id="shop" style="padding-top:0">
+<section class="sec wrap page" id="shop">
   <div class="sh rv"><span class="caps">The collection</span><h2>Luxury, for every home</h2><p>כל נר הוא פריט עיצוב – ומחיר שמאפשר להכניס אותו הביתה.</p></div>
   <div class="tools rv">
     <div class="chips" id="chips">
@@ -639,18 +678,7 @@ footer li a:hover{color:var(--ink);text-decoration:underline;text-underline-offs
   <div class="more" id="more"><p id="moreInfo"></p><button class="btn" id="moreBtn"></button></div>
 </section>
 
-<section class="colour" id="colour">
-  <div class="colour-copy">
-    <span class="caps rv">New · The Colour Edit</span>
-    <h2 class="rv" style="--d:.08s">צבע אחד<br>משנה חדר.</h2>
-    <p class="rv" style="--d:.16s">זכוכית צבעונית בגימור מט או שקוף, מכסה עץ עם הטבעת הלוגו והטבעה מוזהבת. שישה גוונים – כל אחד עם ניחוח משלו.</p>
-    <div class="swatches rv" style="--d:.22s" id="swatches"></div>
-    <div class="rv" style="--d:.3s"><a href="#shop" class="btn" data-f="colour">לכל הגוונים</a></div>
-  </div>
-  <div class="colour-media"><img class="lz" src="img/colour-edit.webp" alt="קולקציית נרות Ronné בזכוכית צבעונית עם מכסי עץ" loading="lazy" onload="this.classList.add('ld')"></div>
-</section>
-
-<section class="gift" id="gift">
+<section class="gift page" id="gift">
   <div class="gift-media"><img class="lz" src="img/fleur-doranger.webp" alt="נר Fleur d’Oranger בכלי פורצלן מחורץ ליד מארז מתנה" loading="lazy" onload="this.classList.add('ld')"></div>
   <div class="gift-copy">
     <span class="caps rv">The Gift Edition</span>
@@ -665,24 +693,7 @@ footer li a:hover{color:var(--ink);text-decoration:underline;text-underline-offs
   </div>
 </section>
 
-<section class="sec wrap" id="promise">
-  <div class="promise">
-    <div class="promise-media rv"><img class="lz" src="img/ivory-pillar.webp" alt="נר עמוד שנהב של Ronné על מגש בגימור טרוורטין" loading="lazy" onload="this.classList.add('ld')"></div>
-    <div>
-      <span class="caps rv">The Ronné promise</span>
-      <h2 class="rv" style="--d:.08s">נר אחד.<br>ואין דרך חזרה.</h2>
-      <p class="rv" style="--d:.16s">בנינו את Ronné כמותג יוקרה עם מטרה אחת: שכל נר בבית יהיה ברמת גימור מושלמת – ושזה יהיה במחיר שכל אחד יכול להרשות לעצמו. גימור דמוי שיש שנראה כמו הדבר האמיתי, הטבעה מוזהבת, מכסה שנסגר בדיוק במקום – וניחוח שנשאר באוויר גם אחרי שהלהבה כבתה.</p>
-      <p class="rv" style="--d:.22s">אנחנו רוצים שמי שנכנס לחדר יעצור, יסתכל וישאל: "מה זה?". נר שהוא פריט עיצוב, לא עוד אביזר. ואחרי הנר הראשון – כבר קשה להסתפק בפחות.</p>
-      <div class="stats rv" style="--d:.28s">
-        <div><b>~50</b><span>שעות בעירה בנר 250 גרם</span></div>
-        <div><b>6</b><span>גדלים, מ-8 ועד 30 ס״מ</span></div>
-        <div><b>₪49</b><span>נקודת הכניסה ליוקרה</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="sec corp" id="corporate">
+<section class="sec corp page" id="corporate">
   <div class="wrap">
     <div class="sh rv"><span class="caps">Ronné for business</span><h2>מתנות לעובדים וללקוחות</h2><p>מארזים ממותגים לחגים, לקליטת עובדים ולאירועי חברה – מ-50 יחידות.</p></div>
     <div class="tiers">
@@ -691,18 +702,6 @@ footer li a:hover{color:var(--ink);text-decoration:underline;text-underline-offs
       <div class="tier rv" style="--d:.2s"><span class="caps">Premium</span><b><bdi>₪249</bdi><small>ליחידה, החל מ-</small></b><p>נר 3 פתילות או זוג נרות, מארז מוזהב ומשלוח לבית כל עובד.</p></div>
     </div>
     <div class="corp-cta rv"><a href="#" class="btn light">לבקשת הצעת מחיר</a><a href="#" class="btn light">קטלוג לעסקים</a></div>
-  </div>
-</section>
-
-<section class="sec wrap" style="padding-bottom:clamp(40px,6vw,80px)">
-  <div class="sh rv"><span class="caps">The mood</span><h2>Ronné at home</h2></div>
-  <div class="gal rv">
-    <a href="#" data-view="4"><img class="lz" src="img/rose-velours-card.webp" alt="Rose Velours" loading="lazy" onload="this.classList.add('ld')"></a>
-    <a href="#" data-view="9"><img class="lz" src="img/terre-brune-card.webp" alt="Terre Brune" loading="lazy" onload="this.classList.add('ld')"></a>
-    <a href="#" data-view="8"><img class="lz" src="img/salt-bloom-card.webp" alt="Salt Bloom" loading="lazy" onload="this.classList.add('ld')"></a>
-    <a href="#" data-view="3"><img class="lz" src="img/travertine-2-card.webp" alt="Travertine" loading="lazy" onload="this.classList.add('ld')"></a>
-    <a href="#" data-view="14"><img class="lz" src="img/sage-pillar-card.webp" alt="Sage Ribbed Pillar" loading="lazy" onload="this.classList.add('ld')"></a>
-    <a href="#" data-view="10"><img class="lz" src="img/vanilla-smoke-card.webp" alt="Vanilla Smoke" loading="lazy" onload="this.classList.add('ld')"></a>
   </div>
 </section>
 
@@ -721,7 +720,7 @@ footer li a:hover{color:var(--ink);text-decoration:underline;text-underline-offs
         <a href="#" class="logo"><b>Ronné</b><small>Maison de Bougies</small></a>
         <p class="foot-about">מותג ישראלי לנרות ולריחות לבית. כלים בגימור דמוי שיש, ניחוחות עמוקים ועיצוב על-זמני – יוקרה במחיר לכל כיס.</p>
       </div>
-      <div><h6>Shop</h6><ul><li><a href="#shop">כל הנרות</a></li><li><a href="#gift">מארזי מתנה</a></li><li><a href="#corporate">מתנות לעסקים</a></li><li><a href="#promise">הסיפור שלנו</a></li></ul></div>
+      <div><h6>Shop</h6><ul><li><a href="#shop">כל הנרות</a></li><li><a href="#gift">מארזי מתנה</a></li><li><a href="#corporate">מתנות לעסקים</a></li><li><a href="#promise">סיפור חיינו</a></li></ul></div>
       <div><h6>Info</h6><ul><li><a href="#">הוראות שימוש ובטיחות</a></li><li><a href="#">משלוחים והחזרות</a></li><li><a href="#">תנאי שימוש</a></li><li><a href="#">הצהרת נגישות</a></li></ul></div>
       <div class="news">
         <h6>The inner circle</h6>
@@ -745,18 +744,17 @@ footer li a:hover{color:var(--ink);text-decoration:underline;text-underline-offs
 <aside class="drawer start" id="menu" aria-label="תפריט">
   <div class="d-head"><a href="#" class="logo" style="align-items:flex-start"><b style="font-size:26px">Ronné</b></a><button class="x" data-close aria-label="סגירה"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
   <div class="d-body mnav">
-    <div class="mtiles">
-      <a href="#shop" data-f="stone"><img src="img/carrara-sq.webp" alt="" loading="lazy"><span>דמוי שיש</span></a>
-      <a href="#shop" data-f="glass"><img src="img/fig-cedar-sq.webp" alt="" loading="lazy"><span>זכוכית</span></a>
-      <a href="#shop" data-f="ceramic"><img src="img/fleur-doranger-sq.webp" alt="" loading="lazy"><span>פורצלן</span></a>
-      <a href="#shop" data-f="pillar"><img src="img/sage-pillar-sq.webp" alt="" loading="lazy"><span>נרות עמוד</span></a>
+    <div class="mfeature">
+      <a href="#gift" data-close><img src="img/fleur-doranger-sq.webp" alt="" loading="lazy"><span><small>The Gift Edition</small>מארזי מתנה</span></a>
+      <a href="#corporate" data-close><img src="img/after-dusk-sq.webp" alt="" loading="lazy"><span><small>Ronné for business</small>מתנות לעובדים וללקוחות</span></a>
     </div>
     <div class="mlinks">
       <a href="#shop" data-f="all">כל הנרות</a>
-      <a href="#shop" data-f="colour">קולקציית הצבעים</a>
-      <a href="#gift" data-close>מארזי מתנה</a>
-      <a href="#corporate" data-close>מתנות לעסקים</a>
-      <a href="#promise" data-close>הסיפור שלנו</a>
+      <a href="#shop" data-f="stone">דמוי שיש</a>
+      <a href="#shop" data-f="colour">זכוכית צבעונית</a>
+      <a href="#shop" data-f="glass">זכוכית חלבית</a>
+      <a href="#shop" data-f="ceramic">פורצלן</a>
+      <a href="#promise" data-close>סיפור חיינו</a>
     </div>
     <div class="mfoot"><a href="#">התחברות</a><a href="#">וואטסאפ</a><a href="#">Instagram</a></div>
   </div>
@@ -858,7 +856,7 @@ function vessel(shape, z, box, f = 1, rich = true) {
 }
 const vsvg = (shape, z, box, H, f) => `<svg viewBox="0 ${-H} ${box} ${H + .5}" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${vessel(shape, z, box, f, false)}</svg>`;
 const TYPES = Object.keys(KIND);
-$('#swatches').innerHTML = products.filter(p => p.type === 'colour').map(p => `<button data-view="${p.id}" aria-label="${p.name}"><i style="--c:${p.c}"></i>${p.name}</button>`).join('');
+$('#swatches') && ($('#swatches').innerHTML = products.filter(p => p.type === 'colour').map(p => `<button data-view="${p.id}" aria-label="${p.name}"><i style="--c:${p.c}"></i>${p.name}</button>`).join(''));
 
 /* ---------- Collection ---------- */
 const state = {f:'all', sort:'featured'};
@@ -997,6 +995,13 @@ function close(keep) {
   if (!keep) { $('#overlay').classList.remove('on'); document.body.style.overflow = ''; }
 }
 $('#burger').onclick = () => open('menu');
+const PAGES = ['shop', 'gift', 'corporate'];
+function go(id) {
+  if (PAGES.includes(id)) { document.body.dataset.page = id; scrollTo({top:0}); return; }
+  delete document.body.dataset.page;
+  const t = id && document.getElementById(id);
+  if (t) requestAnimationFrame(() => t.scrollIntoView({behavior:'smooth'})); else scrollTo({top:0, behavior:'smooth'});
+}
 $('#overlay').onclick = () => close();
 $('#modal').addEventListener('click', e => { if (e.target.id === 'modal') close(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
@@ -1005,9 +1010,10 @@ document.addEventListener('click', e => {
   const o = e.target.closest('[data-open]'); if (o) { open(o.dataset.open); return; }
   const a = e.target.closest('[data-add]'); if (a) { e.stopPropagation(); add(+a.dataset.add); return; }
   const v = e.target.closest('[data-view]'); if (v) { e.preventDefault(); view(+v.dataset.view, v.dataset.size); return; }
-  const f = e.target.closest('a[data-f]'); if (f) { close(); setFilter(f.dataset.f); return; }
-  const so = e.target.closest('[data-sort]'); if (so) { state.sort = so.dataset.sort; $('#sort').value = state.sort; setFilter('all'); return; }
+  const f = e.target.closest('a[data-f]'); if (f) { e.preventDefault(); close(); setFilter(f.dataset.f); go('shop'); return; }
+  const so = e.target.closest('[data-sort]'); if (so) { e.preventDefault(); state.sort = so.dataset.sort; $('#sort').value = state.sort; setFilter('all'); go('shop'); return; }
   if (e.target.closest('[data-close]')) close();
+  const h = e.target.closest('a[href^="#"]'); if (h) { e.preventDefault(); const id = h.getAttribute('href').slice(1); if (id || h.classList.contains('logo')) go(id); }
 });
 
 /* ---------- Live search ---------- */
